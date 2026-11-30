@@ -32,7 +32,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b0505;font-family:Ta
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
 <script src="https://cdn.babylonjs.com/materialsLibrary/babylonjs.materials.min.js"></script>
 <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
-<script>
+<script type="text/plain" id="gcode">
 var CARDS=[
 ["قبيلة قايي","عاشت قبيلة قايي في غرب الأناضول قرب سوغوت، وكان أفرادها يعتمدون على بعضهم في الحرب والسلم."],
 ["عثمان بن أرطغرل","تولى عثمان زعامة القبيلة، وينسب إليه تأسيس الدولة العثمانية حوالي سنة 1299م."],
@@ -797,6 +797,32 @@ var GAME_VER="2.0.0";
  function check(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==GAME_VER)bar("يوجد تحديث جديد للعبة","حدّث الآن",function(){(window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}):Promise.resolve()).then(function(){location.reload()})},"updbar")}).catch(function(){})}
  setTimeout(check,4000);setInterval(check,600000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
  var dp=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;bar("ثبّت اللعبة على الشاشة الرئيسية","تثبيت",function(){dp.prompt();dp=null;var b=document.getElementById("instbar");if(b)b.remove()},"instbar")});
+})();
+</script><script>
+(function(){
+var MAP={};
+function abs(u){try{return new URL(u,location.href).href}catch(e){return u}}
+function ct(k){var e=k.split('.').pop().toLowerCase();return e=='glb'?'model/gltf-binary':e=='png'?'image/png':e=='webp'?'image/webp':e=='jpg'?'image/jpeg':'application/octet-stream'}
+var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,get:function(){return d.get.call(this)},set:function(v){d.set.call(this,MAP[v]||MAP[abs(v)]||v)}});
+var _o=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);a[1]=MAP[u]||MAP[abs(u)]||u;return _o.apply(this,a)};
+var _f=window.fetch;
+window.fetch=function(x,o){if(typeof x==='string'){x=MAP[x]||MAP[abs(x)]||x}return _f.call(this,x,o)};
+function build(){
+ return fetch('manifest.json').then(function(r){return r.json()}).then(function(m){
+  var ps=[];for(var i=0;i<m.n;i++)ps.push(fetch('chunks/c'+i+'.txt').then(function(r){return r.text()}));
+  return Promise.all(ps).then(function(parts){
+   var b=atob(parts.join('').replace(/\s+/g,'')),u=new Uint8Array(b.length);
+   for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+   Object.keys(m.man).forEach(function(k){
+    var it=m.man[k],url=URL.createObjectURL(new Blob([u.subarray(it.o,it.o+it.l)],{type:ct(k)}));
+    MAP[k]=url;MAP['./'+k]=url;MAP[abs(k)]=url;MAP[abs('./'+k)]=url;
+   });
+  });
+ });
+}
+build().then(function(){var g=document.getElementById('gcode');var n=document.createElement('script');n.textContent=g.textContent;document.body.appendChild(n)}).catch(function(e){console.error('ASSET LOAD FAIL',e);var l=document.getElementById('load');if(l)l.textContent='تعذر تحميل الأصول';});
 })();
 </script>
 </body>
