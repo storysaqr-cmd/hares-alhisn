@@ -313,24 +313,47 @@ cluePos.forEach(function(p,i){var s=BABYLON.MeshBuilder.CreatePlane("cl",{width:
  var l=BABYLON.MeshBuilder.CreateCylinder("lt",{diameter:1.8,height:16,tessellation:20},scene);l.position.set(p[0],8,p[1]);var lm=flat(1,.8,.3,0,[1,.75,.25]);lm.alpha=.14;lm.disableLighting=true;l.material=lm;
  clues.push({s:s,l:l,x:p[0],z:p[1],got:false,i:i})});
 var gl=new BABYLON.GlowLayer("gl",scene);gl.intensity=.8;;gl.addExcludedMesh(cmd);if(USE_SPRITE)makeSprite();
-/* ---- player sprite (user's warrior photo cut-out). Falls back to the code-drawn knight if the image fails. ---- */
+/* ---- player sprite (user's warrior photo) with a layered walk cycle: upper body + two legs drawn to a canvas texture. ---- */
 var WARRIOR_FILE="tex/warrior_sprite.webp",warr=null,wDir=1,wScreenFrac=.30;
 (function(){var im=new Image();im.onload=function(){try{
- var wp=BABYLON.MeshBuilder.CreatePlane("warr",{width:im.width/im.height,height:1},scene);wp.parent=player;wp.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;wp.isPickable=false;
- var t=new BABYLON.Texture(WARRIOR_FILE,scene,false,true,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);t.hasAlpha=true;
- var m=new BABYLON.StandardMaterial("warrm",scene);m.diffuseTexture=t;m.emissiveTexture=t;m.emissiveColor=new BABYLON.Color3(1,1,1);m.diffuseColor=new BABYLON.Color3(0,0,0);m.disableLighting=true;m.fogEnabled=false;m.specularColor=new BABYLON.Color3(0,0,0);m.opacityTexture=t;m.backFaceCulling=false;m.transparencyMode=BABYLON.Material.MATERIAL_ALPHATESTANDBLEND;m.alphaCutOff=.15;wp.material=m;
+ var SW=im.width,SH=im.height,OX=50,OY=60,CW=SW+2*OX,CH=SH+OY;
+ var dt=new BABYLON.DynamicTexture("warrdt",{width:CW,height:CH},scene,false,BABYLON.Texture.BILINEAR_SAMPLINGMODE);dt.hasAlpha=true;
+ var cx=dt.getContext();
+ var wp=BABYLON.MeshBuilder.CreatePlane("warr",{width:CW/CH,height:1},scene);wp.parent=player;wp.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;wp.isPickable=false;
+ var m=new BABYLON.StandardMaterial("warrm",scene);m.diffuseTexture=dt;m.emissiveTexture=dt;m.emissiveColor=new BABYLON.Color3(1,1,1);m.diffuseColor=new BABYLON.Color3(0,0,0);m.disableLighting=true;m.fogEnabled=false;m.specularColor=new BABYLON.Color3(0,0,0);m.opacityTexture=dt;m.backFaceCulling=false;m.transparencyMode=BABYLON.Material.MATERIAL_ALPHATESTANDBLEND;m.alphaCutOff=.15;wp.material=m;
  var sh=BABYLON.MeshBuilder.CreateDisc("warrsh",{radius:.5,tessellation:28},scene);sh.parent=player;sh.rotation.x=Math.PI/2;sh.position.y=.04;sh.isPickable=false;
  var sm=new BABYLON.StandardMaterial("warrshm",scene);sm.diffuseColor=sm.emissiveColor=new BABYLON.Color3(0,0,0);sm.specularColor=new BABYLON.Color3(0,0,0);sm.alpha=.38;sm.disableLighting=true;sh.material=sm;
  try{gl.addExcludedMesh(wp);gl.addExcludedMesh(sh)}catch(e){}
- warr={m:wp,sh:sh,w:im.width/im.height};model.setEnabled(false);
+ var sc=document.createElement('canvas');sc.width=SW;sc.height=SH;var sx=sc.getContext('2d');sx.drawImage(im,0,0);
+ try{var id=sx.getImageData(0,0,SW,SH),dd=id.data;for(var yy=656;yy<SH;yy++)for(var xx=0;xx<SW;xx++){var q=(yy*SW+xx)*4,r=dd[q],g=dd[q+1],b=dd[q+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx>(yy<700?165:120)&&mx-mn<42&&dd[q+3]>0)dd[q+3]=0}sx.putImageData(id,0,0);im=sc}catch(e){}
+ var PX=160,PY=636;
+ var NEAR=[[40,630],[146,630],[146,722],[160,742],[195,775],[195,SH+5],[40,SH+5]];
+ var FAR=[[150,630],[SW+10,630],[SW+10,SH+5],[190,SH+5],[190,778],[158,748],[150,724]];
+ var UP=[[-OX,-OY],[SW+OX,-OY],[SW+OX,642],[150,642],[150,652],[-OX,652]];
+ function poly(p){cx.beginPath();for(var i=0;i<p.length;i++){i?cx.lineTo(p[i][0],p[i][1]):cx.moveTo(p[i][0],p[i][1])}cx.closePath();cx.clip()}
+ function leg(p,ang,lift){cx.save();cx.translate(OX,OY);cx.translate(PX,PY-lift);cx.rotate(ang);cx.translate(-PX,-PY);poly(p);cx.drawImage(im,0,0);cx.restore()}
+ function draw(ph,amp,t){
+  cx.clearRect(0,0,CW,CH);
+  var A=.27*amp,L=18*amp,s1=Math.sin(ph),s2=Math.sin(ph+Math.PI);
+  leg(FAR,-A*s2,L*Math.max(0,Math.cos(ph+Math.PI)));
+  leg(NEAR,-A*s1,L*Math.max(0,Math.cos(ph)));
+  var bob=amp*7*Math.abs(s1)+(1-amp)*Math.sin(t/700)*1.2,lean=.045*amp+.012*amp*Math.sin(2*ph);
+  cx.save();cx.translate(OX,OY);cx.translate(PX,PY+bob);cx.rotate(lean);cx.translate(-PX,-PY);poly(UP);cx.drawImage(im,0,0);cx.restore();
+  dt.update(true)}
+ draw(0,0,0);
+ warr={m:wp,sh:sh,w:CW/CH,k:CH/SH,draw:draw,ph:0,amp:0,last:0,lt:performance.now()};window.__warr=warr;model.setEnabled(false);
 }catch(e){console.error("warrior sprite failed",e)}};im.onerror=function(){};im.src=WARRIOR_FILE})();
 scene.onBeforeRenderObservable.add(function(){if(!warr)return;
- var d=cam.radius,H=wScreenFrac*2*d*Math.tan(cam.fov/2);
+ var d=cam.radius,H=wScreenFrac*2*d*Math.tan(cam.fov/2)*warr.k;
  var a=cam.alpha,fx=-Math.cos(a),fz=-Math.sin(a),sp=Math.hypot(vx,vz);
  if(sp>.4){var sr=(vx*fz-vz*fx)/sp;if(sr>.25)wDir=1;else if(sr<-.25)wDir=-1}
+ var now=performance.now(),dtm=Math.min(.1,(now-warr.lt)/1000);warr.lt=now;
+ var tg=sp>.4?1:0;warr.amp+=(tg-warr.amp)*Math.min(1,dtm*12);if(warr.amp<.02&&!tg)warr.amp=0;
+ if(sp>.4)warr.ph+=sp*dtm*2*Math.PI/4.5;
+ else if(warr.ph%Math.PI>.05){var r=warr.ph%Math.PI;warr.ph+=Math.min(dtm*8,Math.PI-r)}
+ if(!window.__wfreeze&&(warr.amp>0||now-warr.last>60)&&now-warr.last>30){warr.last=now;warr.draw(warr.ph,warr.amp,now)}
  warr.m.scaling.set(wDir*H,H,1);warr.m.position.y=H/2;
- var wob=sp>.4?Math.abs(Math.sin(performance.now()/110))*.05*H:0;warr.m.position.y+=wob;
- warr.sh.scaling.set(H*.55,H*.55,1);warr.sh.position.y=.04;
+ warr.sh.scaling.set(H*.55/warr.k,H*.55/warr.k,1);warr.sh.position.y=.04;
  if(model.isEnabled())model.setEnabled(false)});
 
 
