@@ -314,7 +314,7 @@ cluePos.forEach(function(p,i){var s=BABYLON.MeshBuilder.CreatePlane("cl",{width:
  clues.push({s:s,l:l,x:p[0],z:p[1],got:false,i:i})});
 var gl=new BABYLON.GlowLayer("gl",scene);gl.intensity=.8;;gl.addExcludedMesh(cmd);if(USE_SPRITE)makeSprite();
 /* ---- player sprite (user's warrior photo cut-out). Falls back to the code-drawn knight if the image fails. ---- */
-var WARRIOR_FILE="tex/warrior_sprite.webp",warr=null,wDir=1,wScreenFrac=.15;
+var WARRIOR_FILE="tex/warrior_sprite.webp",warr=null,wDir=1,wScreenFrac=.30;
 (function(){var im=new Image();im.onload=function(){try{
  var wp=BABYLON.MeshBuilder.CreatePlane("warr",{width:im.width/im.height,height:1},scene);wp.parent=player;wp.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;wp.isPickable=false;
  var t=new BABYLON.Texture(WARRIOR_FILE,scene,false,true,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);t.hasAlpha=true;
@@ -962,4 +962,4 @@ build().then(build2).then(function(){try{document.querySelectorAll('img').forEac
 })();
 </script>
 </body>
-</html>
+ </html>
