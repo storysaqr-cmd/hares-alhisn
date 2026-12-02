@@ -271,8 +271,8 @@ BABYLON.SceneLoader.ImportMesh("","models/","knightq.glb",scene,function(meshes,
  var hh=Math.max(.01,mx.y-mn.y),k=1.85/hh;root.scaling.scaleInPlace(k);root.computeWorldMatrix(true);
  meshes.forEach(function(m){if(m.getTotalVertices&&m.getTotalVertices()>0){sg.addShadowCaster(m);m.receiveShadows=true;m.alwaysSelectAsActiveMesh=true;
   if(m.material){var mt=m.material;(mt.subMaterials||[mt]).forEach(function(q){if(!q)return;var n=(q.name||"").toLowerCase();var C=BABYLON.Color3;
-   if(n.indexOf("armor")>=0){q.albedoColor=new C(.17,.12,.09);q.metallic=.05;q.roughness=.9}
-   else if(n.indexOf("boots")>=0){q.albedoColor=new C(.16,.09,.04)}})}}});
+   if(n.indexOf("armor")>=0){q.albedoColor=new C(.34,.27,.20);q.metallic=.06;q.roughness=.86;q.emissiveColor=new C(.045,.035,.026)}
+   else if(n.indexOf("boots")>=0){q.albedoColor=new C(.30,.18,.10);q.emissiveColor=new C(.03,.018,.01)}})}}});
  var gear=[];
  function bone(n){return scene.getTransformNodeByName(n)||scene.getNodeByName(n)}
  function mk(nm,parent,inv){var t=new BABYLON.TransformNode(nm,scene);t.parent=parent;parent.computeWorldMatrix(true);var sc=parent.absoluteScaling||new BABYLON.Vector3(1,1,1);t.scaling.set(1/(Math.abs(sc.x)||1),1/(Math.abs(sc.y)||1),1/(Math.abs(sc.z)||1));return t}
@@ -323,7 +323,7 @@ function playAnim(n){if(!charReady||curAnim===n||!anims[n])return;var to=anims[n
 function stepFade(dt){if(!fadeFrom)return;fadeT+=dt;var a=Math.min(1,fadeT/0.22);var to=anims[curAnim];if(to)to.setWeightForAllAnimatables(a);fadeFrom.setWeightForAllAnimatables(1-a);if(a>=1){fadeFrom.stop();fadeFrom=null}}
 // lantern on belt
 var lamp=BABYLON.MeshBuilder.CreateSphere("lamp",{diameter:.16},scene);lamp.material=flat(1,.8,.4,0,[1,.7,.25]);lamp.parent=model;lamp.position.set(-.45,.85,.1);
-var pl=new BABYLON.PointLight("pl",new BABYLON.Vector3(0,0,0),scene);pl.parent=lamp;pl.diffuse=new BABYLON.Color3(1,.7,.35);pl.intensity=.6;pl.range=9;
+var pl=new BABYLON.PointLight("pl",new BABYLON.Vector3(0,0,0),scene);pl.parent=lamp;pl.diffuse=new BABYLON.Color3(1,.74,.42);pl.intensity=.95;pl.range=11;
 
 // ---- optional direction-sprite player (his hero image: front, side, back) ----
 // Files: models/hero.png (front, required), models/hero_side.png (facing right), models/hero_back.png (optional).
