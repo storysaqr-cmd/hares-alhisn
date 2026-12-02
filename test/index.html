@@ -130,9 +130,46 @@ var kl=new BABYLON.PointLight("kl",new BABYLON.Vector3(0,3,10),scene);kl.diffuse
 var dome=BABYLON.MeshBuilder.CreateSphere("d",{diameter:10,segments:32,slice:.5},scene);dome.position.set(0,9,9);dome.material=pbr("dome","roof_tiles_14",4,3,new BABYLON.Color3(.4,.7,.75),.3);cast(dome);
 var spire=BABYLON.MeshBuilder.CreateCylinder("sp",{diameterTop:0,diameterBottom:.5,height:3.5},scene);spire.position.set(0,15,9);spire.material=flat(1,.8,.3,.8,[.4,.3,.05]);
 // keep door and windows (glowing)
-var door=BABYLON.MeshBuilder.CreateBox("door",{width:3,height:5,depth:.3},scene);door.position.set(0,2.5,3.4);door.material=mWood;
-var palace=BABYLON.MeshBuilder.CreatePlane("palace",{width:17,height:17/1.894},scene);palace.position.set(0,17/1.894/2,3.44);
-var pm=new BABYLON.StandardMaterial("palace",scene);var pt=new BABYLON.Texture("models/palace.webp",scene);pt.hasAlpha=true;pm.diffuseTexture=pt;pm.useAlphaFromDiffuseTexture=true;pm.alphaCutOff=.5;pm.transparencyMode=1;pm.specularColor=new BABYLON.Color3(0,0,0);pm.emissiveTexture=pt;pm.emissiveColor=new BABYLON.Color3(.2,.18,.16);pm.diffuseColor=new BABYLON.Color3(1,.95,.9);pm.backFaceCulling=true;palace.material=pm;palace.isPickable=false;door.setEnabled(false);
+var doorPivot=new BABYLON.TransformNode("doorPivot",scene);doorPivot.position.set(-1.40,0,3.36);
+var door=BABYLON.MeshBuilder.CreateBox("door",{width:2.74,height:4.74,depth:.28},scene);door.position.set(1.37,2.37,0);door.parent=doorPivot;door.material=mWood;cast(door);
+var palace=new BABYLON.TransformNode("palace",scene);palace.position.set(0,0,3.44);
+var PW=17,PH=17/1.894;
+function palacePart(nm,x0,x1,y0,y1){
+ var w=x1-x0,h=y1-y0;if(w<=0.002||h<=0.002)return null;
+ var m=BABYLON.MeshBuilder.CreatePlane(nm,{width:w,height:h},scene);
+ m.position.set((x0+x1)/2,(y0+y1)/2,0);m.parent=palace;
+ var mat=new BABYLON.StandardMaterial("pm_"+nm,scene);var t=new BABYLON.Texture("models/palace.webp",scene);t.hasAlpha=true;
+ t.uOffset=(x0+PW/2)/PW;t.uScale=w/PW;t.vOffset=y0/PH;t.vScale=h/PH;
+ mat.diffuseTexture=t;mat.useAlphaFromDiffuseTexture=true;mat.alphaCutOff=.5;mat.transparencyMode=1;mat.specularColor=new BABYLON.Color3(0,0,0);
+ mat.emissiveTexture=t;mat.emissiveColor=new BABYLON.Color3(.2,.18,.16);mat.diffuseColor=new BABYLON.Color3(1,.95,.9);mat.backFaceCulling=true;
+ m.material=mat;m.isPickable=false;return m;
+}
+palacePart("palL",-PW/2,-1.40,0,PH);
+palacePart("palR",1.33,PW/2,0,PH);
+palacePart("palT",-1.40,1.33,4.72,PH);
+// ---- interior room behind the gate (hidden until the door opens) ----
+var interior=new BABYLON.TransformNode("interior",scene);
+(function(){
+ var wallM=flat(.52,.46,.38,0,[.22,.185,.145]),floorM=flat(.40,.34,.27,0,[.16,.135,.105]);wallM.maxSimultaneousLights=8;floorM.maxSimultaneousLights=8;
+ function box(n,w,h,d,x,y,z,mat){var m=BABYLON.MeshBuilder.CreateBox(n,{width:w,height:h,depth:d},scene);m.position.set(x,y,z);m.material=mat;m.parent=interior;cast(m);return m}
+ box("inFloor",13,.3,11.4,0,-.15,9.2,floorM);
+ box("inCeil",13,.3,11.4,0,6.2,9.2,wallM);
+ box("inBack",13,6.2,.3,0,3.1,14.9,wallM);
+ box("inL",.3,6.2,11.4,-6.5,3.1,9.2,wallM);
+ box("inR",.3,6.2,11.4,6.5,3.1,9.2,wallM);
+ box("inStep",4.4,.28,1.2,0,.14,4.2,floorM);
+ box("inCr1",.9,.9,.9,-2.6,.45,6.4,wallM);box("inCr2",.7,.7,.7,-1.7,.35,6.9,wallM);
+ var lampF=BABYLON.MeshBuilder.CreateSphere("inLamp",{diameter:.5},scene);lampF.position.set(0,3.9,5.2);lampF.material=flat(1,.78,.4,0,[1,.62,.25]);lampF.parent=interior;
+ var rug=BABYLON.MeshBuilder.CreateGround("inRug",{width:5,height:7},scene);rug.position.set(0,.03,9);rug.material=flat(.42,.12,.10,0,[.07,.02,.02]);rug.parent=interior;
+ [1,-1].forEach(function(sd){
+  var br=BABYLON.MeshBuilder.CreateCylinder("br"+sd,{diameterTop:.36,diameterBottom:.5,height:.7},scene);br.position.set(sd*3.4,1.6,6.2);br.material=flat(.18,.16,.14,0);br.parent=interior;cast(br);
+  var fl=BABYLON.MeshBuilder.CreateSphere("fl"+sd,{diameter:.34},scene);fl.position.set(sd*3.4,2.05,6.2);fl.material=flat(1,.72,.3,0,[1,.55,.15]);fl.parent=interior;});
+ window.__inLights=[new BABYLON.PointLight("inL0",new BABYLON.Vector3(0,3.6,5.2),scene),new BABYLON.PointLight("inL1",new BABYLON.Vector3(-3.4,2.4,6.2),scene),new BABYLON.PointLight("inL2",new BABYLON.Vector3(3.4,2.4,6.2),scene),new BABYLON.PointLight("inL3",new BABYLON.Vector3(0,4.2,11.5),scene)];
+ window.__inLights.forEach(function(l){l.diffuse=new BABYLON.Color3(1,.72,.42)});window.__inLights[0].intensity=1.5;window.__inLights[0].range=13;
+ window.__inLights.forEach(function(l){if(!l.intensity)l.intensity=.9;if(!l.range)l.range=16;l.setEnabled(false)});
+})();
+interior.setEnabled(false);
+
 // mosque (user facade image) with a solid body behind it
 function facade(name,file,x,z,w,ratio,bodyH,depth){var h=w/ratio;var body=box(x,z,w-.4,bodyH,depth,mBrick);var pl=BABYLON.MeshBuilder.CreatePlane(name,{width:w,height:h},scene);pl.position.set(x,h/2,z-depth/2-.05);var m=new BABYLON.StandardMaterial(name,scene);var t=new BABYLON.Texture(file,scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.alphaCutOff=.5;m.transparencyMode=1;m.specularColor=new BABYLON.Color3(0,0,0);m.emissiveTexture=t;m.emissiveColor=new BABYLON.Color3(.2,.18,.16);m.diffuseColor=new BABYLON.Color3(1,.95,.9);pl.material=m;pl.isPickable=false;return pl}
 facade("mosque","models/mosque.webp",-13,19,10,1.524,3.9,5);
@@ -447,7 +484,10 @@ scene.onBeforeRenderObservable.add(function(){
   model.rotation.z+=(swayT-model.rotation.z)*Math.min(1,dt*8);
  } else {model.position.y=moving?Math.abs(Math.cos(walkT))*.06:Math.sin(t*2)*.01;}
  if(!cam._t){cam._t=player.position.clone();if(cam.target===player.position){cam._target=new BABYLON.Vector3(player.position.x,1.5,player.position.z)}}cam._t.x+=(player.position.x-cam._t.x)*Math.min(1,dt*8);cam._t.z+=(player.position.z-cam._t.z)*Math.min(1,dt*8);cam.target.set(cam._t.x,1.5,cam._t.z);
- camCollide(dt);var dd0=Math.hypot(player.position.x,player.position.z-3.5),fw=(window.doorOpen&&dd0<6.5)?.0:1;if(typeof palace!=='undefined'){palace.visibility+=(fw-palace.visibility)*Math.min(1,dt*6)}if(typeof door!=='undefined')door.visibility+=(fw-door.visibility)*Math.min(1,dt*6);
+ camCollide(dt);
+ if(typeof doorPivot!=='undefined'){var dtg=window.doorOpen?1.95:0;doorPivot.rotation.y+=(dtg-doorPivot.rotation.y)*Math.min(1,dt*4.2);
+  if(window.doorOpen&&typeof interior!=='undefined'&&!interior.isEnabled()){interior.setEnabled(true);if(window.__inLights)window.__inLights.forEach(function(l){l.setEnabled(true)})}
+}
  updateSprite(moving,t);
  if(paused)return;
  if(!cmdTalked&&Math.hypot(player.position.x-4.5,player.position.z+9)<3.2){cmdTalked=true;showCard("القائد","أهلًا أيها الحارس. أرسلت رسائل مهمة وتفرقت داخل الحصن. اجمعها لي قبل أن يحل الظلام.",null)}
