@@ -227,7 +227,7 @@ var torchLights=[];
 function torch(x,z,y){var s=BABYLON.MeshBuilder.CreateCylinder("ts",{diameterTop:.25,diameterBottom:.15,height:1.6},scene);s.position.set(x,y,z);s.material=mWood;s.isVisible=false;prop("models/torch.webp",x,z,.9,.414,false);
  var ps=new BABYLON.ParticleSystem("fire",mobile?25:60,scene);ps.particleTexture=fireTex;ps.emitter=new BABYLON.Vector3(x,1.5,z);ps.minEmitBox=new BABYLON.Vector3(-.05,0,-.05);ps.maxEmitBox=new BABYLON.Vector3(.05,0,.05);
  ps.color1=new BABYLON.Color4(1,.7,.2,1);ps.color2=new BABYLON.Color4(1,.35,.05,1);ps.colorDead=new BABYLON.Color4(.2,0,0,0);ps.minSize=.3;ps.maxSize=.55;ps.minLifeTime=.3;ps.maxLifeTime=.7;ps.emitRate=40;ps.blendMode=BABYLON.ParticleSystem.BLENDMODE_ADD;ps.gravity=new BABYLON.Vector3(0,3,0);ps.direction1=new BABYLON.Vector3(-.3,1,-.3);ps.direction2=new BABYLON.Vector3(.3,1.5,.3);ps.start();
- var l=new BABYLON.PointLight("tl",new BABYLON.Vector3(x,y+1.2,z),scene);l.diffuse=new BABYLON.Color3(1,.55,.2);l.intensity=1.1;l.range=14;torchLights.push(l)}
+ var l=new BABYLON.PointLight("tl",new BABYLON.Vector3(x,y+1.2,z),scene);l.diffuse=new BABYLON.Color3(1,.58,.26);l.intensity=.8;l.range=10.5;torchLights.push(l)}
 torch(-3,-22,1.5);torch(3,-22,1.5);torch(-3,3.6,1.8);torch(3,3.6,1.8);torch(-12,-1,1.5);torch(12,-2,1.5);
 // dust motes in the sunlight
 var dust=new BABYLON.ParticleSystem("dust",mobile?80:200,scene);dust.particleTexture=fireTex;dust.emitter=new BABYLON.Vector3(0,3,0);dust.minEmitBox=new BABYLON.Vector3(-40,0,-40);dust.maxEmitBox=new BABYLON.Vector3(40,6,40);dust.color1=new BABYLON.Color4(1,.85,.6,.25);dust.color2=new BABYLON.Color4(1,.7,.4,.15);dust.colorDead=new BABYLON.Color4(1,.8,.5,0);dust.minSize=.08;dust.maxSize=.2;dust.minLifeTime=6;dust.maxLifeTime=10;dust.emitRate=25;dust.gravity=new BABYLON.Vector3(.2,.05,.1);dust.direction1=new BABYLON.Vector3(-.3,.1,-.3);dust.direction2=new BABYLON.Vector3(.3,.3,.3);dust.blendMode=BABYLON.ParticleSystem.BLENDMODE_ADD;dust.start();
@@ -355,7 +355,7 @@ var scrollM=flat(.9,.8,.55,.5,[.5,.4,.12]);
 cluePos.forEach(function(p,i){var s=BABYLON.MeshBuilder.CreatePlane("cl",{width:1.5,height:.39},scene);s.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;s.position.set(p[0],1.4,p[1]);if(!window._scM){var m=new BABYLON.StandardMaterial("scm",scene);var t=new BABYLON.Texture("models/scroll.webp",scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.emissiveColor=new BABYLON.Color3(.55,.55,.55);m.disableLighting=true;m.backFaceCulling=false;window._scM=m}s.material=window._scM;
  var l=BABYLON.MeshBuilder.CreateCylinder("lt",{diameter:1.8,height:16,tessellation:20},scene);l.position.set(p[0],8,p[1]);var lm=flat(1,.8,.3,0,[1,.75,.25]);lm.alpha=.14;lm.disableLighting=true;l.material=lm;
  clues.push({s:s,l:l,x:p[0],z:p[1],got:false,i:i})});
-var gl=new BABYLON.GlowLayer("gl",scene);gl.intensity=.8;;gl.addExcludedMesh(cmd);if(USE_SPRITE)makeSprite();
+var gl=new BABYLON.GlowLayer("gl",scene);gl.intensity=.55;;gl.addExcludedMesh(cmd);if(USE_SPRITE)makeSprite();
 /* ---- player sprite (user's warrior photo) with a layered walk cycle: upper body + two legs drawn to a canvas texture. ---- */
 var WARRIOR_FILE="tex/warrior_sprite.webp",warr=null,wDir=1,wScreenFrac=.30;
 (function(){var im=new Image();im.onload=function(){try{
@@ -412,7 +412,7 @@ scene.collisionsEnabled=true;cam.checkCollisions=false;cam.collisionRadius=new B
 cam.inputs.attached.pointers.buttons=[0,1,2];
 var pipe=new BABYLON.DefaultRenderingPipeline("pipe",true,scene,[cam]);
 pipe.fxaaEnabled=true;pipe.bloomEnabled=true;pipe.bloomThreshold=.7;pipe.bloomWeight=.35;pipe.bloomKernel=48;
-pipe.imageProcessingEnabled=true;var ip=pipe.imageProcessing;ip.toneMappingEnabled=true;ip.toneMappingType=BABYLON.ImageProcessingConfiguration.TONEMAPPING_ACES;ip.exposure=1.2;ip.contrast=1.12;ip.vignetteEnabled=true;ip.vignetteWeight=2;ip.vignetteColor=new BABYLON.Color4(0,0,0,0);
+pipe.imageProcessingEnabled=true;var ip=pipe.imageProcessing;ip.toneMappingEnabled=true;ip.toneMappingType=BABYLON.ImageProcessingConfiguration.TONEMAPPING_ACES;ip.exposure=1.08;ip.contrast=1.16;ip.vignetteEnabled=true;ip.vignetteWeight=2;ip.vignetteColor=new BABYLON.Color4(0,0,0,0);
 ip.colorCurvesEnabled=true;var cc=new BABYLON.ColorCurves();cc.globalSaturation=15;cc.highlightsHue=35;cc.highlightsDensity=40;cc.shadowsHue=220;cc.shadowsDensity=30;ip.colorCurves=cc;
 
 // ---- quality toggle ----
