@@ -584,6 +584,19 @@ function attachGuardModel(g){if(g.mdl||g.loading||!window.__pRoot)return;g.loadi
   var idle=ag.Idle,run=ag.Run,walk=ag.Walking,atk=ag.Run_swordAttack;
   g.ag={idle:idle||walk,walk:walk||idle,run:run||walk||idle,atk:atk||run||idle};g.cur=null;g.mdl=root;g.mshs=meshes;
   g.s.billboardMode=0;g.s.rotation.z=0;try{g.s.material.alpha=0;g.s.material.transparencyMode=2}catch(e){}
+  var bn=function(n){for(var i=0;i<meshes.length;i++){var sk=meshes[i].skeleton;if(sk){var b2=sk.bones;for(var j=0;j<b2.length;j++){if(b2[j].name===n)return b2[j]}}}return null};
+  var steel2=new BABYLON.PBRMaterial('gs',scene);steel2.albedoColor=new BABYLON.Color3(.55,.56,.6);steel2.metallic=.85;steel2.roughness=.4;
+  var red2=new BABYLON.PBRMaterial('gr2',scene);red2.albedoColor=new BABYLON.Color3(.38,.05,.05);red2.metallic=.35;red2.roughness=.55;
+  var hd=bn('Head');
+  if(hd){var cp=BABYLON.MeshBuilder.CreateCylinder('gcp',{height:.34,diameterTop:.32,diameterBottom:.5,tessellation:16},scene);cp.parent=hd;cp.position.y=.42;cp.material=red2;
+   var cs=BABYLON.MeshBuilder.CreateSphere('gcs',{diameter:.32,segments:8},scene);cs.parent=hd;cs.position.y=.58;cs.scaling.set(1,.5,1);cs.material=red2;
+   var bd=BABYLON.MeshBuilder.CreateTorus('gbd',{diameter:.48,thickness:.06,tessellation:16},scene);bd.parent=hd;bd.position.y=.28;bd.material=steel2;
+   var pl=BABYLON.MeshBuilder.CreateCylinder('gpl',{height:.3,diameterTop:.02,diameterBottom:.12,tessellation:8},scene);pl.parent=hd;pl.position.y=.78;pl.material=red2;}
+  var tr2=bn('Torso');
+  if(tr2){[-1,1].forEach(function(sd){var pa=BABYLON.MeshBuilder.CreateSphere('gpa',{diameter:.3,segments:8},scene);pa.parent=tr2;pa.position.set(sd*.32,.32,0);pa.scaling.set(1,.7,1);pa.material=steel2})}
+  var hand=bn('Palm.R');
+  if(hand){var bl=BABYLON.MeshBuilder.CreateBox('gbl',{width:.05,height:1.05,depth:.1},scene);bl.parent=hand;bl.position.set(0,-.55,.05);bl.material=steel2;
+   var gu=BABYLON.MeshBuilder.CreateBox('ggu',{width:.3,height:.07,depth:.12},scene);gu.parent=hand;gu.position.set(0,-.06,.05);gu.material=new BABYLON.PBRMaterial('gg',scene);gu.material.albedoColor=new BABYLON.Color3(.75,.55,.2);gu.material.metallic=.9;gu.material.roughness=.35;}
   guardAnim(g,'idle');
  },null,function(){g.loading=false})}
 setInterval(function(){if(window.G&&G.guards)G.guards.forEach(function(g){if(!g.mdl&&!g.loading&&!g.dead)attachGuardModel(g)})},700);
