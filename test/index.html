@@ -85,7 +85,7 @@ function pbr(name,id,su,sv,tint,rough){var m=new BABYLON.StandardMaterial(name,s
 var GROUND_ID="ai_floor"; /* swap ground texture here: tex/<id>_d.jpg + tex/<id>_n.jpg */
 var mSand=pbr("sand",GROUND_ID,22,22,new BABYLON.Color3(1,.9,.8));
 var GROUND_FILE="tex/ground_courtyard.webp"; /* ONE-LINE SWAP: change this path to use another ground photo. Falls back to the code-loaded texture above if it fails. */
-(function(){var gt=new BABYLON.Texture(GROUND_FILE,scene,false,true,3,function(){gt.uScale=gt.vScale=12;mSand.diffuseTexture=gt;mSand.bumpTexture=null;mSand.diffuseColor=new BABYLON.Color3(.72,.66,.62);mSand.specularColor=new BABYLON.Color3(.04,.04,.04)},function(){})})();
+(function(){var gt=new BABYLON.Texture(GROUND_FILE,scene,false,true,3,function(){gt.uScale=gt.vScale=18;gt.anisotropicFilteringLevel=8;mSand.diffuseTexture=gt;mSand.bumpTexture=null;mSand.diffuseColor=new BABYLON.Color3(.72,.66,.62);mSand.specularColor=new BABYLON.Color3(.04,.04,.04)},function(){})})();
 var mBrick=pbr("brick","ai_wall",1,1,new BABYLON.Color3(.95,.88,.82));
 var mRoof=pbr("roof","roof_tiles_14",1,1,new BABYLON.Color3(1,.6,.5));
 var mWood=pbr("wood","wood_planks_grey",1,1,new BABYLON.Color3(.85,.6,.4));
@@ -553,7 +553,7 @@ function hud(){var L=LV[G.level-1];$("gt").textContent="⏱ "+Math.max(0,Math.ce
 G.startLevel=function(n,keep){G.level=n;clearGame();setCave(false);var L=LV[n-1];G.time=L.t;found=0;done=false;
  var pts=POOL.filter(function(p){return !hit(p[0],p[1])}).sort(function(){return Math.random()-.5}).slice(0,5);pts.forEach(function(p,i){var c=mkClue(p[0],p[1],i,false);clues.push(c)});
  for(var i=0;i<L.g;i++)G.guards.push(mkGuard(ROUTES[i],i));
- [[-4.6,-8.5],[13,6],[-8,11],[15,-9]].forEach(function(p){var d=BABYLON.MeshBuilder.CreateDisc("hs",{radius:1.5},scene);d.rotation.x=Math.PI/2;d.position.set(p[0],.07,p[1]);d.material=flat(.1,.8,.4,0,[.1,.8,.4]);d.material.alpha=.45;d.isPickable=false;d.hx=p[0];d.hz=p[1];G.hide.push(d)});
+ [[-4.6,-8.5],[13,6],[-8,11],[15,-9]].forEach(function(p){var d=BABYLON.MeshBuilder.CreateDisc("hs",{radius:1.5},scene);d.rotation.x=Math.PI/2;d.position.set(p[0],.07,p[1]);d.material=flat(.10,.42,.22,0,[.04,.16,.09]);d.material.alpha=.30;d.isPickable=false;d.hx=p[0];d.hz=p[1];G.hide.push(d)});
  CAVEMSG.forEach(function(m,i){var c=mkClue(CAVE.x+(i?-6:6),CAVE.z+(i?10:-2),i,true,1.2);G.caveItems.push(c)});
  var ch=prop("models/crate.webp",CAVE.x,CAVE.z+12,1.4,1.5,false);var cl=BABYLON.MeshBuilder.CreateCylinder("lt",{diameter:1.4,height:5,tessellation:12},scene);cl.position.set(CAVE.x,2.5,CAVE.z+12);var cm=flat(1,.8,.3,0,[1,.8,.2]);cm.alpha=.25;cm.disableLighting=true;cl.material=cm;G.caveItems.push({s:ch||cl,l:cl,x:CAVE.x,z:CAVE.z+12,got:false,chest:true});
  player.position.set(0,0,-31);vx=vz=0;atmo(n,false);G.inv=2;G.alert=0;G.running=true;hud()};
