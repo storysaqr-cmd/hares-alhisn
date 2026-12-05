@@ -595,10 +595,12 @@ function attachGuardModel(g){if(g.mdl||g.loading||!window.__pRoot)return;g.loadi
   var lea2=new BABYLON.PBRMaterial('gl',scene);lea2.albedoColor=new BABYLON.Color3(.22,.12,.06);lea2.metallic=0;lea2.roughness=.9;
   var gear2=[];
   var AG=function(m,x,y,z){m.parent=g.s;m.position.set(x,y,z);gear2.push(m)};
-  var cp=BABYLON.MeshBuilder.CreateCylinder('gcp',{height:.34,diameterTop:.34,diameterBottom:.52,tessellation:16},scene);cp.material=felt2;AG(cp,0,.72,0);
-  var cs=BABYLON.MeshBuilder.CreateSphere('gcs',{diameter:.36,segments:8},scene);cs.scaling.set(1,.5,1);cs.material=felt2;AG(cs,0,.9,0);
-  var bd=BABYLON.MeshBuilder.CreateTorus('gbd',{diameter:.52,thickness:.07,tessellation:16},scene);bd.material=red2;AG(bd,0,.58,0);
-  var bd2=BABYLON.MeshBuilder.CreateTorus('gbd2',{diameter:.5,thickness:.045,tessellation:16},scene);bd2.material=steel2;AG(bd2,0,.5,0);
+  var cp=BABYLON.MeshBuilder.CreateCylinder('gcp',{height:.40,diameterTop:.22,diameterBottom:.52,tessellation:16},scene);cp.material=steel2;AG(cp,0,.82,0);
+  var cs=BABYLON.MeshBuilder.CreateCylinder('gcs',{height:.18,diameterTop:.02,diameterBottom:.24,tessellation:12},scene);cs.material=steel2;AG(cs,0,1.08,0);
+  var bd=BABYLON.MeshBuilder.CreateTorus('gbd',{diameter:.54,thickness:.07,tessellation:16},scene);bd.material=red2;AG(bd,0,.62,0);
+  var bd2=BABYLON.MeshBuilder.CreateTorus('gbd2',{diameter:.5,thickness:.045,tessellation:16},scene);bd2.material=steel2;AG(bd2,0,.54,0);
+  var vsr=BABYLON.MeshBuilder.CreateBox('gvs',{width:.34,height:.11,depth:.06},scene);var vsrM=new BABYLON.StandardMaterial('gvm',scene);vsrM.diffuseColor=new BABYLON.Color3(.05,.04,.04);vsrM.emissiveColor=new BABYLON.Color3(.02,.01,.01);vsr.material=vsrM;AG(vsr,0,.80,.21);
+  var nsg=BABYLON.MeshBuilder.CreateBox('gns',{width:.07,height:.24,depth:.05},scene);nsg.material=steel2;AG(nsg,0,.70,.235);
   var ch=BABYLON.MeshBuilder.CreateCylinder('gmail',{height:.6,diameterTop:.56,diameterBottom:.47,tessellation:16},scene);ch.material=steel2;AG(ch,0,.05,0);
   var kf=BABYLON.MeshBuilder.CreateCylinder('gkaf',{height:.34,diameterTop:.47,diameterBottom:.58,tessellation:16},scene);kf.material=red2;AG(kf,0,-.34,0);
   var sa=BABYLON.MeshBuilder.CreateTorus('gsash',{diameter:.47,thickness:.07,tessellation:16},scene);sa.material=gold2;AG(sa,0,-.17,0);
@@ -621,19 +623,16 @@ function attachGuardModel(g){if(g.mdl||g.loading||!window.__pRoot)return;g.loadi
   else if(TY=='raid'){steel2.albedoColor=new BABYLON.Color3(.62,.60,.50);red2.albedoColor=new BABYLON.Color3(.55,.16,.10);felt2.albedoColor=new BABYLON.Color3(.55,.34,.12)}
   var eyeC=TY=='archer'?[.35,1,.45]:TY=='brute'?[.95,.35,1]:[1,.28,.12];
   var eyeM=new BABYLON.StandardMaterial('ge_'+TY,scene);eyeM.diffuseColor=new BABYLON.Color3(eyeC[0],eyeC[1],eyeC[2]);eyeM.emissiveColor=new BABYLON.Color3(eyeC[0],eyeC[1],eyeC[2]);eyeM.disableLighting=true;
-  var hdN=_fd('Head');
-  if(hdN){var HH=_mkb('geye',hdN);
-   var eL=BABYLON.MeshBuilder.CreateSphere('ge1',{diameter:.055},scene);eL.parent=HH;eL.position.set(-.055,.03,.115);eL.material=eyeM;gear2.push(eL);
-   var eR=BABYLON.MeshBuilder.CreateSphere('ge2',{diameter:.055},scene);eR.parent=HH;eR.position.set(.055,.03,.115);eR.material=eyeM;gear2.push(eR);
-   if(TY=='brute'){
-    var bhl=BABYLON.MeshBuilder.CreateCylinder('gbh',{height:.34,diameterTop:.24,diameterBottom:.38,tessellation:14},scene);bhl.parent=HH;bhl.position.y=.30;bhl.material=steel2;gear2.push(bhl);
-    [-1,1].forEach(function(sd){var hn=BABYLON.MeshBuilder.CreateCylinder('ghn',{height:.26,diameterTop:0,diameterBottom:.075,tessellation:10},scene);hn.parent=HH;hn.position.set(sd*.15,.47,0);hn.rotation.z=sd*-.6;hn.material=gold2;gear2.push(hn)});
-   }else if(TY=='archer'){
-    var hud=BABYLON.MeshBuilder.CreateCylinder('gah',{height:.40,diameterTop:.04,diameterBottom:.34,tessellation:12},scene);hud.parent=HH;hud.position.y=.34;hud.material=felt2;gear2.push(hud);
-    var msk=BABYLON.MeshBuilder.CreateBox('gam',{width:.24,height:.13,depth:.06},scene);msk.parent=HH;msk.position.set(0,-.03,.1);msk.material=felt2;gear2.push(msk);
-   }else{
-    var crs=BABYLON.MeshBuilder.CreateBox('gcr',{width:.035,height:.20,depth:.24},scene);crs.parent=HH;crs.position.y=.50;crs.material=gold2;gear2.push(crs);
-   }
+  [-1,1].forEach(function(sd){var e=BABYLON.MeshBuilder.CreateSphere('ge',{diameter:.075,segments:6},scene);e.material=eyeM;AG(e,sd*.085,.80,.235)});
+  if(TY=='brute'){
+   [-1,1].forEach(function(sd){var hn=BABYLON.MeshBuilder.CreateCylinder('ghn',{height:.36,diameterTop:0,diameterBottom:.09,tessellation:8},scene);hn.material=gold2;AG(hn,sd*.22,.98,.02);hn.rotation.z=sd*-.8});
+   var cbp=BABYLON.MeshBuilder.CreateBox('gcb',{width:.46,height:.13,depth:.06},scene);cbp.material=steel2;AG(cbp,0,.60,.20);
+  }else if(TY=='archer'){
+   if(g.swn)g.swn.setEnabled(false);
+   var hud=BABYLON.MeshBuilder.CreateCylinder('gah',{height:.48,diameterTop:.02,diameterBottom:.48,tessellation:12},scene);hud.material=felt2;AG(hud,0,.96,0);
+   var msk=BABYLON.MeshBuilder.CreateBox('gam',{width:.26,height:.14,depth:.06},scene);msk.material=felt2;AG(msk,0,.70,.20);
+  }else{
+   var crs=BABYLON.MeshBuilder.CreateBox('gcr',{width:.035,height:.26,depth:.34},scene);crs.material=gold2;AG(crs,0,1.16,0);
   }
   if(TY=='brute'){
    if(g.swn)g.swn.setEnabled(false);
