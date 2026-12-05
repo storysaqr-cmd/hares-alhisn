@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><link rel="manifest" href="test/manifest.json"><link rel="apple-touch-icon" href="test/icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>حارس الحصن | غزوات</title>
@@ -17,29 +17,52 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b0505;font-family:Ta
 #card div{max-width:440px;background:linear-gradient(#2a1010,#180808);border:2px solid #b8892b;border-radius:14px;padding:22px;color:#f1deae;text-align:center;line-height:1.9;font-size:20px;box-shadow:0 0 40px #000}
 #card h2{color:#ffd24a;margin:0 0 8px}
 #card button{margin-top:12px;padding:14px 36px;font:inherit;font-size:22px;border:0;border-radius:14px;background:#e8b73c;color:#2a0f0f;font-weight:bold}
-#load{position:fixed;inset:0;background:#0b0505 url() center/cover;flex-direction:column;text-shadow:0 0 10px #000;color:#f1d58a;display:flex;align-items:center;justify-content:center;font-size:24px;transition:opacity .6s}
+#load{position:fixed;inset:0;background:#0b0505 url(tex/title.jpg) center/cover;flex-direction:column;text-shadow:0 0 10px #000;color:#f1d58a;display:flex;align-items:center;justify-content:center;font-size:24px;transition:opacity .6s}
+</style>
+<style id="hudfix">
+:root{--sl:max(10px,env(safe-area-inset-left));--sr:max(10px,env(safe-area-inset-right))}
+#hud{top:6px!important;left:var(--sl)!important;right:var(--sr)!important;font-size:15px!important;align-items:center;z-index:5;white-space:nowrap}
+#hud span{background:rgba(20,10,5,.55);border:1px solid #b8892b;border-radius:12px;padding:2px 10px}
+#gh{top:6px!important;z-index:5;gap:6px!important;font-size:14px!important;flex-wrap:nowrap;white-space:nowrap}
+#gh span{padding:2px 8px!important}
+#gm2{top:38px!important;z-index:4;font-size:13px!important}
+#gm2 span{white-space:nowrap}
+#msg{top:64px!important;z-index:4;font-size:14px!important;padding:0 120px;box-sizing:border-box}
+#qb{top:40px!important;right:var(--sr)!important;z-index:6;font-size:13px!important;padding:6px 10px!important}
+#snd{top:80px!important;bottom:auto!important;right:var(--sr)!important;z-index:6}
+#run{right:var(--sr)!important;bottom:18px!important;width:76px!important;height:76px!important;z-index:6}
+#atk{right:calc(var(--sr) + 92px)!important;bottom:44px!important;z-index:6}
+#hnd{right:calc(var(--sr) + 92px)!important;bottom:140px!important;z-index:6}
+#joy{left:var(--sl)!important;bottom:16px!important;z-index:6}
+#card{z-index:25!important;overflow:auto}
+#card div{max-height:calc(100vh - 20px);overflow:auto;box-sizing:border-box}
+#card img#cp{margin:0 auto 6px!important}
+#end{z-index:26!important}
+#end div.b{max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
+#card.intro{background:#180808 var(--qb,none) center 60%/cover no-repeat!important;align-items:flex-end!important;padding:0!important}
+#card.intro::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,0) 62%);pointer-events:none}
+#card.intro div{position:relative;background:none!important;border:0!important;box-shadow:none!important;width:100%;max-width:640px!important;color:#fff!important;text-shadow:0 1px 6px #000,0 0 3px #000}
+#card.intro h2{color:#ffd24a!important}
+#card.intro img#cp{display:none!important}
+@media (max-height:520px){#card div{padding:12px 18px!important;font-size:16px!important;line-height:1.6!important}#card h2{margin:0 0 4px!important;font-size:20px}#card img#cp{width:52px!important;height:68px!important}#card button{margin-top:6px!important;padding:8px 30px!important;font-size:18px!important}#end div.b{padding:10px 18px!important}#end #et{font-size:24px!important}#end #es{font-size:16px!important;margin:4px 0!important;line-height:1.5!important}#end #est{font-size:26px!important}#end button{padding:8px 16px!important;font-size:16px!important}}
+@media (max-width:620px){#gh{top:34px!important}#gm2{top:62px!important}#msg{top:88px!important;padding:0 8px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="rot"><div style="font-size:44px;margin-bottom:10px">↻</div><div style="font-size:19px;line-height:1.6">لفّ الموبايل بالعرض<br>عشان تلعب مرتاح</div></div>
+<style>#rot{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:#140a05;color:#ffd76a;font-family:Tahoma,Arial;direction:rtl;text-align:center}@media (orientation:portrait){#rot{display:flex}}</style>
 <div id="hud"><span id="cnt">الرسائل: 0/5</span><span>حارس الحصن</span></div>
 <div id="msg">اجمع الرسائل الخمس المضيئة داخل الحصن</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="qb">الجودة: عالية</button>
 <div id="run">ركض</div>
-<div id="card"><div><img id="cp" src="./portrait.webp" style="width:84px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #b8892b;display:block;margin:-60px auto 8px;box-shadow:0 0 14px #000"><h2 id="ct"></h2><p id="cb"></p><button id="cbtn">تابع</button></div></div>
-<div id="load"><img src="./logo.webp" style="width:min(42vw,200px)"><div style="font-size:38px;color:#ffd24a;font-weight:bold">حارس الحصن</div><div style="font-size:18px;margin-top:10px">جاري التحميل...</div></div>
-<script>
-(function(){var C={},M={webp:"image/webp",jpg:"image/jpeg",png:"image/png"};
-window.__A=function(u){if(typeof u!=="string"||u.indexOf("./")!==0)return u;if(C[u])return C[u];var n=u.slice(2),e=n.split(".").pop();if(!M[e])return u;try{var t="",k=0;for(;;k++){var x=new XMLHttpRequest();x.open("GET",n+".b"+k,false);x.send();if(x.status!==200)break;t+=x.responseText.trim()}if(!k)return u;var b=atob(t),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);C[u]=URL.createObjectURL(new Blob([a],{type:M[e]}));return C[u]}catch(err){return u}};
-var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");Object.defineProperty(HTMLImageElement.prototype,"src",{get:d.get,set:function(v){d.set.call(this,window.__A(v))}});
-})();
-</script>
+<div id="card"><div><img id="cp" src="models/portrait.webp" style="width:84px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #b8892b;display:block;margin:-60px auto 8px;box-shadow:0 0 14px #000"><h2 id="ct"></h2><p id="cb"></p><button id="cbtn">تابع</button></div></div>
+<div id="load"><img src="models/logo.webp" style="width:min(42vw,200px)"><div style="font-size:38px;color:#ffd24a;font-weight:bold">حارس الحصن</div><div style="font-size:18px;margin-top:10px">جاري التحميل...</div></div>
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
 <script src="https://cdn.babylonjs.com/materialsLibrary/babylonjs.materials.min.js"></script>
 <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
-<script>
-BABYLON.Tools.PreprocessUrl=function(u){return window.__A(u)};document.querySelectorAll("img").forEach(function(im){var a=im.getAttribute("src");if(a&&a.indexOf("./")==0)im.src=a});document.getElementById("load").style.backgroundImage="url("+window.__A("./title.jpg")+")";
+<script type="text/plain" id="gcode">
 var CARDS=[
 ["قبيلة قايي","عاشت قبيلة قايي في غرب الأناضول قرب سوغوت، وكان أفرادها يعتمدون على بعضهم في الحرب والسلم."],
 ["عثمان بن أرطغرل","تولى عثمان زعامة القبيلة، وينسب إليه تأسيس الدولة العثمانية حوالي سنة 1299م."],
@@ -57,9 +80,12 @@ scene.fogMode=BABYLON.Scene.FOGMODE_EXP2;scene.fogColor=new BABYLON.Color3(.8,.5
 scene.ambientColor=new BABYLON.Color3(.3,.25,.25);
 // ---- textures (CC0, Poly Haven) ----
 var FB={ai_wall:"castle_brick_07",ai_floor:"aerial_beach_01"};
-function tex(n,su,sv){var base=n.replace(/_[dn]$/,""),sfx=n.slice(-2),t=new BABYLON.Texture("./"+n+".jpg",scene,false,true,3,null,function(){if(FB[base]){t.updateURL("./"+FB[base]+sfx+".jpg")}});t.uScale=su||1;t.vScale=sv||1;return t}
+function tex(n,su,sv){var base=n.replace(/_[dn]$/,""),sfx=n.slice(-2),t=new BABYLON.Texture("tex/"+n+".jpg",scene,false,true,3,null,function(){if(FB[base]){t.updateURL("tex/"+FB[base]+sfx+".jpg")}});t.uScale=su||1;t.vScale=sv||1;return t}
 function pbr(name,id,su,sv,tint,rough){var m=new BABYLON.StandardMaterial(name,scene);m.diffuseTexture=tex(id+"_d",su,sv);m.bumpTexture=tex(id+"_n",su,sv);m.bumpTexture.level=1.3;m.specularColor=new BABYLON.Color3(rough||.08,rough||.08,rough||.08);if(tint)m.diffuseColor=tint;return m}
-var mSand=pbr("sand","ai_floor",22,22,new BABYLON.Color3(1,.9,.8));
+var GROUND_ID="ai_floor"; /* swap ground texture here: tex/<id>_d.jpg + tex/<id>_n.jpg */
+var mSand=pbr("sand",GROUND_ID,22,22,new BABYLON.Color3(1,.9,.8));
+var GROUND_FILE="tex/ground_courtyard.webp"; /* ONE-LINE SWAP: change this path to use another ground photo. Falls back to the code-loaded texture above if it fails. */
+(function(){var gt=new BABYLON.Texture(GROUND_FILE,scene,false,true,3,function(){gt.uScale=gt.vScale=18;gt.anisotropicFilteringLevel=8;mSand.diffuseTexture=gt;mSand.bumpTexture=null;mSand.diffuseColor=new BABYLON.Color3(.72,.66,.62);mSand.specularColor=new BABYLON.Color3(.04,.04,.04)},function(){})})();
 var mBrick=pbr("brick","ai_wall",1,1,new BABYLON.Color3(.95,.88,.82));
 var mRoof=pbr("roof","roof_tiles_14",1,1,new BABYLON.Color3(1,.6,.5));
 var mWood=pbr("wood","wood_planks_grey",1,1,new BABYLON.Color3(.85,.6,.4));
@@ -71,7 +97,7 @@ var sky=new BABYLON.SkyMaterial("sky",scene);sky.backFaceCulling=false;sky.incli
 var skybox=BABYLON.MeshBuilder.CreateBox("sky",{size:500},scene);skybox.material=sky;skybox.infiniteDistance=true;skybox.applyFog=false;
 // AI sunset panorama backdrop (falls back to the procedural sky above if the image fails)
 (function(){var sp=BABYLON.MeshBuilder.CreateSphere("skyp",{diameter:420,segments:24},scene),m=new BABYLON.StandardMaterial("skyp",scene);
-var t=new BABYLON.Texture("./ai_sky.jpg",scene,true,true,3,function(){skybox.setEnabled(false)},function(){sp.dispose()});
+var t=new BABYLON.Texture("tex/ai_sky.jpg",scene,true,true,3,function(){skybox.setEnabled(false)},function(){sp.dispose()});
 t.wrapU=BABYLON.Texture.WRAP_ADDRESSMODE;m.emissiveTexture=t;m.disableLighting=true;m.backFaceCulling=false;m.fogEnabled=false;sp.material=m;sp.infiniteDistance=true;sp.applyFog=false;sp.rotation.y=SKYROT;sp.isPickable=false;sp.renderingGroupId=0;})();
 var sun=new BABYLON.DirectionalLight("s",new BABYLON.Vector3(-.55,-.45,.75),scene);sun.position=new BABYLON.Vector3(30,30,-50);sun.intensity=2.4;sun.diffuse=new BABYLON.Color3(1,.68,.4);sun.specular=new BABYLON.Color3(1,.7,.4);
 var hemi=new BABYLON.HemisphericLight("h",new BABYLON.Vector3(0,1,0),scene);hemi.intensity=1.0;hemi.diffuse=new BABYLON.Color3(.6,.6,.85);hemi.groundColor=new BABYLON.Color3(.6,.45,.35);
@@ -83,7 +109,7 @@ var g=BABYLON.MeshBuilder.CreateGround("g",{width:240,height:240},scene);g.mater
 // paved path from gate to keep
 var path=BABYLON.MeshBuilder.CreateGround("path",{width:5,height:46},scene);path.position.set(0,.03,-6);path.material=mBrick.clone("pp");path.material.diffuseTexture=path.material.diffuseTexture.clone();path.material.bumpTexture=path.material.bumpTexture.clone();path.material.diffuseTexture.uScale=path.material.bumpTexture.uScale=2;path.material.diffuseTexture.vScale=path.material.bumpTexture.vScale=18;path.material.diffuseColor=new BABYLON.Color3(.8,.7,.6);path.receiveShadows=true;
 var colliders=[];
-function box(x,z,w,h,d,m,solid){var b=BABYLON.MeshBuilder.CreateBox("b",{width:w,height:h,depth:d},scene);b.position.set(x,h/2,z);b.material=m||mBrick;uvs(b,Math.max(w,d)/5,h/5);cast(b);if(solid!==false){b.checkCollisions=true;colliders.push({x:x,z:z,hw:w/2+.4,hd:d/2+.4})}return b}
+function box(x,z,w,h,d,m,solid){var b=BABYLON.MeshBuilder.CreateBox("b",{width:w,height:h,depth:d},scene);b.position.set(x,h/2,z);b.material=m||mBrick;uvs(b,Math.max(w,d)/5,h/5);cast(b);if(solid!==false){b.checkCollisions=true;colliders.push({x:x,z:z,hw:w/2+.2,hd:d/2+.2,h:h,m:b})}return b}
 var R=24,T=2.4;
 box(0,R,2*R+T,8,T);box(-R,0,T,8,2*R+T);box(R,0,T,8,2*R+T);
 box(-14,-R,20,8,T);box(14,-R,20,8,T);
@@ -92,43 +118,96 @@ var arch=box(0,-R,8.4,2.4,T,mBrick,false);arch.position.y=7.2;
 for(var side=0;side<4;side++){var n=15;for(var i=0;i<=n;i++){var u=-R+2*R*i/n,p=[[u,R],[u,-R],[-R,u],[R,u]][side];if(side==1&&Math.abs(u)<5)continue;var c=BABYLON.MeshBuilder.CreateBox("c",{width:1.5,height:1.4,depth:1.2},scene);c.position.set(p[0],8.7,p[1]);c.rotation.y=side>1?Math.PI/2:0;c.material=mBrick;uvs(c,.4,.3);cast(c)}}
 // towers
 [[-R,-R],[R,-R],[-R,R],[R,R]].forEach(function(p){
- var t=BABYLON.MeshBuilder.CreateCylinder("t",{diameter:6.4,height:12,tessellation:24},scene);t.position.set(p[0],6,p[1]);t.material=mBrick;uvs(t,4,2.4);cast(t);colliders.push({x:p[0],z:p[1],hw:3.7,hd:3.7});t.checkCollisions=true;
+ var t=BABYLON.MeshBuilder.CreateCylinder("t",{diameter:6.4,height:12,tessellation:24},scene);t.position.set(p[0],6,p[1]);t.material=mBrick;uvs(t,4,2.4);cast(t);colliders.push({x:p[0],z:p[1],hw:3.7,hd:3.7,h:12});t.checkCollisions=true;
  var c=BABYLON.MeshBuilder.CreateCylinder("r",{diameterTop:0,diameterBottom:7.6,height:5.5,tessellation:24},scene);c.position.set(p[0],14.7,p[1]);c.material=mRoof;uvs(c,4,1.5);cast(c);
  var s=BABYLON.MeshBuilder.CreateSphere("o",{diameter:.8},scene);s.position.set(p[0],17.7,p[1]);s.material=flat(1,.8,.3,.7,[.4,.3,.05]);
 });
 // keep with dome
-var keep=box(0,9,17,9,11,mBrick);
+var keep=box(-5.05,9,6.9,9,11,mBrick);box(5.05,9,6.9,9,11,mBrick);box(0,14,3.2,9,1,mBrick);
+var lint=BABYLON.MeshBuilder.CreateBox("lint",{width:3.3,height:4,depth:11},scene);lint.position.set(0,7,9);lint.material=mBrick;
+var kfloor=BABYLON.MeshBuilder.CreateBox("kf",{width:3.2,height:.05,depth:10.5},scene);kfloor.position.set(0,.03,9);kfloor.material=mWood;
+var kl=new BABYLON.PointLight("kl",new BABYLON.Vector3(0,3,10),scene);kl.diffuse=new BABYLON.Color3(1,.7,.4);kl.intensity=.7;kl.range=8;
 var dome=BABYLON.MeshBuilder.CreateSphere("d",{diameter:10,segments:32,slice:.5},scene);dome.position.set(0,9,9);dome.material=pbr("dome","roof_tiles_14",4,3,new BABYLON.Color3(.4,.7,.75),.3);cast(dome);
 var spire=BABYLON.MeshBuilder.CreateCylinder("sp",{diameterTop:0,diameterBottom:.5,height:3.5},scene);spire.position.set(0,15,9);spire.material=flat(1,.8,.3,.8,[.4,.3,.05]);
 // keep door and windows (glowing)
-var door=BABYLON.MeshBuilder.CreateBox("door",{width:3,height:5,depth:.3},scene);door.position.set(0,2.5,3.4);door.material=mWood;
-var palace=BABYLON.MeshBuilder.CreatePlane("palace",{width:17,height:17/1.894},scene);palace.position.set(0,17/1.894/2,3.44);
-var pm=new BABYLON.StandardMaterial("palace",scene);var pt=new BABYLON.Texture("./palace.webp",scene);pt.hasAlpha=true;pm.diffuseTexture=pt;pm.useAlphaFromDiffuseTexture=true;pm.alphaCutOff=.5;pm.transparencyMode=1;pm.specularColor=new BABYLON.Color3(0,0,0);pm.emissiveTexture=pt;pm.emissiveColor=new BABYLON.Color3(.2,.18,.16);pm.diffuseColor=new BABYLON.Color3(1,.95,.9);pm.backFaceCulling=true;palace.material=pm;palace.isPickable=false;door.setEnabled(false);
+var doorPivot=new BABYLON.TransformNode("doorPivot",scene);doorPivot.position.set(-1.40,0,3.36);
+var door=BABYLON.MeshBuilder.CreateBox("door",{width:2.74,height:4.74,depth:.28},scene);door.position.set(1.37,2.37,0);door.parent=doorPivot;door.material=mWood;cast(door);
+var palace=new BABYLON.TransformNode("palace",scene);palace.position.set(0,0,3.44);
+var PW=17,PH=17/1.894;
+function palacePart(nm,x0,x1,y0,y1){
+ var w=x1-x0,h=y1-y0;if(w<=0.002||h<=0.002)return null;
+ var m=BABYLON.MeshBuilder.CreatePlane(nm,{width:w,height:h},scene);
+ m.position.set((x0+x1)/2,(y0+y1)/2,0);m.parent=palace;
+ var mat=new BABYLON.StandardMaterial("pm_"+nm,scene);var t=new BABYLON.Texture("models/palace.webp",scene);t.hasAlpha=true;
+ t.uOffset=(x0+PW/2)/PW;t.uScale=w/PW;t.vOffset=y0/PH;t.vScale=h/PH;
+ mat.diffuseTexture=t;mat.useAlphaFromDiffuseTexture=true;mat.alphaCutOff=.5;mat.transparencyMode=1;mat.specularColor=new BABYLON.Color3(0,0,0);
+ mat.emissiveTexture=t;mat.emissiveColor=new BABYLON.Color3(.2,.18,.16);mat.diffuseColor=new BABYLON.Color3(1,.95,.9);mat.backFaceCulling=true;
+ m.material=mat;m.isPickable=false;return m;
+}
+palacePart("palL",-PW/2,-1.40,0,PH);
+palacePart("palR",1.33,PW/2,0,PH);
+palacePart("palT",-1.40,1.33,4.72,PH);
+// ---- interior room behind the gate (hidden until the door opens) ----
+var interior=new BABYLON.TransformNode("interior",scene);
+(function(){
+ var wallM=flat(.52,.46,.38,0,[.22,.185,.145]),floorM=flat(.40,.34,.27,0,[.16,.135,.105]);wallM.maxSimultaneousLights=8;floorM.maxSimultaneousLights=8;
+ function box(n,w,h,d,x,y,z,mat){var m=BABYLON.MeshBuilder.CreateBox(n,{width:w,height:h,depth:d},scene);m.position.set(x,y,z);m.material=mat;m.parent=interior;cast(m);return m}
+ box("inFloor",13,.3,11.4,0,-.15,9.2,floorM);
+ box("inCeil",13,.3,11.4,0,6.2,9.2,wallM);
+ box("inBack",13,6.2,.3,0,3.1,14.9,wallM);
+ box("inL",.3,6.2,11.4,-6.5,3.1,9.2,wallM);
+ box("inR",.3,6.2,11.4,6.5,3.1,9.2,wallM);
+ box("inStep",4.4,.28,1.2,0,.14,4.2,floorM);
+ box("inCr1",.9,.9,.9,-2.6,.45,6.4,wallM);box("inCr2",.7,.7,.7,-1.7,.35,6.9,wallM);
+ var lampF=BABYLON.MeshBuilder.CreateSphere("inLamp",{diameter:.5},scene);lampF.position.set(0,3.9,5.2);lampF.material=flat(1,.78,.4,0,[1,.62,.25]);lampF.parent=interior;
+ var rug=BABYLON.MeshBuilder.CreateGround("inRug",{width:5,height:7},scene);rug.position.set(0,.03,9);rug.material=flat(.42,.12,.10,0,[.07,.02,.02]);rug.parent=interior;
+ [1,-1].forEach(function(sd){
+  var br=BABYLON.MeshBuilder.CreateCylinder("br"+sd,{diameterTop:.36,diameterBottom:.5,height:.7},scene);br.position.set(sd*3.4,1.6,6.2);br.material=flat(.18,.16,.14,0);br.parent=interior;cast(br);
+  var fl=BABYLON.MeshBuilder.CreateSphere("fl"+sd,{diameter:.34},scene);fl.position.set(sd*3.4,2.05,6.2);fl.material=flat(1,.72,.3,0,[1,.55,.15]);fl.parent=interior;});
+ window.__inLights=[new BABYLON.PointLight("inL0",new BABYLON.Vector3(0,3.6,5.2),scene),new BABYLON.PointLight("inL1",new BABYLON.Vector3(-3.4,2.4,6.2),scene),new BABYLON.PointLight("inL2",new BABYLON.Vector3(3.4,2.4,6.2),scene),new BABYLON.PointLight("inL3",new BABYLON.Vector3(0,4.2,11.5),scene)];
+ window.__inLights.forEach(function(l){l.diffuse=new BABYLON.Color3(1,.72,.42)});window.__inLights[0].intensity=1.5;window.__inLights[0].range=13;
+ window.__inLights.forEach(function(l){if(!l.intensity)l.intensity=.9;if(!l.range)l.range=16;l.setEnabled(false)});
+})();
+interior.setEnabled(false);
+
 // mosque (user facade image) with a solid body behind it
 function facade(name,file,x,z,w,ratio,bodyH,depth){var h=w/ratio;var body=box(x,z,w-.4,bodyH,depth,mBrick);var pl=BABYLON.MeshBuilder.CreatePlane(name,{width:w,height:h},scene);pl.position.set(x,h/2,z-depth/2-.05);var m=new BABYLON.StandardMaterial(name,scene);var t=new BABYLON.Texture(file,scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.alphaCutOff=.5;m.transparencyMode=1;m.specularColor=new BABYLON.Color3(0,0,0);m.emissiveTexture=t;m.emissiveColor=new BABYLON.Color3(.2,.18,.16);m.diffuseColor=new BABYLON.Color3(1,.95,.9);pl.material=m;pl.isPickable=false;return pl}
-facade("mosque","./mosque.webp",-13,19,10,1.524,3.9,5);
-facade("houseA","./houseA.webp",16.5,11,7,.967,6.9,5);
-facade("houseB","./houseB.webp",17,-14,8,1.5,4.8,5);
-facade("stall1","./stall.webp",-7,-6,4.6,1.5,2.8,1.2);facade("stall2","./stall.webp",10,-3,4.6,1.5,2.8,1.2);
+facade("mosque","models/mosque.webp",-13,19,10,1.524,3.9,5);
+facade("houseA","models/houseA.webp",16.5,11,7,.967,6.9,5);
+facade("houseB","models/houseB.webp",17,-14,8,1.5,4.8,5);
+facade("stall1","models/stall.webp",-7,-6,4.6,1.5,2.8,1.2);facade("stall2","models/stall.webp",10,-3,4.6,1.5,2.8,1.2);
 function prop(file,x,z,w,ratio,solid){var h=w/ratio;var pl=BABYLON.MeshBuilder.CreatePlane("prop",{width:w,height:h},scene);pl.position.set(x,h/2,z);pl.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;var m=propMats[file];if(!m){m=propMats[file]=new BABYLON.StandardMaterial("pm",scene);var t=new BABYLON.Texture(file,scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.alphaCutOff=.5;m.transparencyMode=1;m.specularColor=new BABYLON.Color3(0,0,0);m.emissiveTexture=t;m.emissiveColor=new BABYLON.Color3(.2,.18,.16);m.diffuseColor=new BABYLON.Color3(1,.95,.9)}pl.material=m;pl.isPickable=false;if(solid)colliders.push({x:x,z:z,hw:w/2,hd:w/2});return pl}
 var propMats={};
-prop("./crate.webp",-4.6,-4.8,1.5,1.5,true);prop("./crate.webp",-3.6,-5.4,1.0,1.5,true);prop("./crate.webp",8.0,-1.2,1.3,1.5,true);prop("./crate.webp",-9.2,-11,1.6,1.5,true);prop("./crate.webp",12.8,-14.5,1.2,1.5,true);
-prop("./jar.webp",-6.2,-4.6,.8,.711,true);prop("./jar.webp",7.6,-4.2,.8,.711,true);prop("./jar.webp",14.2,8.4,.9,.711,true);prop("./jar.webp",-10.5,15.2,.8,.711,true);prop("./jar.webp",-17,12,.8,.711,true);prop("./banner.webp",-4.5,-22.3,1.7,.706,false);prop("./banner.webp",4.5,-22.3,1.7,.706,false);prop("./banner.webp",-6.5,3,1.7,.706,false);prop("./banner.webp",6.5,3,1.7,.706,false);
-prop("./villager1.webp",-1.8,-7.5,.7,.359,false);prop("./villager1.webp",8.6,-5.5,.7,.359,false);
-prop("./villager2.webp",-5.2,-8.2,.6,.298,false);prop("./villager2.webp",11.4,-6.5,.6,.298,false);
+prop("models/crate.webp",-4.6,-4.8,1.5,1.5,true);prop("models/crate.webp",-3.6,-5.4,1.0,1.5,true);prop("models/crate.webp",8.0,-1.2,1.3,1.5,true);prop("models/crate.webp",-9.2,-11,1.6,1.5,true);prop("models/crate.webp",12.8,-14.5,1.2,1.5,true);
+prop("models/jar.webp",-6.2,-4.6,.8,.711,true);prop("models/jar.webp",7.6,-4.2,.8,.711,true);prop("models/jar.webp",14.2,8.4,.9,.711,true);prop("models/jar.webp",-10.5,15.2,.8,.711,true);prop("models/jar.webp",-17,12,.8,.711,true);prop("models/banner.webp",-4.5,-22.3,1.7,.706,false);prop("models/banner.webp",4.5,-22.3,1.7,.706,false);prop("models/banner.webp",-6.5,3,1.7,.706,false);prop("models/banner.webp",6.5,3,1.7,.706,false);
+prop("models/villager1.webp",-1.8,-7.5,.7,.359,false);prop("models/villager1.webp",8.6,-5.5,.7,.359,false);
+prop("models/villager2.webp",-5.2,-8.2,.6,.298,false);prop("models/villager2.webp",11.4,-6.5,.6,.298,false);
 
-(function(){var gm=new BABYLON.StandardMaterial("gatem",scene);var gt=new BABYLON.Texture("./gate.webp",scene);gt.hasAlpha=true;gm.diffuseTexture=gt;gm.useAlphaFromDiffuseTexture=true;gm.alphaCutOff=.5;gm.transparencyMode=1;gm.specularColor=new BABYLON.Color3(0,0,0);gm.emissiveTexture=gt;gm.emissiveColor=new BABYLON.Color3(.25,.22,.2);gm.backFaceCulling=false;
+(function(){var gm=new BABYLON.StandardMaterial("gatem",scene);var gt=new BABYLON.Texture("models/gate.webp",scene);gt.hasAlpha=true;gm.diffuseTexture=gt;gm.useAlphaFromDiffuseTexture=true;gm.alphaCutOff=.5;gm.transparencyMode=1;gm.specularColor=new BABYLON.Color3(0,0,0);gm.emissiveTexture=gt;gm.emissiveColor=new BABYLON.Color3(.25,.22,.2);gm.backFaceCulling=false;
 var gp=BABYLON.MeshBuilder.CreatePlane("gate",{width:11.2,height:10.96},scene);gp.position.set(0,4.3,-R-T/2-.06);gp.material=gm;
 colliders.push({x:-3.5,z:-R,hw:1.0,hd:1.7});colliders.push({x:3.5,z:-R,hw:1.0,hd:1.7});})();
-prop("./barrel.webp",-3.2,-4.6,1.0,.87,true);prop("./barrel.webp",-10.2,-10.2,1.1,.87,true);prop("./barrel.webp",9.4,-1.0,1.0,.87,true);prop("./barrel.webp",13.6,-13.6,1.0,.87,true);prop("./barrel.webp",-9,16,1.0,.87,true);
-(function(){var mh=14,mw=mh*.206;var pl=BABYLON.MeshBuilder.CreatePlane("minaret",{width:mw,height:mh},scene);pl.position.set(-19.8,mh/2,18);pl.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;var m=new BABYLON.StandardMaterial("minaret",scene);var t=new BABYLON.Texture("./minaret.webp",scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.alphaCutOff=.5;m.transparencyMode=1;m.specularColor=new BABYLON.Color3(0,0,0);m.emissiveTexture=t;m.emissiveColor=new BABYLON.Color3(.2,.18,.16);m.diffuseColor=new BABYLON.Color3(1,.95,.9);pl.material=m;pl.isPickable=false;colliders.push({x:-19.8,z:18,hw:1.2,hd:1.2})})();
+prop("models/barrel.webp",-3.2,-4.6,1.0,.87,true);prop("models/barrel.webp",-10.2,-10.2,1.1,.87,true);prop("models/barrel.webp",9.4,-1.0,1.0,.87,true);prop("models/barrel.webp",13.6,-13.6,1.0,.87,true);prop("models/barrel.webp",-9,16,1.0,.87,true);
+(function(){var mh=14,mw=mh*.206;var pl=BABYLON.MeshBuilder.CreatePlane("minaret",{width:mw,height:mh},scene);pl.position.set(-19.8,mh/2,18);pl.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;var m=new BABYLON.StandardMaterial("minaret",scene);var t=new BABYLON.Texture("models/minaret.webp",scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.alphaCutOff=.5;m.transparencyMode=1;m.specularColor=new BABYLON.Color3(0,0,0);m.emissiveTexture=t;m.emissiveColor=new BABYLON.Color3(.2,.18,.16);m.diffuseColor=new BABYLON.Color3(1,.95,.9);pl.material=m;pl.isPickable=false;colliders.push({x:-19.8,z:18,hw:1.2,hd:1.2})})();
 var warm=flat(.1,.05,.02,0,[1,.6,.2]);
 [-4,4].forEach(function(x){var w=BABYLON.MeshBuilder.CreateBox("w",{width:1.1,height:2.2,depth:.3},scene);w.position.set(x,5.5,3.4);w.material=warm;w.setEnabled(false)});
 // watch tower
-var mn=BABYLON.MeshBuilder.CreateCylinder("mn",{diameter:2.6,height:17,tessellation:20},scene);mn.position.set(9,8.5,13);mn.material=mBrick;uvs(mn,2,3.4);cast(mn);mn.checkCollisions=true;colliders.push({x:9,z:13,hw:1.9,hd:1.9});
+var mn=BABYLON.MeshBuilder.CreateCylinder("mn",{diameter:2.6,height:17,tessellation:20},scene);mn.position.set(9,8.5,13);mn.material=mBrick;uvs(mn,2,3.4);cast(mn);mn.checkCollisions=true;colliders.push({x:9,z:13,hw:1.9,hd:1.9,h:17});
 var mc=BABYLON.MeshBuilder.CreateCylinder("mc",{diameterTop:0,diameterBottom:3.4,height:5.5},scene);mc.position.set(9,19.7,13);mc.material=mRoof;uvs(mc,2,1);cast(mc);
 // tents (cloth)
-function tent(x,z,col,ry){var t=BABYLON.MeshBuilder.CreateCylinder("tt",{diameterTop:0,diameterBottom:6.4,height:4.4,tessellation:8},scene);t.position.set(x,2.2,z);t.rotation.y=ry||0;t.material=col;cast(t);t.checkCollisions=true;colliders.push({x:x,z:z,hw:3.4,hd:3.4})}
+function tentMat(c1,c2){var dt=new BABYLON.DynamicTexture("tx",{width:256,height:256},scene,true);var g=dt.getContext();for(var i=0;i<8;i++){g.fillStyle=i%2?c2:c1;g.fillRect(i*32,0,32,256)}
+ g.fillStyle="#e8c15a";g.fillRect(0,196,256,10);g.fillRect(0,236,256,6);for(var i=0;i<8;i++){g.beginPath();g.moveTo(i*32+16,208);g.lineTo(i*32+28,222);g.lineTo(i*32+16,234);g.lineTo(i*32+4,222);g.closePath();g.fillStyle="#f6e3a1";g.fill();g.fillStyle=i%2?c1:c2;g.beginPath();g.arc(i*32+16,222,3,0,6.3);g.fill()}
+ for(var i=0;i<8;i++){g.fillStyle="rgba(232,193,90,.9)";g.fillRect(i*32-1,0,2,196)}
+ dt.update();var m=new BABYLON.StandardMaterial("tm",scene);m.diffuseTexture=dt;m.specularColor=new BABYLON.Color3(.05,.05,.05);m.backFaceCulling=false;return m}
+function tent(x,z,col,ry){var cols={a:["#8c1a14","#d9b878"],b:["#1f5a45","#e5d29a"],c:["#b89a62","#6a3b1e"]};var cc=col===cr?cols.a:col===cg?cols.b:cols.c;var m=tentMat(cc[0],cc[1]);
+ var prof=[];for(var i=0;i<=4;i++)prof.push(new BABYLON.Vector3(3.1,i*.5,0));
+ for(var i=1;i<=10;i++){var u=i/10;prof.push(new BABYLON.Vector3(3.1*(1-Math.pow(u,1.5)*.97)+0.05*u,2+Math.sin(u*Math.PI/2)*2.5*(1-.15*u*u)+u*.9,0))}
+ var t=BABYLON.MeshBuilder.CreateLathe("tt",{shape:prof,tessellation:24,sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);t.position.set(x,0,z);t.rotation.y=ry||0;t.material=m;cast(t);
+ var f=BABYLON.MeshBuilder.CreateSphere("fin",{diameter:.45},scene);f.position.set(x,5.55,z);f.material=flat(1,.8,.3,.8,[.5,.35,.05]);
+ var fp=BABYLON.MeshBuilder.CreateCylinder("fp",{diameter:.08,height:.7},scene);fp.position.set(x,5.2,z);fp.material=f.material;
+ var door=BABYLON.MeshBuilder.CreatePlane("tfl",{width:1.4,height:1.8},scene);door.position.set(x+Math.sin(ry||0)*3.08,.95,z+Math.cos(ry||0)*3.08);door.rotation.y=(ry||0);door.material=flat(.12,.05,.04,0);
+ for(var k=0;k<6;k++){var an=k*Math.PI/3+(ry||0),p=BABYLON.MeshBuilder.CreateCylinder("pole",{diameter:.1,height:2.7},scene);p.position.set(x+Math.cos(an)*3.45,1.35,z+Math.sin(an)*3.45);p.material=mWood;
+  var rp=BABYLON.MeshBuilder.CreateCylinder("rope",{diameter:.03,height:1.5},scene);rp.position.set(x+Math.cos(an)*3.25,1.2,z+Math.sin(an)*3.25);rp.rotation.z=Math.cos(an)*.9;rp.rotation.x=Math.sin(an)*.9;rp.material=mWood}
+ t.checkCollisions=true;colliders.push({x:x,z:z,hw:3.3,hd:3.3,h:5})}
 var cr=flat(.55,.1,.08,.1),cg=flat(.12,.3,.2,.1),cc=flat(.7,.6,.45,.05);
 tent(-13,-8,cr,.4);tent(-15,5,cg,.9);tent(13,-9,cr,.1);tent(15,1,cc,.6);
 // well
@@ -145,10 +224,10 @@ banner(-5.5,-22.4,0);banner(5.5,-22.4,0);banner(-7,3,0);banner(7,3,0);
 // torches with fire and flickering light
 var fireTex=new BABYLON.DynamicTexture("ft",128,scene,true);var fc=fireTex.getContext();var gr=fc.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,240,180,1)");gr.addColorStop(.35,"rgba(255,150,40,.8)");gr.addColorStop(1,"rgba(255,60,0,0)");fc.fillStyle=gr;fc.fillRect(0,0,128,128);fireTex.update();
 var torchLights=[];
-function torch(x,z,y){var s=BABYLON.MeshBuilder.CreateCylinder("ts",{diameterTop:.25,diameterBottom:.15,height:1.6},scene);s.position.set(x,y,z);s.material=mWood;s.isVisible=false;prop("./torch.webp",x,z,.9,.414,false);
+function torch(x,z,y){var s=BABYLON.MeshBuilder.CreateCylinder("ts",{diameterTop:.25,diameterBottom:.15,height:1.6},scene);s.position.set(x,y,z);s.material=mWood;s.isVisible=false;prop("models/torch.webp",x,z,.9,.414,false);
  var ps=new BABYLON.ParticleSystem("fire",mobile?25:60,scene);ps.particleTexture=fireTex;ps.emitter=new BABYLON.Vector3(x,1.5,z);ps.minEmitBox=new BABYLON.Vector3(-.05,0,-.05);ps.maxEmitBox=new BABYLON.Vector3(.05,0,.05);
  ps.color1=new BABYLON.Color4(1,.7,.2,1);ps.color2=new BABYLON.Color4(1,.35,.05,1);ps.colorDead=new BABYLON.Color4(.2,0,0,0);ps.minSize=.3;ps.maxSize=.55;ps.minLifeTime=.3;ps.maxLifeTime=.7;ps.emitRate=40;ps.blendMode=BABYLON.ParticleSystem.BLENDMODE_ADD;ps.gravity=new BABYLON.Vector3(0,3,0);ps.direction1=new BABYLON.Vector3(-.3,1,-.3);ps.direction2=new BABYLON.Vector3(.3,1.5,.3);ps.start();
- var l=new BABYLON.PointLight("tl",new BABYLON.Vector3(x,y+1.2,z),scene);l.diffuse=new BABYLON.Color3(1,.55,.2);l.intensity=1.1;l.range=14;torchLights.push(l)}
+ var l=new BABYLON.PointLight("tl",new BABYLON.Vector3(x,y+1.2,z),scene);l.diffuse=new BABYLON.Color3(1,.58,.26);l.intensity=.8;l.range=10.5;torchLights.push(l)}
 torch(-3,-22,1.5);torch(3,-22,1.5);torch(-3,3.6,1.8);torch(3,3.6,1.8);torch(-12,-1,1.5);torch(12,-2,1.5);
 // dust motes in the sunlight
 var dust=new BABYLON.ParticleSystem("dust",mobile?80:200,scene);dust.particleTexture=fireTex;dust.emitter=new BABYLON.Vector3(0,3,0);dust.minEmitBox=new BABYLON.Vector3(-40,0,-40);dust.maxEmitBox=new BABYLON.Vector3(40,6,40);dust.color1=new BABYLON.Color4(1,.85,.6,.25);dust.color2=new BABYLON.Color4(1,.7,.4,.15);dust.colorDead=new BABYLON.Color4(1,.8,.5,0);dust.minSize=.08;dust.maxSize=.2;dust.minLifeTime=6;dust.maxLifeTime=10;dust.emitRate=25;dust.gravity=new BABYLON.Vector3(.2,.05,.1);dust.direction1=new BABYLON.Vector3(-.3,.1,-.3);dust.direction2=new BABYLON.Vector3(.3,.3,.3);dust.blendMode=BABYLON.ParticleSystem.BLENDMODE_ADD;dust.start();
@@ -162,7 +241,7 @@ for(var i=0;i<26;i++){var a=Math.random()*Math.PI*2,r=34+Math.random()*50;var x=
 // ---- the commander: 2D billboard from the user's own hero image ----
 var cmdH=2.7,cmdW=cmdH*695/1492;
 var cmd=BABYLON.MeshBuilder.CreatePlane("cmd",{width:cmdW,height:cmdH},scene);cmd.position.set(4.5,cmdH/2,-9);cmd.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;
-var cmat=new BABYLON.StandardMaterial("cm",scene);var ct=new BABYLON.Texture("./hero.png",scene,false,true,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);ct.hasAlpha=true;cmat.diffuseTexture=ct;cmat.emissiveTexture=ct;cmat.emissiveColor=new BABYLON.Color3(.62,.58,.55);cmat.diffuseColor=new BABYLON.Color3(.5,.5,.5);cmat.specularColor=new BABYLON.Color3(0,0,0);cmat.backFaceCulling=false;cmat.opacityTexture=ct;ct.getAlphaFromRGB=false;cmat.transparencyMode=BABYLON.Material.MATERIAL_ALPHATEST;cmat.alphaCutOff=.5;cmd.material=cmat;
+var cmat=new BABYLON.StandardMaterial("cm",scene);var ct=new BABYLON.Texture("models/hero.png",scene,false,true,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);ct.hasAlpha=true;cmat.diffuseTexture=ct;cmat.emissiveTexture=ct;cmat.emissiveColor=new BABYLON.Color3(.62,.58,.55);cmat.diffuseColor=new BABYLON.Color3(.5,.5,.5);cmat.specularColor=new BABYLON.Color3(0,0,0);cmat.backFaceCulling=false;cmat.opacityTexture=ct;ct.getAlphaFromRGB=false;cmat.transparencyMode=BABYLON.Material.MATERIAL_ALPHATEST;cmat.alphaCutOff=.5;cmd.material=cmat;
 var blob=BABYLON.MeshBuilder.CreateDisc("blob",{radius:.9,tessellation:24},scene);blob.rotation.x=Math.PI/2;blob.position.set(4.5,.04,-9);var bm=new BABYLON.StandardMaterial("bm",scene);bm.diffuseColor=new BABYLON.Color3(0,0,0);bm.alpha=.35;bm.specularColor=new BABYLON.Color3(0,0,0);blob.material=bm;
 colliders.push({x:4.5,z:-9,hw:.9,hd:.9});var cmdTalked=false;
 // ---- the guardian (detailed) ----
@@ -185,28 +264,78 @@ var legL=limb(-.2,.95,.28,.95,mTrous,true),legR=limb(.2,.95,.28,.95,mTrous,true)
 // ---- CC0 rigged character (Vuena blocky pack) replaces the box-built fallback ----
 var anims={},curAnim=null,charReady=false;
 var oldParts=model.getChildren().slice();
-BABYLON.SceneLoader.ImportMesh("","./","blocky_03_knight.glb",scene,function(meshes,ps,skels,groups){
- var root=meshes[0];root.parent=model;root.scaling.scaleInPlace(1.05);
- meshes.forEach(function(m){if(m.getTotalVertices&&m.getTotalVertices()>0){sg.addShadowCaster(m);m.receiveShadows=true;m.alwaysSelectAsActiveMesh=true}});
+BABYLON.SceneLoader.ImportMesh("","models/","knightq.glb",scene,function(meshes,ps,skels,groups){
+ var root=meshes[0];root.parent=model;window.__pRoot=root;
+ var mn=new BABYLON.Vector3(1e9,1e9,1e9),mx=mn.scale(-1);
+ meshes.forEach(function(m){if(m.getTotalVertices&&m.getTotalVertices()>0){m.refreshBoundingInfo();var bb=m.getBoundingInfo().boundingBox;mn=BABYLON.Vector3.Minimize(mn,bb.minimumWorld);mx=BABYLON.Vector3.Maximize(mx,bb.maximumWorld)}});
+ var hh=Math.max(.01,mx.y-mn.y),k=1.85/hh;root.scaling.scaleInPlace(k);root.computeWorldMatrix(true);
+ meshes.forEach(function(m){if(m.getTotalVertices&&m.getTotalVertices()>0){sg.addShadowCaster(m);m.receiveShadows=true;m.alwaysSelectAsActiveMesh=true;
+  if(m.material){var mt=m.material;(mt.subMaterials||[mt]).forEach(function(q){if(!q)return;var n=(q.name||"").toLowerCase();var C=BABYLON.Color3;
+   if(n.indexOf("armor")>=0){q.albedoColor=new C(.34,.27,.20);q.metallic=.06;q.roughness=.86;q.emissiveColor=new C(.045,.035,.026)}
+   else if(n.indexOf("boots")>=0){q.albedoColor=new C(.30,.18,.10);q.emissiveColor=new C(.03,.018,.01)}})}}});
+ var gear=[];
+ function bone(n){return scene.getTransformNodeByName(n)||scene.getNodeByName(n)}
+ function mk(nm,parent,inv){var t=new BABYLON.TransformNode(nm,scene);t.parent=parent;parent.computeWorldMatrix(true);var sc=parent.absoluteScaling||new BABYLON.Vector3(1,1,1);t.scaling.set(1/(Math.abs(sc.x)||1),1/(Math.abs(sc.y)||1),1/(Math.abs(sc.z)||1));return t}
+ function pbr(c,m,r){var q=new BABYLON.PBRMaterial("g",scene);q.albedoColor=c;q.metallic=m;q.roughness=r;return q}
+ var steel=pbr(new BABYLON.Color3(.72,.74,.78),.9,.35),gold=pbr(new BABYLON.Color3(.85,.65,.2),.9,.3),cloth=pbr(new BABYLON.Color3(.92,.88,.78),0,.9),red=pbr(new BABYLON.Color3(.5,.08,.08),0,.8),lea=pbr(new BABYLON.Color3(.25,.14,.07),0,.9);
+ var hd=bone("Head");
+ if(hd){var H=mk("hg",hd);
+  var felt=pbr(new BABYLON.Color3(.72,.66,.55),0,.95),band=pbr(new BABYLON.Color3(.45,.08,.08),0,.8);
+  var cp=BABYLON.MeshBuilder.CreateCylinder("cp",{height:.3,diameterTop:.3,diameterBottom:.46,tessellation:20},scene);cp.parent=H;cp.position.y=.4;cp.material=felt;gear.push(cp);
+  var cs=BABYLON.MeshBuilder.CreateSphere("cs",{diameter:.3,segments:10},scene);cs.parent=H;cs.position.y=.55;cs.scaling.set(1,.55,1);cs.material=felt;gear.push(cs);
+  var bd=BABYLON.MeshBuilder.CreateTorus("bd",{diameter:.46,thickness:.07,tessellation:24},scene);bd.parent=H;bd.position.y=.28;bd.material=band;gear.push(bd);
+  var bd2=BABYLON.MeshBuilder.CreateTorus("bd2",{diameter:.44,thickness:.045,tessellation:24},scene);bd2.parent=H;bd2.position.y=.19;bd2.material=steel;gear.push(bd2);
+  var brd=pbr(new BABYLON.Color3(.1,.06,.04),0,.95);
+  var bz=BABYLON.MeshBuilder.CreateSphere("brd",{diameter:.3,segments:10},scene);bz.parent=H;bz.position.set(0,.02,.12);bz.scaling.set(.95,.8,.6);bz.material=brd;gear.push(bz);
+  var ms=BABYLON.MeshBuilder.CreateTorus("ms",{diameter:.2,thickness:.04,tessellation:16},scene);ms.parent=H;ms.position.set(0,.1,.12-.01);ms.rotation.x=Math.PI/2;ms.scaling.set(1,.6,1);ms.material=brd;gear.push(ms);
+  window.__H=H}
+ var tr=bone("Torso");
+ if(tr){var T=mk("tg",tr);
+  var mail=pbr(new BABYLON.Color3(.68,.7,.74),.45,.45),kaf=pbr(new BABYLON.Color3(.55,.17,.1),0,.85),kaf2=pbr(new BABYLON.Color3(.8,.62,.25),.3,.6);
+  var ch=BABYLON.MeshBuilder.CreateCylinder("mail",{height:.55,diameterTop:.5,diameterBottom:.42,tessellation:20},scene);ch.parent=T;ch.position.y=.12;ch.scaling.set(1.05,1,.72);ch.material=mail;gear.push(ch);
+  var kf=BABYLON.MeshBuilder.CreateCylinder("kaf",{height:.26,diameterTop:.42,diameterBottom:.5,tessellation:20},scene);kf.parent=T;kf.position.y=-.22;kf.scaling.set(1.05,1,.75);kf.material=kaf;gear.push(kf);
+  var sa=BABYLON.MeshBuilder.CreateTorus("sash",{diameter:.42,thickness:.07,tessellation:20},scene);sa.parent=T;sa.position.y=-.1;sa.scaling.set(1.05,1,.75);sa.material=kaf2;gear.push(sa);
+  [-1,1].forEach(function(sd){var pa=BABYLON.MeshBuilder.CreateSphere("pa",{diameter:.26,segments:10},scene);pa.parent=T;pa.position.set(sd*.3,.31,0);pa.scaling.set(1,.7,1);pa.material=lea;gear.push(pa);var rv=BABYLON.MeshBuilder.CreateSphere("rv",{diameter:.07},scene);rv.parent=T;rv.position.set(sd*.3,.38,0);rv.material=gold;gear.push(rv)});
+  window.__T=T}
+ var hand=bone("Palm.R");
+ if(hand){var Hd=mk("sw",hand);
+  for(var q=0;q<5;q++){var sg2=BABYLON.MeshBuilder.CreateBox("bl"+q,{width:.012,height:.2,depth:.06-q*.005},scene);sg2.parent=Hd;sg2.position.set(0,-.2-q*.19,q*q*.012);sg2.rotation.x=-q*.07;sg2.material=steel;gear.push(sg2)}
+  var gd=BABYLON.MeshBuilder.CreateBox("gd",{width:.04,height:.035,depth:.22},scene);gd.parent=Hd;gd.position.set(0,-.1,0);gd.material=gold;gear.push(gd);
+  Hd.rotation.z=-3*Math.PI/4;window.__S=Hd}
+ var arm=bone("LowerArm.L");
+ if(arm){var A=mk("sh",arm);
+  var sh=BABYLON.MeshBuilder.CreateCylinder("shd",{height:.04,diameter:.55,tessellation:24},scene);sh.parent=A;sh.rotation.x=Math.PI/2;sh.position.set(0,-.12,.12);sh.material=red;gear.push(sh);
+  var bs=BABYLON.MeshBuilder.CreateSphere("bs",{diameter:.14},scene);bs.parent=A;bs.position.set(0,-.12,.15);bs.material=gold;gear.push(bs);window.__A=A}
+ gear.forEach(function(m){sg.addShadowCaster(m);m.alwaysSelectAsActiveMesh=true});
+ if(/dbg/.test(location.hash))setTimeout(function(){var o=[];["Head","Palm.R","LowerArm.L","Head_end","Torso"].forEach(function(n){var b=bone(n);if(!b)return;b.computeWorldMatrix(true);var p=b.getAbsolutePosition(),m=b.getWorldMatrix(),f=function(x,y,z){return BABYLON.Vector3.TransformNormal(new BABYLON.Vector3(x,y,z),m).normalize()};var r=function(v){return v.asArray().map(function(q){return q.toFixed(2)}).join(",")};o.push(n+" p"+r(p)+" X"+r(f(1,0,0))+" Y"+r(f(0,1,0))+" Z"+r(f(0,0,1))+" s"+r(b.absoluteScaling))});o.push("player"+player.position.asArray().join(","));document.title=o.join(" | ")},3000);
+ var hb=bone("Head"),tb2=bone("Torso"),hp=bone("Hips");if(hb&&tb2){var hs=hb.scaling.clone(),ts=tb2.scaling.clone(),ps=hp?hp.scaling.clone():null;scene.onBeforeRenderObservable.add(function(){tb2.scaling.set(ts.x*1.22,ts.y,ts.z*1.0);hb.scaling.set(hs.x*.64/1.22,hs.y*.66,hs.z*.66);if(hp)hp.scaling.set(ps.x*.95,ps.y,ps.z)})}
+ var map={idle:"Idle",walk:"Walking",run:"Run",punch:"Run_swordAttack"};
  groups.forEach(function(g){g.stop();anims[g.name]=g});
+ Object.keys(map).forEach(function(k){var f=null;for(var gi=0;gi<groups.length;gi++){var nm=groups[gi].name;if(nm===map[k]||nm.split("|").pop()===map[k]){f=groups[gi];break}}if(f)anims[k]=f});
  oldParts.forEach(function(n){n.setEnabled(false)});charReady=true;playAnim("idle");
 },null,function(sc,msg){console.log("model load failed: "+msg)});
-function playAnim(n){if(!charReady||curAnim===n||!anims[n])return;if(curAnim&&anims[curAnim])anims[curAnim].stop();anims[n].start(true,n=="run"?1.0:1.0);curAnim=n}
+var fadeFrom=null,fadeT=0;
+function playAnim(n){if(!charReady||curAnim===n||!anims[n])return;var to=anims[n],from=curAnim?anims[curAnim]:null;
+ to.start(true,1.0);
+ if(from&&from!==to){to.setWeightForAllAnimatables(0);fadeFrom=from;fadeT=0;}
+ else{to.setWeightForAllAnimatables(1);fadeFrom=null;}
+ curAnim=n}
+function stepFade(dt){if(!fadeFrom)return;fadeT+=dt;var a=Math.min(1,fadeT/0.22);var to=anims[curAnim];if(to)to.setWeightForAllAnimatables(a);fadeFrom.setWeightForAllAnimatables(1-a);if(a>=1){fadeFrom.stop();fadeFrom=null}}
 // lantern on belt
 var lamp=BABYLON.MeshBuilder.CreateSphere("lamp",{diameter:.16},scene);lamp.material=flat(1,.8,.4,0,[1,.7,.25]);lamp.parent=model;lamp.position.set(-.45,.85,.1);
-var pl=new BABYLON.PointLight("pl",new BABYLON.Vector3(0,0,0),scene);pl.parent=lamp;pl.diffuse=new BABYLON.Color3(1,.7,.35);pl.intensity=.6;pl.range=9;
+var pl=new BABYLON.PointLight("pl",new BABYLON.Vector3(0,0,0),scene);pl.parent=lamp;pl.diffuse=new BABYLON.Color3(1,.74,.42);pl.intensity=.95;pl.range=11;
 
 // ---- optional direction-sprite player (his hero image: front, side, back) ----
-// Files: ./hero.png (front, required), ./hero_side.png (facing right), ./hero_back.png (optional).
+// Files: models/hero.png (front, required), models/hero_side.png (facing right), models/hero_back.png (optional).
 // Missing views fall back to the front image. Turn on with #sprite in the link, or set USE_SPRITE=true.
-var USE_SPRITE=location.hash.indexOf("knight")<0,spr=null,sprTex={};
+var USE_SPRITE=location.hash.indexOf("sprite")>=0,spr=null,sprTex={};
 function makeSprite(){
  var H=2.7,W=H*695/1492;
  spr=BABYLON.MeshBuilder.CreatePlane("spr",{width:W,height:H},scene);spr.parent=player;spr.position.y=H/2;spr.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;
  var m=new BABYLON.StandardMaterial("sm",scene);m.emissiveColor=new BABYLON.Color3(.62,.58,.55);m.diffuseColor=new BABYLON.Color3(.5,.5,.5);m.specularColor=new BABYLON.Color3(0,0,0);m.backFaceCulling=false;m.transparencyMode=BABYLON.Material.MATERIAL_ALPHATEST;m.alphaCutOff=.5;spr.material=m;gl.addExcludedMesh(spr);
  function load(name,file,fallback){var img=new Image();img.onload=function(){setTex(name,file)};img.onerror=function(){if(fallback&&sprTex[fallback])sprTex[name]=sprTex[fallback]};img.src=file}
  function setTex(name,file){var t=new BABYLON.Texture(file,scene,false,true,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);t.hasAlpha=true;t.getAlphaFromRGB=false;sprTex[name]=t;if(name=="front"){m.diffuseTexture=t;m.emissiveTexture=t;m.opacityTexture=t}}
- var f=new Image();f.onload=function(){setTex("front","./hero.png");load("side","./hero_side.png","front");load("back","./hero_back.png","front")};f.src="./hero.png";
+ var f=new Image();f.onload=function(){setTex("front","models/hero.png");load("side","models/hero_side.png","front");load("back","models/hero_back.png","front")};f.src="models/hero.png";
  model.setEnabled(false);
 }
 function updateSprite(moving,t){
@@ -223,24 +352,67 @@ function updateSprite(moving,t){
 // ---- clues ----
 var cluePos=[[-16,-14],[16,-17],[-5,-1],[16,16],[-16,15]],clues=[],found=0;
 var scrollM=flat(.9,.8,.55,.5,[.5,.4,.12]);
-cluePos.forEach(function(p,i){var s=BABYLON.MeshBuilder.CreatePlane("cl",{width:1.5,height:.39},scene);s.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;s.position.set(p[0],1.4,p[1]);if(!window._scM){var m=new BABYLON.StandardMaterial("scm",scene);var t=new BABYLON.Texture("./scroll.webp",scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.emissiveColor=new BABYLON.Color3(.55,.55,.55);m.disableLighting=true;m.backFaceCulling=false;window._scM=m}s.material=window._scM;
+cluePos.forEach(function(p,i){var s=BABYLON.MeshBuilder.CreatePlane("cl",{width:1.5,height:.39},scene);s.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;s.position.set(p[0],1.4,p[1]);if(!window._scM){var m=new BABYLON.StandardMaterial("scm",scene);var t=new BABYLON.Texture("models/scroll.webp",scene);t.hasAlpha=true;m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.emissiveColor=new BABYLON.Color3(.55,.55,.55);m.disableLighting=true;m.backFaceCulling=false;window._scM=m}s.material=window._scM;
  var l=BABYLON.MeshBuilder.CreateCylinder("lt",{diameter:1.8,height:16,tessellation:20},scene);l.position.set(p[0],8,p[1]);var lm=flat(1,.8,.3,0,[1,.75,.25]);lm.alpha=.14;lm.disableLighting=true;l.material=lm;
  clues.push({s:s,l:l,x:p[0],z:p[1],got:false,i:i})});
-var gl=new BABYLON.GlowLayer("gl",scene);gl.intensity=.8;;gl.addExcludedMesh(cmd);if(USE_SPRITE)makeSprite();
+var gl=new BABYLON.GlowLayer("gl",scene);gl.intensity=.55;;gl.addExcludedMesh(cmd);if(USE_SPRITE)makeSprite();
+/* ---- player sprite (user's warrior photo) with a layered walk cycle: upper body + two legs drawn to a canvas texture. ---- */
+var WARRIOR_FILE="tex/warrior_sprite.webp",warr=null,wDir=1,wScreenFrac=.30;
+(function(){var im=new Image();im.onload=function(){try{
+ var SW=im.width,SH=im.height,OX=50,OY=60,CW=SW+2*OX,CH=SH+OY;
+ var dt=new BABYLON.DynamicTexture("warrdt",{width:CW,height:CH},scene,false,BABYLON.Texture.BILINEAR_SAMPLINGMODE);dt.hasAlpha=true;
+ var cx=dt.getContext();
+ var wp=BABYLON.MeshBuilder.CreatePlane("warr",{width:CW/CH,height:1},scene);wp.parent=player;wp.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;wp.isPickable=false;
+ var m=new BABYLON.StandardMaterial("warrm",scene);m.diffuseTexture=dt;m.emissiveTexture=dt;m.emissiveColor=new BABYLON.Color3(1,1,1);m.diffuseColor=new BABYLON.Color3(0,0,0);m.disableLighting=true;m.fogEnabled=false;m.specularColor=new BABYLON.Color3(0,0,0);m.opacityTexture=dt;m.backFaceCulling=false;m.transparencyMode=BABYLON.Material.MATERIAL_ALPHATESTANDBLEND;m.alphaCutOff=.15;wp.material=m;
+ var sh=BABYLON.MeshBuilder.CreateDisc("warrsh",{radius:.5,tessellation:28},scene);sh.parent=player;sh.rotation.x=Math.PI/2;sh.position.y=.04;sh.isPickable=false;
+ var sm=new BABYLON.StandardMaterial("warrshm",scene);sm.diffuseColor=sm.emissiveColor=new BABYLON.Color3(0,0,0);sm.specularColor=new BABYLON.Color3(0,0,0);sm.alpha=.38;sm.disableLighting=true;sh.material=sm;
+ try{gl.addExcludedMesh(wp);gl.addExcludedMesh(sh)}catch(e){}
+ var sc=document.createElement('canvas');sc.width=SW;sc.height=SH;var sx=sc.getContext('2d');sx.drawImage(im,0,0);
+ try{var id=sx.getImageData(0,0,SW,SH),dd=id.data;for(var yy=656;yy<SH;yy++)for(var xx=0;xx<SW;xx++){var q=(yy*SW+xx)*4,r=dd[q],g=dd[q+1],b=dd[q+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx>(yy<700?165:120)&&mx-mn<42&&dd[q+3]>0)dd[q+3]=0}sx.putImageData(id,0,0);im=sc}catch(e){}
+ var PX=160,PY=636;
+ var NEAR=[[40,630],[146,630],[146,722],[160,742],[195,775],[195,SH+5],[40,SH+5]];
+ var FAR=[[150,630],[SW+10,630],[SW+10,SH+5],[190,SH+5],[190,778],[158,748],[150,724]];
+ var UP=[[-OX,-OY],[SW+OX,-OY],[SW+OX,642],[150,642],[150,652],[-OX,652]];
+ function poly(p){cx.beginPath();for(var i=0;i<p.length;i++){i?cx.lineTo(p[i][0],p[i][1]):cx.moveTo(p[i][0],p[i][1])}cx.closePath();cx.clip()}
+ function leg(p,ang,lift){cx.save();cx.translate(OX,OY);cx.translate(PX,PY-lift);cx.rotate(ang);cx.translate(-PX,-PY);poly(p);cx.drawImage(im,0,0);cx.restore()}
+ function draw(ph,amp,t){
+  cx.clearRect(0,0,CW,CH);
+  var A=.27*amp,L=18*amp,s1=Math.sin(ph),s2=Math.sin(ph+Math.PI);
+  leg(FAR,-A*s2,L*Math.max(0,Math.cos(ph+Math.PI)));
+  leg(NEAR,-A*s1,L*Math.max(0,Math.cos(ph)));
+  var bob=amp*7*Math.abs(s1)+(1-amp)*Math.sin(t/700)*1.2,lean=.045*amp+.012*amp*Math.sin(2*ph);
+  cx.save();cx.translate(OX,OY);cx.translate(PX,PY+bob);cx.rotate(lean);cx.translate(-PX,-PY);poly(UP);cx.drawImage(im,0,0);cx.restore();
+  dt.update(true)}
+ draw(0,0,0);
+ warr={m:wp,sh:sh,w:CW/CH,k:CH/SH,draw:draw,ph:0,amp:0,last:0,lt:performance.now()};window.__warr=warr;model.setEnabled(false);
+}catch(e){console.error("warrior sprite failed",e)}};im.onerror=function(){};im.src=WARRIOR_FILE})();
+scene.onBeforeRenderObservable.add(function(){if(!warr)return;
+ var d=cam.radius,H=wScreenFrac*2*d*Math.tan(cam.fov/2)*warr.k;
+ var a=cam.alpha,fx=-Math.cos(a),fz=-Math.sin(a),sp=Math.hypot(vx,vz);
+ if(sp>.4){var sr=(vx*fz-vz*fx)/sp;if(sr>.25)wDir=1;else if(sr<-.25)wDir=-1}
+ var now=performance.now(),dtm=Math.min(.1,(now-warr.lt)/1000);warr.lt=now;
+ var tg=sp>.4?1:0;warr.amp+=(tg-warr.amp)*Math.min(1,dtm*12);if(warr.amp<.02&&!tg)warr.amp=0;
+ if(sp>.4)warr.ph+=sp*dtm*2*Math.PI/4.5;
+ else if(warr.ph%Math.PI>.05){var r=warr.ph%Math.PI;warr.ph+=Math.min(dtm*8,Math.PI-r)}
+ if(!window.__wfreeze&&(warr.amp>0||now-warr.last>60)&&now-warr.last>30){warr.last=now;warr.draw(warr.ph,warr.amp,now)}
+ warr.m.scaling.set(wDir*H,H,1);warr.m.position.y=H/2;
+ warr.sh.scaling.set(H*.55/warr.k,H*.55/warr.k,1);warr.sh.position.y=.04;
+ if(model.isEnabled())model.setEnabled(false)});
+
 
 // ---- camera + cinematic post ----
-var cam=new BABYLON.ArcRotateCamera("cam",-Math.PI/2,1.12,12,player.position,scene);cam.lowerRadiusLimit=6;cam.upperRadiusLimit=22;cam.lowerBetaLimit=.6;cam.upperBetaLimit=1.4;cam.attachControl(canvas,true);cam.panningSensibility=0;cam.wheelPrecision=40;cam.minZ=.3;cam.maxZ=400;
+var cam=new BABYLON.ArcRotateCamera("cam",-Math.PI/2,1.12,12,player.position,scene);cam.lowerRadiusLimit=2.5;cam.upperRadiusLimit=22;cam.lowerBetaLimit=.6;cam.upperBetaLimit=1.4;cam.attachControl(canvas,true);cam.panningSensibility=0;cam.wheelPrecision=40;cam.minZ=.3;cam.maxZ=400;
 if(location.hash.indexOf("in")>=0){player.position.set(2,0,-14);cam.alpha=Math.PI/2+0.9}
 var am=location.hash.match(/at(-?[\d.]+),(-?[\d.]+)/);if(am)player.position.set(parseFloat(am[1]),0,parseFloat(am[2]));
 var cam2=location.hash.match(/ca(-?[\d.]+)/);if(cam2)cam.alpha=parseFloat(cam2[1]);
 var bm=location.hash.match(/beta([0-9.]+)/);if(bm){cam.upperBetaLimit=1.6;cam.beta=parseFloat(bm[1]);cam.radius=22;cam.fov=1.1}
 var rm=location.hash.match(/rot(-?[\d.]+)/);if(rm){player.position.set(-1,0,-14);cam.alpha=-Math.PI/2;cam.radius=7;player.rotation.y=parseFloat(rm[1])}
-if(location.hash.indexOf("talk")>=0){player.position.set(1,0,-11);cam.alpha=-Math.PI/2+.5;cam.radius=6}
-scene.collisionsEnabled=true;cam.checkCollisions=true;cam.collisionRadius=new BABYLON.Vector3(1.2,1.2,1.2);
+var zm=location.hash.match(/zoom([0-9.]+)/);if(zm){cam.lowerRadiusLimit=1;cam.radius=parseFloat(zm[1]);userR=cam.radius}if(location.hash.indexOf("talk")>=0){player.position.set(1,0,-11);cam.alpha=-Math.PI/2+.5;cam.radius=6}
+scene.collisionsEnabled=true;cam.checkCollisions=false;cam.collisionRadius=new BABYLON.Vector3(1.2,1.2,1.2);
 cam.inputs.attached.pointers.buttons=[0,1,2];
 var pipe=new BABYLON.DefaultRenderingPipeline("pipe",true,scene,[cam]);
 pipe.fxaaEnabled=true;pipe.bloomEnabled=true;pipe.bloomThreshold=.7;pipe.bloomWeight=.35;pipe.bloomKernel=48;
-pipe.imageProcessingEnabled=true;var ip=pipe.imageProcessing;ip.toneMappingEnabled=true;ip.toneMappingType=BABYLON.ImageProcessingConfiguration.TONEMAPPING_ACES;ip.exposure=1.2;ip.contrast=1.12;ip.vignetteEnabled=true;ip.vignetteWeight=2;ip.vignetteColor=new BABYLON.Color4(0,0,0,0);
+pipe.imageProcessingEnabled=true;var ip=pipe.imageProcessing;ip.toneMappingEnabled=true;ip.toneMappingType=BABYLON.ImageProcessingConfiguration.TONEMAPPING_ACES;ip.exposure=1.08;ip.contrast=1.16;ip.vignetteEnabled=true;ip.vignetteWeight=2;ip.vignetteColor=new BABYLON.Color4(0,0,0,0);
 ip.colorCurvesEnabled=true;var cc=new BABYLON.ColorCurves();cc.globalSaturation=15;cc.highlightsHue=35;cc.highlightsDensity=40;cc.shadowsHue=220;cc.shadowsDensity=30;ip.colorCurves=cc;
 
 // ---- quality toggle ----
@@ -266,8 +438,17 @@ joy.addEventListener("touchmove",function(e){e.preventDefault();for(var i=0;i<e.
 joy.addEventListener("touchend",function(){jid=null;jx=jz=0;knob.style.left="47px";knob.style.top="47px"});
 runEl.addEventListener("touchstart",function(e){e.preventDefault();runBtn=true},{passive:false});runEl.addEventListener("touchend",function(){runBtn=false});
 var paused=false;
-function showCard(t,b,cb){paused=true;document.getElementById("ct").textContent=t;document.getElementById("cb").textContent=b;document.getElementById("card").style.display="flex";document.getElementById("cbtn").onclick=function(){document.getElementById("card").style.display="none";paused=false;if(cb)cb()}}
-var done=false,walkT=0;
+function showCard(t,b,cb){if(/nocard/.test(location.hash)){if(cb)cb();return}try{document.getElementById("card").classList.remove("intro")}catch(e){}paused=true;document.getElementById("ct").textContent=t;document.getElementById("cb").textContent=b;document.getElementById("card").style.display="flex";document.getElementById("cbtn").onclick=function(){document.getElementById("card").style.display="none";paused=false;if(cb)cb()}}
+var done=false,walkT=0,vx=0,vz=0,curSpeed=0,lastDrag=0;canvas.addEventListener("pointermove",function(e){if(e.buttons)lastDrag=performance.now()});
+var userR=12,lastR=12;
+function camCollide(dt){if(cam.radius!==lastR)userR=cam.radius;
+ var tx=cam.target.x,ty=cam.target.y,tz=cam.target.z,r=userR,sb=Math.sin(cam.beta),cb=Math.cos(cam.beta);
+ var ux=Math.cos(cam.alpha)*sb,uy=cb,uz=Math.sin(cam.alpha)*sb;
+ for(;r>2.6;r-=.4){var px=tx+ux*r,py=ty+uy*r,pz=tz+uz*r,bad=false;
+  for(var i=0;i<colliders.length;i++){var c=colliders[i];if(!c.m&&py<(c.h||2.2)+.6&&Math.abs(px-c.x)<c.hw+.9&&Math.abs(pz-c.z)<c.hd+.9){bad=true;break}}
+  if(py<.8)bad=true;if(!bad)break}
+ var cx=tx+ux*cam._r,cy=ty+uy*cam._r,cz=tz+uz*cam._r;colliders.forEach(function(c){if(!c.m)return;var nearC=Math.abs(cx-c.x)<c.hw+1.6&&Math.abs(cz-c.z)<c.hd+1.6&&cy<c.h+.8;var nearP=Math.abs(player.position.x-c.x)<c.hw+1.2&&Math.abs(player.position.z-c.z)<c.hd+1.2;var want=(nearC||nearP)?.18:1;c.m.visibility+=(want-c.m.visibility)*Math.min(1,dt*7)});
+ if(!cam._r)cam._r=userR;cam._r+=(r-cam._r)*Math.min(1,dt*(r<cam._r?14:3));cam.radius=cam._r;lastR=cam.radius}
 function hit(x,z){for(var i=0;i<colliders.length;i++){var c=colliders[i];if(Math.abs(x-c.x)<c.hw&&Math.abs(z-c.z)<c.hd)return true}return false}
 scene.onBeforeRenderObservable.add(function(){
  var dt=Math.min(engine.getDeltaTime(),50)/1000,t=performance.now()/1000;
@@ -277,28 +458,689 @@ scene.onBeforeRenderObservable.add(function(){
  if(!paused){
  var run=keys["shift"]||runBtn;
  var ix=(keys["d"]||keys["arrowright"]?1:0)-(keys["a"]||keys["arrowleft"]?1:0)+jx,iz=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys["arrowdown"]?1:0)+jz;
- var len=Math.hypot(ix,iz);
- if(len>.1){moving=true;if(len>1){ix/=len;iz/=len}
-  var fx=player.position.x-cam.position.x,fz=player.position.z-cam.position.z,fl=Math.hypot(fx,fz);fx/=fl;fz/=fl;
-  var sp=(run?9:5.5)*dt,mx=(fx*iz+fz*ix)*sp,mz=(fz*iz-fx*ix)*sp;
-  var nx=player.position.x+mx,nz=player.position.z+mz;
-  if(!hit(nx,player.position.z))player.position.x=nx;if(!hit(player.position.x,nz))player.position.z=nz;
-  player.position.x=Math.max(-90,Math.min(90,player.position.x));player.position.z=Math.max(-90,Math.min(90,player.position.z));
-  var want=Math.atan2(mx,mz),d=want-player.rotation.y;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;player.rotation.y+=d*Math.min(1,dt*12);
-  walkT+=dt*(run?13:9);
- }}
- if(charReady)playAnim(moving?((keys["shift"]||runBtn)?"run":"walk"):"idle");
- var sw=moving?Math.sin(walkT)*.7:0;if(!charReady){legL.rotation.x=sw;legR.rotation.x=-sw;armL.rotation.x=-sw*.8;armR.rotation.x=sw*.8;}model.position.y=charReady?0:moving?Math.abs(Math.cos(walkT))*.06:Math.sin(t*2)*.01;
- cam.target.copyFrom(player.position);cam.target.y=1.5;
+ var len=Math.hypot(ix,iz);var tvx=0,tvz=0;
+ if(len>.1){if(len>1){ix/=len;iz/=len}
+  var fx=player.position.x-cam.position.x,fz=player.position.z-cam.position.z,fl=Math.hypot(fx,fz)||1;fx/=fl;fz/=fl;
+  var spd=(G.spdM||1)*((run||len>.9&&(jx||jz))?7.4:4.8);if(len<.6)spd*=len/.6+.3;
+  tvx=(fx*iz+fz*ix)*spd;tvz=(fz*iz-fx*ix)*spd;
+  if(iz>.3&&Math.abs(ix)<.5&&performance.now()-lastDrag>1500){var ta=Math.atan2(-fx,-fz)+Math.PI/2*0;}}
+ var kk=1-Math.exp(-dt*(len>.1?9:12));vx+=(tvx-vx)*kk;vz+=(tvz-vz)*kk;
+ var nx=player.position.x+vx*dt,nz=player.position.z+vz*dt;
+ if(hit(nx,player.position.z))vx=0;else player.position.x=nx;if(hit(player.position.x,nz))vz=0;else player.position.z=nz;
+ var WL=(window.LM&&LM.on)?500:90;player.position.x=Math.max(-WL,Math.min(WL,player.position.x));player.position.z=Math.max(-WL,Math.min(WL,player.position.z));
+ curSpeed=Math.hypot(vx,vz);moving=curSpeed>.4;
+ if(moving){var want=Math.atan2(vx,vz),d=want-player.rotation.y;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;player.rotation.y+=d*Math.min(1,dt*10);walkT+=dt*(3+curSpeed*1.25);
+  if(iz>.3&&Math.abs(ix)<.4&&performance.now()-lastDrag>1500){var hd=Math.atan2(vx,vz),ca=hd-Math.PI/2*0;var tgt=-hd-Math.PI/2;var dd=tgt-cam.alpha;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;cam.alpha+=dd*Math.min(1,dt*1.6)}}
+ }
+ if(charReady){var an=(window.G&&G.atkT>0)?"punch":moving?(curSpeed>6?"run":"walk"):"idle";playAnim(an);var ca=anims[curAnim];if(ca)ca.speedRatio=an=="punch"?1.8:an=="idle"?1:Math.max(.7,Math.min(1.6,curSpeed/(an=="run"?7:4.5)))}
+ stepFade(dt);
+ var sw=moving?Math.sin(walkT)*.7:0;if(!charReady){legL.rotation.x=sw;legR.rotation.x=-sw;armL.rotation.x=-sw*.8;armR.rotation.x=sw*.8;}
+ if(charReady){var bobA=moving?(curSpeed>6?0.085:0.055):0;
+  var bob=moving?Math.abs(Math.sin(walkT))*bobA:Math.sin(t*1.7)*0.012;
+  model.position.y+=(bob-model.position.y)*Math.min(1,dt*14);
+  var leanT=moving?Math.min(0.18,curSpeed*0.024):0;
+  model.rotation.x+=(leanT-model.rotation.x)*Math.min(1,dt*6);
+  var swayT=moving?Math.sin(walkT)*0.04:Math.sin(t*1.3)*0.012;
+  model.rotation.z+=(swayT-model.rotation.z)*Math.min(1,dt*8);
+ } else {model.position.y=moving?Math.abs(Math.cos(walkT))*.06:Math.sin(t*2)*.01;}
+ if(!cam._t){cam._t=player.position.clone();if(cam.target===player.position){cam._target=new BABYLON.Vector3(player.position.x,1.5,player.position.z)}}cam._t.x+=(player.position.x-cam._t.x)*Math.min(1,dt*8);cam._t.z+=(player.position.z-cam._t.z)*Math.min(1,dt*8);cam.target.set(cam._t.x,1.5,cam._t.z);if(G.shake>0){G.shake-=dt;var _sh=Math.min(.35,G.shake)*1.1;cam.target.x+=(Math.random()-.5)*_sh;cam.target.y+=(Math.random()-.5)*_sh*.6;cam.target.z+=(Math.random()-.5)*_sh}
+ camCollide(dt);
+ if(typeof doorPivot!=='undefined'){var dtg=window.doorOpen?1.95:0;doorPivot.rotation.y+=(dtg-doorPivot.rotation.y)*Math.min(1,dt*4.2);
+  if(window.doorOpen&&typeof interior!=='undefined'&&!interior.isEnabled()){interior.setEnabled(true);if(window.__inLights)window.__inLights.forEach(function(l){l.setEnabled(true)})}
+}
  updateSprite(moving,t);
  if(paused)return;
  if(!cmdTalked&&Math.hypot(player.position.x-4.5,player.position.z+9)<3.2){cmdTalked=true;showCard("القائد","أهلًا أيها الحارس. أرسلت رسائل مهمة وتفرقت داخل الحصن. اجمعها لي قبل أن يحل الظلام.",null)}
- clues.forEach(function(c){if(!c.got&&Math.hypot(player.position.x-c.x,player.position.z-c.z)<1.9){c.got=true;c.s.dispose();c.l.dispose();found++;document.getElementById("cnt").textContent="الرسائل: "+found+"/5";var cd=CARDS[c.i];
-  showCard(cd[0],cd[1],function(){if(found===5&&!done){done=true;showCard("أحسنت يا حارس!","جمعت كل الرسائل وأتممت المرحلة الأولى. المرحلة التالية قريبًا على قناة غزوات.",null)}})}});
+ clues.forEach(function(c){if(!c.got&&Math.hypot(player.position.x-c.x,player.position.z-c.z)<1.9){c.got=true;c.s.dispose();c.l.dispose();found++;if(window.G)G.pick();document.getElementById("cnt").textContent="الرسائل: "+found+"/5";var cd=CARDS[c.i];
+  showCard(cd[0],cd[1],function(){if(found===5&&!done){if(window.G){G.chk();return}done=true;showCard("أحسنت يا حارس!","جمعت كل الرسائل وأتممت المرحلة الأولى. المرحلة التالية قريبًا على قناة غزوات.",null)}})}});
 });
+// ================= GAMEPLAY LAYER =================
+var curSpeed=0,vx=0,vz=0,lastDrag=0;
+canvas.addEventListener("pointerdown",function(){lastDrag=performance.now()});canvas.addEventListener("pointermove",function(e){if(e.buttons)lastDrag=performance.now()});
+var G={running:false,level:1,score:0,lives:5,time:0,inCave:false,guards:[],cl:[],hide:[],caveItems:[],alert:0,inv:0,bonusCave:0,best:+(localStorage.getItem("hs_best")||0),mute:false};
+var LV=[{t:150,g:2,fog:[.8,.52,.38],fd:.011,sun:2.4,hemi:1.0,sky:[1,1,1],name:"الغروب"},{t:130,g:3,fog:[.08,.1,.2],fd:.016,sun:.7,hemi:.45,sky:[.28,.34,.62],name:"الليل"},{t:110,g:4,fog:[.75,.6,.62],fd:.012,sun:1.6,hemi:.85,sky:[.95,.8,.9],name:"الفجر"}];
+var MISS=[{s:"بلا إصابة: أنهِ المرحلة و5 قلوب كاملة",g:80,t:function(){return G.lives>=5}},{s:"التقط لفافة العهد",g:80,t:function(){return !!G.scrollGot}},{s:"أنهِ المعركة بثلاث قلوب على الأقل",g:100,t:function(){return G.lives>=3}}];
+var FACTS=[
+[["رسالة من القائد","الحراس الجدد يدورون في الساحة. لا تدعهم يرونك. اختبئ عند الدوائر الخضراء."],["رسالة","الأبواب مغلقة قبل الفجر. تحرك بين الأكشاك والبراميل."],["معلومة تاريخية","بنى السلطان قايتباي قلعته في الإسكندرية بين 1477 و1479م على أنقاض فنار الإسكندرية القديم."],["رسالة","هناك كهف سري عند الجدار الشمالي. يقولون إن فيه رسائل مخفية."],["رسالة أخيرة","اجمع الرسائل واخرج قبل أن ينتهي الوقت."]],
+[["رسالة الليل","الظلام يغطي الحصن. الحراس يحملون المشاعل ويرون أبعد."],["معلومة تاريخية","بدأ صلاح الدين بناء قلعة القاهرة سنة 1176م على تل المقطم، للدفاع عن المدينة ضد الصليبيين."],["رسالة","اركض عندما يصيح الحارس، ثم اختبئ."],["رسالة","الرسائل الأخيرة في الزوايا البعيدة."],["رسالة","قلعتك تحتاج حارسًا ذكيًا. أنت هو."]],
+[["رسالة الفجر","الفجر يقترب. الحراس متعبون لكنهم كثيرون."],["معلومة تاريخية","في 3 سبتمبر 1260م انتصر المماليك بقيادة السلطان قطز على المغول في معركة عين جالوت."],["رسالة","لا تقف في الضوء طويلًا."],["رسالة","قليل بعد وتنتهي المهمة."],["الرسالة الأخيرة","أنت حارس الحصن الحقيقي. شكرًا لك."]]];
+var CAVEMSG=[["رسالة سرية","وجدت الكهف! كان الحراس القدماء يخبئون فيه الرسائل المهمة."],["رسالة سرية","بعض القلاع المملوكية كانت لها ممرات تحت الأرض للتخزين والدفاع."]];
+var POOL=[[-16,-14],[16,-17],[-5,-1],[16,16],[-16,15],[0,9],[-18,3],[12,-10],[-9,-16],[6,18],[-12,9],[18,2]];
+var ROUTES=[[[-14,-9],[14,-9],[14,-16],[-14,-16]],[[-17,4],[-17,16],[2,16],[2,4]],[[8,4],[18,4],[18,16],[8,16]],[[-4,-17],[8,-17],[8,-11],[-4,-11]]];
+// ---- UI ----
+var ui=document.createElement("div");ui.innerHTML='<style>#gh{position:fixed;top:34px;left:0;right:0;display:flex;justify-content:center;gap:14px;color:#ffe9a8;font-weight:bold;font-size:17px;text-shadow:0 0 6px #000,0 0 3px #000;pointer-events:none;font-family:Tahoma,Arial}#gh span{background:rgba(20,10,5,.55);border:1px solid #b8892b;border-radius:14px;padding:3px 11px}#gm2{position:fixed;top:104px;left:0;right:0;display:none;justify-content:center;color:#ffd76a;font-weight:bold;font-size:14px;text-shadow:0 0 6px #000,0 0 3px #000;pointer-events:none;font-family:Tahoma,Arial}#gm2 span{background:rgba(20,10,5,.6);border:1px solid #b8892b;border-radius:12px;padding:2px 10px}#dng{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(210,20,10,.75) 100%)}#snd{position:fixed;bottom:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(20,10,5,.6);border:2px solid #b8892b;color:#ffe9a8;font-size:20px;text-align:center;line-height:40px;z-index:5}#end{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,2,2,.82);z-index:20;font-family:Tahoma,Arial;direction:rtl;color:#ffe9a8;text-align:center}#end div.b{background:#1b0d0a;border:2px solid #b8892b;border-radius:18px;padding:18px 22px;max-width:86vw}#end button{margin:6px;padding:10px 18px;border-radius:12px;border:0;background:#e8b93d;color:#2a1405;font-weight:bold;font-size:17px}#flash{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:9}</style><div id="gh"><span id="gt">⏱ 150</span><span id="gs">⭐ 0</span><span id="gl">❤❤❤</span><span id="gv">المرحلة 1</span></div><div id="gm2"><span id="gmt"></span></div><div id="dng"></div><div id="snd">🔊</div><div id="flash"></div><div id="end"><div class="b"><div id="et" style="font-size:30px;font-weight:bold;color:#ffd24a"></div><div id="es" style="font-size:19px;margin:8px 0;line-height:1.7"></div><div id="est" style="font-size:34px"></div><button id="er">العب من جديد</button><button id="esh">شارك نتيجتك</button></div></div>';document.body.appendChild(ui);
+function $(i){return document.getElementById(i)}
+// ---- audio ----
+var AC=null,master=null,musicT=0,step=0;
+function lockLand(){try{if(screen.orientation&&screen.orientation.lock){var p=screen.orientation.lock("landscape").catch(function(){});if(p&&p.catch)p.catch(function(){})}}catch(e){}}
+document.addEventListener("pointerdown",function(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){var q=document.documentElement.requestFullscreen();if(q&&q.then)q.then(lockLand).catch(lockLand)}}catch(e){}},{once:true});
+function ensureAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);var o=AC.createOscillator(),f=AC.createBiquadFilter(),gn=AC.createGain();o.type="sawtooth";o.frequency.value=73.4;f.type="lowpass";f.frequency.value=220;gn.gain.value=.05;o.connect(f);f.connect(gn);gn.connect(master);o.start();G.drone=gn}catch(e){AC=null}}
+function tone(fr,d,ty,v,sl){if(!AC||G.mute)return;var o=AC.createOscillator(),g=AC.createGain();o.type=ty||"triangle";o.frequency.value=fr;if(sl)o.frequency.exponentialRampToValueAtTime(sl,AC.currentTime+d);g.gain.setValueAtTime(v||.2,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(master);o.start();o.stop(AC.currentTime+d+.05)}
+var SC=[293.7,311.1,370,392,440,466.2,523.3,587.3];
+function music(dt){if(!AC||G.mute||!G.running)return;musicT-=dt;if(musicT>0)return;musicT=.5-G.alert*.22;step++;var n=SC[(step*3+((step>>2)&3)*2)%8];if(G.inCave)n/=2;tone(n,.5,"triangle",.07+G.alert*.05);if(step%4==0)tone(SC[0]/2,.9,"sine",.12);if(G.alert>.5)tone(73.4,.2,"square",.05)}
+var sfx={pick:function(){tone(660,.12,"sine",.25);setTimeout(function(){tone(990,.2,"sine",.25)},90)},alert:function(){tone(500,.4,"sawtooth",.18,160)},caught:function(){tone(180,.6,"sawtooth",.3,60)},win:function(){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,.4,"triangle",.25)},i*140)})},lose:function(){[400,330,260,180].forEach(function(f,i){setTimeout(function(){tone(f,.5,"sawtooth",.2)},i*220)})}};
+$("snd").onclick=function(){G.mute=!G.mute;$("snd").textContent=G.mute?"🔇":"🔊";if(master)master.gain.value=G.mute?0:.5};
+addEventListener("pointerdown",ensureAudio,{once:false});
+// ---- helpers ----
+function mk(txt,w,h,c){var dt=new BABYLON.DynamicTexture("t",{width:128,height:128},scene,true);dt.hasAlpha=true;var x=dt.getContext();x.clearRect(0,0,128,128);x.font="bold 100px Arial";x.textAlign="center";x.lineWidth=10;x.strokeStyle="#300";x.strokeText(txt,64,100);x.fillStyle=c;x.fillText(txt,64,100);dt.update();var m=new BABYLON.StandardMaterial("m",scene);m.diffuseTexture=dt;m.useAlphaFromDiffuseTexture=true;m.emissiveColor=new BABYLON.Color3(1,1,1);m.disableLighting=true;m.backFaceCulling=false;var p=BABYLON.MeshBuilder.CreatePlane("q",{width:w,height:h},scene);p.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;p.material=m;p.isPickable=false;return p}
+var scM=new BABYLON.StandardMaterial("scm2",scene);var scT=new BABYLON.Texture("models/scroll.webp",scene);scT.hasAlpha=true;scM.diffuseTexture=scT;scM.emissiveTexture=scT;scM.useAlphaFromDiffuseTexture=true;scM.disableLighting=true;scM.backFaceCulling=false;
+function mkClue(x,z,i,secret,y){var s=BABYLON.MeshBuilder.CreatePlane("cl",{width:1.5,height:.39},scene);s.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;s.position.set(x,y||1.4,z);s.material=scM;var l=BABYLON.MeshBuilder.CreateCylinder("lt",{diameter:1.6,height:secret?6:16,tessellation:16},scene);l.position.set(x,secret?3:8,z);var lm=flat(1,.8,.3,0,[1,.75,.25]);lm.alpha=.14;lm.disableLighting=true;l.material=lm;l.isPickable=false;return{s:s,l:l,x:x,z:z,got:false,i:i,secret:secret,y:y||1.4}}
+// original clues are replaced by level clues
+clues.forEach(function(c){c.s.dispose();c.l.dispose()});clues.length=0;
+// ---- guards ----
+var gTex=new BABYLON.Texture("models/hero.png",scene);gTex.hasAlpha=true;
+function mkGuard(route,k,ty){var H=2.5,W=H*695/1492;var s=BABYLON.MeshBuilder.CreatePlane("gd",{width:W,height:H},scene);s.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;var m=new BABYLON.StandardMaterial("gm",scene);m.diffuseTexture=gTex;m.opacityTexture=gTex;m.emissiveTexture=gTex;m.emissiveColor=new BABYLON.Color3(1,.5,.45);m.diffuseColor=new BABYLON.Color3(.9,.3,.25);m.specularColor=new BABYLON.Color3(0,0,0);m.backFaceCulling=false;m.transparencyMode=BABYLON.Material.MATERIAL_ALPHATEST;m.alphaCutOff=.5;s.material=m;
+var ex=mk("!",.42,.42,"#ff3b2f");ex.setEnabled(false);var g={s:s,ex:ex,r:route,wp:0,x:route[0][0],z:route[0][1],dir:0,st:0,al:0,lost:0,hp:2+G.level,dead:false,kx:0,kz:0,cd:0,sp:2.4+G.level*.2};if(ty=="raid"){g.hp=2;g.sp=4.6;s.scaling.set(.9,.9,.9);m.emissiveColor=new BABYLON.Color3(1,.9,.35);m.diffuseColor=new BABYLON.Color3(1,.75,.2)}else if(ty=="archer"){g.hp=3;g.sp=1.7;g.arc=1;s.scaling.set(.95,.95,.95);m.emissiveColor=new BABYLON.Color3(.45,1,.55);m.diffuseColor=new BABYLON.Color3(.2,.8,.35)}else if(ty=="brute"){g.hp=8;g.sp=1.7;s.scaling.set(1.3,1.3,1.3);m.emissiveColor=new BABYLON.Color3(.55,.45,1);m.diffuseColor=new BABYLON.Color3(.45,.35,.9)}s.position.set(g.x,H/2,g.z);g.h0=H/2;g.maxhp=g.hp;g.flash=0;g.ty=ty||'grunt';
+var bar=function(w,h,c,al){var q=BABYLON.MeshBuilder.CreatePlane("hpb",{width:w,height:h},scene);q.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;var mm=flat(c[0],c[1],c[2],0,[c[0],c[1],c[2]]);mm.disableLighting=true;mm.alpha=al;q.material=mm;q.isPickable=false;q.setEnabled(false);return q};
+g.hpb=bar(.95,.12,[.05,.04,.04],.9);g.hpf=bar(.9,.08,[.9,.18,.12],1);g.hpm=g.hpb;var rg=BABYLON.MeshBuilder.CreateDisc("gr",{radius:1.0},scene);rg.rotation.x=Math.PI/2;var rm=flat(.9,.12,.08,0,[.9,.12,.08]);rm.alpha=.38;rm.disableLighting=true;rg.material=rm;rg.isPickable=false;rg.position.set(g.x,.06,g.z);g.ring=rg;
+attachGuardModel(g);return g}
+function clearGame(){G.guards.forEach(function(g){g.s.dispose();g.ex.dispose()});G.guards=[];clues.forEach(function(c){c.s.dispose();c.l.dispose()});clues.length=0;G.hide.forEach(function(h){h.dispose()});G.hide=[];G.caveItems.forEach(function(c){c.s.dispose();c.l.dispose()});G.caveItems=[]}
+function atmo(L,cave){var d=cave?{fog:[.02,.015,.01],fd:.045,sun:.1,hemi:.2,sky:[.1,.1,.2]}:LV[L-1];scene.fogColor=new BABYLON.Color3(d.fog[0],d.fog[1],d.fog[2]);scene.fogDensity=d.fd;sun.intensity=d.sun;hemi.intensity=d.hemi;scene.clearColor=new BABYLON.Color4(d.fog[0],d.fog[1],d.fog[2],1);var sp=scene.getMeshByName("skyp");if(sp&&sp.material)sp.material.emissiveColor=new BABYLON.Color3(d.sky[0],d.sky[1],d.sky[2])}
+// ---- cave ----
+var CAVE={x:0,z:70},caveLights=[];
+(function(){var dm=mBrick.clone("cavem");dm.diffuseColor=new BABYLON.Color3(.55,.5,.5);var cx=CAVE.x,cz=CAVE.z;
+function w(x,z,ww,d){var b=BABYLON.MeshBuilder.CreateBox("cw",{width:ww,height:5,depth:d},scene);b.position.set(x,2.5,z);b.material=dm;b.checkCollisions=true;uvs(b,Math.max(ww,d)/5,1);return b}
+w(cx,cz+16,20,2);w(cx-10,cz,2,32);w(cx+10,cz,2,32);w(cx-5,cz-16,10,2);w(cx+5,cz-16,10,2);w(cx,cz,3,8);w(cx-6,cz+8,6,2);w(cx+6,cz-6,6,2);
+var rf=BABYLON.MeshBuilder.CreateBox("cr",{width:22,height:1,depth:34},scene);rf.position.set(cx,5.3,cz);rf.material=dm;
+[[-8,-12],[8,-12],[-8,12],[8,12],[0,14]].forEach(function(p){var l=new BABYLON.PointLight("cl",new BABYLON.Vector3(cx+p[0],3,cz+p[1]),scene);l.diffuse=new BABYLON.Color3(1,.6,.25);l.range=13;l.intensity=.9;l.setEnabled(false);caveLights.push(l);var f=BABYLON.MeshBuilder.CreateSphere("cf",{diameter:.45},scene);f.position.set(cx+p[0],3,cz+p[1]);f.material=flat(1,.6,.2,0,[1,.55,.15]);f.isPickable=false});
+// village entrance
+var em=BABYLON.MeshBuilder.CreateBox("ce",{width:3.6,height:4.4,depth:.6},scene);em.position.set(-12,2.2,-21.9);em.material=flat(.02,.02,.03,0);
+var ring=BABYLON.MeshBuilder.CreateDisc("er",{radius:1.7},scene);ring.rotation.x=Math.PI/2;ring.position.set(-12,.06,-20.3);ring.material=flat(.9,.7,.2,0,[.9,.6,.1]);ring.isPickable=false;
+var lb=mk("كهف",1.6,1.6,"#ffd24a");lb.position.set(-12,5.2,-20.8);
+var ex=BABYLON.MeshBuilder.CreateDisc("xr",{radius:1.4},scene);ex.rotation.x=Math.PI/2;ex.position.set(cx,.06,cz-14);ex.material=flat(.9,.7,.2,0,[.9,.6,.1]);ex.isPickable=false;
+})();
+function fade(cb){var f=$("flash");f.style.opacity=1;setTimeout(function(){cb();f.style.opacity=0},380)}
+function setCave(on){G.inCave=on;atmo(G.level,on);caveLights.forEach(function(l){l.setEnabled(on)});if(on){cam.upperRadiusLimit=8;cam.radius=6}else{cam.upperRadiusLimit=22}}
+// ---- level control ----
+function hud(){var L=LV[G.level-1];$("gt").textContent="⏱ "+Math.max(0,Math.ceil(G.time));$("gs").textContent="⭐ "+G.score;$("gl").textContent=new Array(G.lives+1).join("❤")||"✖";$("gv").textContent="المرحلة "+G.level+" • "+L.name;$("cnt").textContent=G.level==3?"الأعداء: "+(G.kills||0)+"/6":G.level==2?"الرسائل: "+found+"/5"+(G.scrollGot?" ✓لفافة":" + اللفافة"):"الرسائل: "+found+"/5";var _mm=MISS[G.level-1];var _me=document.getElementById("gmt");if(_me){_me.textContent=_mm?("🎯 مهمة: "+_mm.s):"";document.getElementById("gm2").style.display=_mm?"flex":"none"}}
+G.startLevel=function(n,keep){G.level=n;clearGame();setCave(false);var L=LV[n-1];G.time=L.t;found=0;done=false;
+ var pts=POOL.filter(function(p){return !hit(p[0],p[1])}).sort(function(){return Math.random()-.5}).slice(0,5);pts.forEach(function(p,i){var c=mkClue(p[0],p[1],i,false);clues.push(c)});
+ for(var i=0;i<L.g;i++)G.guards.push(mkGuard(ROUTES[i],i));
+ [[-4.6,-8.5],[13,6],[-8,11],[15,-9]].forEach(function(p){var d=BABYLON.MeshBuilder.CreateDisc("hs",{radius:1.5},scene);d.rotation.x=Math.PI/2;d.position.set(p[0],.07,p[1]);d.material=flat(.10,.42,.22,0,[.04,.16,.09]);d.material.alpha=.30;d.isPickable=false;d.hx=p[0];d.hz=p[1];G.hide.push(d)});
+ CAVEMSG.forEach(function(m,i){var c=mkClue(CAVE.x+(i?-6:6),CAVE.z+(i?10:-2),i,true,1.2);G.caveItems.push(c)});
+ var ch=prop("models/crate.webp",CAVE.x,CAVE.z+12,1.4,1.5,false);var cl=BABYLON.MeshBuilder.CreateCylinder("lt",{diameter:1.4,height:5,tessellation:12},scene);cl.position.set(CAVE.x,2.5,CAVE.z+12);var cm=flat(1,.8,.3,0,[1,.8,.2]);cm.alpha=.25;cm.disableLighting=true;cl.material=cm;G.caveItems.push({s:ch||cl,l:cl,x:CAVE.x,z:CAVE.z+12,got:false,chest:true});
+ player.position.set(0,0,-31);vx=vz=0;atmo(n,false);G.inv=2;G.alert=0;G.running=true;hud()};
+G.newGame=function(){G.score=0;G.lives=5;$("end").style.display="none";G.startLevel(1)};
+var QZ={"2":["في أي سنة بدأ صلاح الدين بناء قلعة القاهرة؟",["1176م","1476م"],0],"1":["على أنقاض أي معلم بنى السلطان قايتباي قلعته في الإسكندرية؟",["فنار الإسكندرية القديم","قلعة القاهرة"],0]};
+G.quiz=function(q,cb){paused=true;var e=$("end");e.style.display="flex";$("et").textContent="سؤال سريع";$("es").textContent=q[0];$("est").innerHTML="";$("er").style.display="none";$("esh").style.display="none";var box=$("est");box.style.fontSize="16px";q[1].forEach(function(o,i){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var ok=i==q[2];if(ok){G.score+=100;sfx.pick()}else{sfx.caught()}box.innerHTML="";e.style.display="none";$("er").style.display="";$("esh").style.display="";box.style.fontSize="34px";paused=false;hud();showCard(ok?"إجابة صحيحة! +100":"إجابة خاطئة","الإجابة الصحيحة: "+q[1][q[2]],cb)};box.appendChild(b)})};
+G.pick=function(){G.score+=100;sfx.pick();hud()};
+G.levelDone=function(){G.running=false;var bonus=Math.ceil(G.time)*2;G.score+=bonus;sfx.win();hud();
+ if(G.level<3){showCard("أحسنت يا حارس!","أنهيت المرحلة "+G.level+". نقاط الوقت: +"+bonus+". المجموع: "+G.score+". المرحلة التالية: "+LV[G.level].name+" وحراس أكثر.",function(){G.base(G.level+1)})}else{G.finish(true)}};
+G.finish=function(win){G.running=false;if(G.score>G.best){G.best=G.score;localStorage.setItem("hs_best",G.score)}
+ var st=win?(G.lives>=4?3:G.lives>=2?2:1):0;var e=$("end");e.style.display="flex";$("et").textContent=win?"انتصرت! أنقذت الحصن":"انتهت اللعبة";
+ $("es").innerHTML=(win?"جمعت كل الرسائل في المراحل الثلاث.":"سقط الحصن هذه المرة، حاول مرة أخرى.")+"<br>النقاط: <b>"+G.score+"</b> • أفضل نتيجة: "+G.best;$("est").textContent=win?new Array(st+1).join("⭐"):"💔";(win?sfx.win:sfx.lose)()};
+$("er").onclick=function(){G.newGame()};
+$("esh").onclick=function(){var tx="لعبت حارس الحصن وجمعت "+G.score+" نقطة! جرب تكسر رقمي:";var u=location.href.split("#")[0];if(navigator.share){navigator.share({title:"حارس الحصن",text:tx,url:u}).catch(function(){})}else{var t=tx+" "+u;if(navigator.clipboard)navigator.clipboard.writeText(t);$("esh").textContent="تم النسخ"}};
+function setGuardTint(g,on){try{if(g.mshs){g.mshs.forEach(function(m){var mt=m.material;(mt&&(mt.subMaterials||[mt])||[]).forEach(function(q){if(!q||!q.emissiveColor)return;if(!q._eb)q._eb=q.emissiveColor.clone();q.emissiveColor=on?new BABYLON.Color3(.9,.25,.2):q._eb.clone()})})}}catch(e){}try{if(!g.s.material)return;var m=g.s.material;if(!g._base){g._base={e:m.emissiveColor.clone(),d:m.diffuseColor.clone()}}if(on){m.emissiveColor=new BABYLON.Color3(1,1,1);m.diffuseColor=new BABYLON.Color3(1,.85,.8)}else{m.emissiveColor=g._base.e.clone();m.diffuseColor=g._base.d.clone()}}catch(e){}}
+function dmgPop(x,z,txt,col){var dt2=new BABYLON.DynamicTexture("dp",{width:128,height:64},scene,true);dt2.hasAlpha=true;var cx=dt2.getContext();cx.clearRect(0,0,128,64);cx.font="bold 44px Arial";cx.textAlign="center";cx.lineWidth=6;cx.strokeStyle="#200";cx.strokeText(txt,64,46);cx.fillStyle=col||"#ffe066";cx.fillText(txt,64,46);dt2.update();var pl=BABYLON.MeshBuilder.CreatePlane("dmp",{width:1.1,height:.55},scene);pl.billboardMode=BABYLON.Mesh.BILLBOARDMODE_ALL;var mm=new BABYLON.StandardMaterial("dmm",scene);mm.diffuseTexture=dt2;mm.emissiveTexture=dt2;mm.opacityTexture=dt2;mm.disableLighting=true;mm.backFaceCulling=false;pl.material=mm;pl.position.set(x,2.6,z);pl.isPickable=false;var t0=performance.now();var obs=scene.onBeforeRenderObservable.add(function(){var e=(performance.now()-t0)/700;if(e>=1){scene.onBeforeRenderObservable.remove(obs);pl.dispose();dt2.dispose();return}pl.position.y=2.6+e*1.5;mm.alpha=1-e});}
+var _gC=null,_gK=1;
+G.shake=0;
+function shakeCam(a){G.shake=Math.max(G.shake||0,a)}
+function slashFX(x,z,dir){var s=BABYLON.MeshBuilder.CreateTorus('gs',{diameter:2.1,thickness:.09,tessellation:18},scene);s.position.set(x+Math.sin(dir)*.85,1.35,z+Math.cos(dir)*.85);s.rotation.x=Math.PI/2;s.material=flat(1,.32,.2,0,[1,.26,.16]);s.isPickable=false;var k=0;var ob=scene.onBeforeRenderObservable.add(function(){k+=engine.getDeltaTime()/1000;s.scaling.scaleInPlace(1.05);s.visibility=Math.max(0,1-k*3.2);if(k>.3){scene.onBeforeRenderObservable.remove(ob);s.dispose()}})}
+function spark(x,y,z,col,n){n=n||7;var m=flat(col[0],col[1],col[2],0,[col[0],col[1],col[2]]);var ps=[];for(var i=0;i<n;i++){var b=BABYLON.MeshBuilder.CreateBox('sp',{size:.07},scene);b.position.set(x,y,z);b.material=m;b.isPickable=false;var a=Math.random()*6.283,sp2=2+Math.random()*3;ps.push({s:b,vx:Math.cos(a)*sp2,vy:2+Math.random()*2.5,vz:Math.sin(a)*sp2})}var t0=performance.now();var ob=scene.onBeforeRenderObservable.add(function(){var e=(performance.now()-t0)/430;if(e>=1){scene.onBeforeRenderObservable.remove(ob);ps.forEach(function(p){p.s.dispose()});return}ps.forEach(function(p){p.vy-=9*.016;p.s.position.x+=p.vx*.016;p.s.position.y+=p.vy*.016;p.s.position.z+=p.vz*.016;p.s.scaling.setAll(Math.max(.05,1-e))})})}
+function guardAnim(g,k){if(!g.ag||g.cur===k)return;var nx=g.ag[k];if(!nx)return;var old=g.ag[g.cur];if(old)try{old.stop()}catch(e){}try{nx.start(true,1.0);nx.setWeightForAllAnimatables(1)}catch(e){}g.cur=k}
+function attachGuardModel(g){if(g.mdl||g.loading||!window.__pRoot)return;g.loading=true;
+ BABYLON.SceneLoader.ImportMesh("","models/","knightq.glb",scene,function(meshes,ps,skels,groups){
+  if(g.s.isDisposed()||g.dead){meshes.forEach(function(m){m.dispose()});groups.forEach(function(a){a.dispose()});return}
+  var root=meshes[0];root.parent=g.s;root.scaling.copyFrom(window.__pRoot.scaling).scaleInPlace(1.1);root.position.set(0,-(g.h0||1.25),0);
+  meshes.forEach(function(m){if(m.material){var mt=m.material;(mt.subMaterials||[mt]).forEach(function(q){if(!q)return;try{var nn=(q.name||'').toLowerCase();if(nn.indexOf('armor')>=0){q.albedoColor=new BABYLON.Color3(.42,.05,.05);q.emissiveColor=new BABYLON.Color3(.10,.01,.01);q.metallic=.55;q.roughness=.45}else if(nn.indexOf('boots')>=0){q.albedoColor=new BABYLON.Color3(.12,.08,.06);q.emissiveColor=new BABYLON.Color3(.02,.01,.01)}else{q.albedoColor=new BABYLON.Color3(.55,.40,.30);q.emissiveColor=new BABYLON.Color3(.05,.03,.02)}}catch(e){}})}m.receiveShadows=true;m.alwaysSelectAsActiveMesh=true;try{sg.addShadowCaster(m)}catch(e){}});
+  var ag={};groups.forEach(function(a){a.stop();ag[a.name.split("|").pop()]=a});
+  var idle=ag.Idle,run=ag.Run,walk=ag.Walking,atk=ag.Run_swordAttack;
+  g.ag={idle:idle||walk,walk:walk||idle,run:run||walk||idle,atk:atk||run||idle};g.cur=null;g.mdl=root;g.mshs=meshes;
+  g.s.billboardMode=0;g.s.rotation.z=0;try{g.s.material.alpha=0;g.s.material.transparencyMode=2}catch(e){}
+  var steel2=new BABYLON.PBRMaterial('gs',scene);steel2.albedoColor=new BABYLON.Color3(.75,.77,.82);steel2.metallic=.55;steel2.roughness=.42;steel2.emissiveColor=new BABYLON.Color3(.06,.06,.07);
+  var red2=new BABYLON.PBRMaterial('gr2',scene);red2.albedoColor=new BABYLON.Color3(.45,.07,.07);red2.metallic=.1;red2.roughness=.7;
+  var felt2=new BABYLON.PBRMaterial('gf',scene);felt2.albedoColor=new BABYLON.Color3(.5,.16,.12);felt2.metallic=0;felt2.roughness=.95;
+  var gold2=new BABYLON.PBRMaterial('gg',scene);gold2.albedoColor=new BABYLON.Color3(.8,.6,.24);gold2.metallic=.9;gold2.roughness=.35;
+  var lea2=new BABYLON.PBRMaterial('gl',scene);lea2.albedoColor=new BABYLON.Color3(.22,.12,.06);lea2.metallic=0;lea2.roughness=.9;
+  var gear2=[];
+  var AG=function(m,x,y,z){m.parent=g.s;m.position.set(x,y,z);gear2.push(m)};
+  var cp=BABYLON.MeshBuilder.CreateCylinder('gcp',{height:.40,diameterTop:.22,diameterBottom:.52,tessellation:16},scene);cp.material=steel2;AG(cp,0,.82,0);
+  var cs=BABYLON.MeshBuilder.CreateCylinder('gcs',{height:.18,diameterTop:.02,diameterBottom:.24,tessellation:12},scene);cs.material=steel2;AG(cs,0,1.08,0);
+  var bd=BABYLON.MeshBuilder.CreateTorus('gbd',{diameter:.54,thickness:.07,tessellation:16},scene);bd.material=red2;AG(bd,0,.62,0);
+  var bd2=BABYLON.MeshBuilder.CreateTorus('gbd2',{diameter:.5,thickness:.045,tessellation:16},scene);bd2.material=steel2;AG(bd2,0,.54,0);
+  var vsr=BABYLON.MeshBuilder.CreateBox('gvs',{width:.34,height:.11,depth:.06},scene);var vsrM=new BABYLON.StandardMaterial('gvm',scene);vsrM.diffuseColor=new BABYLON.Color3(.05,.04,.04);vsrM.emissiveColor=new BABYLON.Color3(.02,.01,.01);vsr.material=vsrM;AG(vsr,0,.80,.21);
+  var nsg=BABYLON.MeshBuilder.CreateBox('gns',{width:.07,height:.24,depth:.05},scene);nsg.material=steel2;AG(nsg,0,.70,.235);
+  var ch=BABYLON.MeshBuilder.CreateCylinder('gmail',{height:.6,diameterTop:.56,diameterBottom:.47,tessellation:16},scene);ch.material=steel2;AG(ch,0,.05,0);
+  var kf=BABYLON.MeshBuilder.CreateCylinder('gkaf',{height:.34,diameterTop:.47,diameterBottom:.58,tessellation:16},scene);kf.material=red2;AG(kf,0,-.34,0);
+  var sa=BABYLON.MeshBuilder.CreateTorus('gsash',{diameter:.47,thickness:.07,tessellation:16},scene);sa.material=gold2;AG(sa,0,-.17,0);
+  [-1,1].forEach(function(sd){var pa=BABYLON.MeshBuilder.CreateSphere('gpa',{diameter:.3,segments:8},scene);pa.scaling.set(1,.7,1);pa.material=lea2;AG(pa,sd*.35,.35,0);var rv=BABYLON.MeshBuilder.CreateSphere('grv',{diameter:.08},scene);rv.material=gold2;AG(rv,sd*.35,.43,0)});
+  var _fd=function(n){var r=null;root.getDescendants(false).forEach(function(d){if(!r&&d.name===n)r=d});return r};
+  var _mkb=function(nm,parent){var t=new BABYLON.TransformNode(nm,scene);t.parent=parent;parent.computeWorldMatrix(true);var sc=parent.absoluteScaling||new BABYLON.Vector3(1,1,1);t.scaling.set(1/(Math.abs(sc.x)||1),1/(Math.abs(sc.y)||1),1/(Math.abs(sc.z)||1));return t};
+  var palm=_fd('Palm.R'),larm=_fd('LowerArm.L');
+  if(palm){var SW=_mkb('gsw',palm);SW.rotation.z=-3*Math.PI/4;
+   for(var q=0;q<5;q++){var sg3=BABYLON.MeshBuilder.CreateBox('gbl'+q,{width:.014,height:.2,depth:.07-q*.006},scene);sg3.parent=SW;sg3.position.set(0,-.2-q*.19,q*q*.012);sg3.rotation.x=-q*.07;sg3.material=steel2;gear2.push(sg3)}
+   var gg=BABYLON.MeshBuilder.CreateBox('ggu',{width:.05,height:.04,depth:.26},scene);gg.parent=SW;gg.position.set(0,-.1,0);gg.material=gold2;gear2.push(gg);g.swn=SW}
+  else{var bl=BABYLON.MeshBuilder.CreateBox('gbl',{width:.06,height:.95,depth:.13},scene);bl.material=steel2;AG(bl,.4,-.05,.05);bl.rotation.z=.12;}
+  if(larm){var SH=_mkb('gsh',larm);var sh=BABYLON.MeshBuilder.CreateCylinder('gshd',{height:.05,diameter:.62,tessellation:20},scene);sh.parent=SH;sh.rotation.x=Math.PI/2;sh.position.set(0,-.12,.13);sh.material=red2;gear2.push(sh);var bs2=BABYLON.MeshBuilder.CreateSphere('gbs',{diameter:.16},scene);bs2.parent=SH;bs2.position.set(0,-.12,.17);bs2.material=gold2;gear2.push(bs2);
+   var rim=BABYLON.MeshBuilder.CreateTorus('grim',{diameter:.62,thickness:.05,tessellation:20},scene);rim.parent=SH;rim.rotation.x=Math.PI/2;rim.position.set(0,-.12,.13);rim.material=gold2;gear2.push(rim)}
+  else{var sh=BABYLON.MeshBuilder.CreateCylinder('gshd',{height:.05,diameter:.62,tessellation:16},scene);sh.material=red2;AG(sh,-.44,.1,.08);sh.rotation.x=Math.PI/2;}
+
+  // ---- type identity: distinct helmet, weapon, eyes, cloth ----
+  var TY=g.ty||'grunt';
+  if(TY=='brute'){steel2.albedoColor=new BABYLON.Color3(.30,.30,.34);red2.albedoColor=new BABYLON.Color3(.30,.10,.42);felt2.albedoColor=new BABYLON.Color3(.10,.09,.12);lea2.albedoColor=new BABYLON.Color3(.16,.12,.18)}
+  else if(TY=='archer'){steel2.albedoColor=new BABYLON.Color3(.40,.44,.42);red2.albedoColor=new BABYLON.Color3(.12,.30,.16);felt2.albedoColor=new BABYLON.Color3(.14,.30,.16);lea2.albedoColor=new BABYLON.Color3(.14,.20,.10)}
+  else if(TY=='raid'){steel2.albedoColor=new BABYLON.Color3(.62,.60,.50);red2.albedoColor=new BABYLON.Color3(.55,.16,.10);felt2.albedoColor=new BABYLON.Color3(.55,.34,.12)}
+  var eyeC=TY=='archer'?[.35,1,.45]:TY=='brute'?[.95,.35,1]:[1,.28,.12];
+  var eyeM=new BABYLON.StandardMaterial('ge_'+TY,scene);eyeM.diffuseColor=new BABYLON.Color3(eyeC[0],eyeC[1],eyeC[2]);eyeM.emissiveColor=new BABYLON.Color3(eyeC[0],eyeC[1],eyeC[2]);eyeM.disableLighting=true;
+  [-1,1].forEach(function(sd){var e=BABYLON.MeshBuilder.CreateSphere('ge',{diameter:.075,segments:6},scene);e.material=eyeM;AG(e,sd*.085,.80,.235)});
+  if(TY=='brute'){
+   [-1,1].forEach(function(sd){var hn=BABYLON.MeshBuilder.CreateCylinder('ghn',{height:.36,diameterTop:0,diameterBottom:.09,tessellation:8},scene);hn.material=gold2;AG(hn,sd*.22,.98,.02);hn.rotation.z=sd*-.8});
+   var cbp=BABYLON.MeshBuilder.CreateBox('gcb',{width:.46,height:.13,depth:.06},scene);cbp.material=steel2;AG(cbp,0,.60,.20);
+  }else if(TY=='archer'){
+   if(g.swn)g.swn.setEnabled(false);
+   var hud=BABYLON.MeshBuilder.CreateCylinder('gah',{height:.48,diameterTop:.02,diameterBottom:.48,tessellation:12},scene);hud.material=felt2;AG(hud,0,.96,0);
+   var msk=BABYLON.MeshBuilder.CreateBox('gam',{width:.26,height:.14,depth:.06},scene);msk.material=felt2;AG(msk,0,.70,.20);
+  }else{
+   var crs=BABYLON.MeshBuilder.CreateBox('gcr',{width:.035,height:.26,depth:.34},scene);crs.material=gold2;AG(crs,0,1.16,0);
+  }
+  if(TY=='brute'){
+   if(g.swn)g.swn.setEnabled(false);
+   var tb2=_fd('Torso');
+   if(tb2){var ts0=tb2.scaling.clone();tb2.scaling.set(ts0.x*1.3,ts0.y*1.05,ts0.z*1.3)}
+   var pr=_fd('Palm.R');
+   if(pr){var AX=_mkb('gax',pr);AX.rotation.z=-Math.PI/2;
+    var hnd2=BABYLON.MeshBuilder.CreateCylinder('gaxh',{height:1.15,diameter:.055,tessellation:8},scene);hnd2.parent=AX;hnd2.position.y=-.45;hnd2.material=lea2;gear2.push(hnd2);
+    [-1,1].forEach(function(sd){var bl2=BABYLON.MeshBuilder.CreateBox('gaxb',{width:.30,height:.26,depth:.05},scene);bl2.parent=AX;bl2.position.set(sd*.17,-.98,0);bl2.rotation.z=sd*.35;bl2.material=steel2;gear2.push(bl2)});
+    var axc=BABYLON.MeshBuilder.CreateSphere('gaxc',{diameter:.13},scene);axc.parent=AX;axc.position.y=-.98;axc.material=gold2;gear2.push(axc);
+   }
+   var tr2=_fd('Torso');
+   if(tr2){var CP=_mkb('gcp2',tr2);var cape=BABYLON.MeshBuilder.CreateBox('gcape',{width:.62,height:.95,depth:.03},scene);cape.parent=CP;cape.position.set(0,-.35,-.24);cape.rotation.x=.16;cape.material=red2;gear2.push(cape)}
+  }
+  if(TY=='archer'){
+   if(typeof SH!=='undefined'&&SH)SH.setEnabled(false);
+   var la2=_fd('LowerArm.L');
+   if(la2){var BW=_mkb('gbow',la2);BW.rotation.z=Math.PI/2;
+    var pts=[];for(var bi=0;bi<=9;bi++){var ba=-1.15+bi*(2.3/9);pts.push(new BABYLON.Vector3(Math.sin(ba)*.40,Math.cos(ba)*.40-.40,0))}
+    var bow=BABYLON.MeshBuilder.CreateTube('gbow2',{path:pts,radius:.017,tessellation:6},scene);bow.parent=BW;bow.material=lea2;gear2.push(bow);
+    var str=BABYLON.MeshBuilder.CreateCylinder('gstr',{height:.80,diameter:.008,tessellation:4},scene);str.parent=BW;str.position.y=-.40;str.material=steel2;gear2.push(str);
+   }
+   var tr3=_fd('Torso');
+   if(tr3){var QT=_mkb('gq',tr3);var qv=BABYLON.MeshBuilder.CreateCylinder('gqv',{height:.42,diameter:.13,tessellation:10},scene);qv.parent=QT;qv.position.set(-.1,-.02,-.28);qv.rotation.x=.25;qv.material=lea2;gear2.push(qv);
+    for(var ai=0;ai<3;ai++){var ar2=BABYLON.MeshBuilder.CreateCylinder('gar',{height:.34,diameter:.014,tessellation:4},scene);ar2.parent=QT;ar2.position.set(-.1+(ai-1)*.04,.22,-.30);ar2.rotation.x=.25;ar2.material=steel2;gear2.push(ar2)}
+   }
+  }
+  gear2.forEach(function(m){m.receiveShadows=true;m.alwaysSelectAsActiveMesh=true;try{sg.addShadowCaster(m)}catch(e){}});
+  guardAnim(g,'idle');
+ },null,function(){g.loading=false})}
+setInterval(function(){if(window.G&&G.guards)G.guards.forEach(function(g){if(!g.mdl&&!g.loading&&!g.dead)attachGuardModel(g)})},700);
+// ---- combat ----
+G.atkT=0;G.atkCd=0;
+function attack(){if(!G.running||paused||G.atkCd>0)return;G.atkT=.45;G.atkCd=.42;tone(220,.15,"sawtooth",.18,90);
+ var fx=Math.sin(player.rotation.y),fz=Math.cos(player.rotation.y);if(window.beastHit)beastHit(fx,fz);
+ var sw=BABYLON.MeshBuilder.CreateTorus("sw",{diameter:2.6,thickness:.14,tessellation:20},scene);sw.position.set(player.position.x+fx*1.2,1.2,player.position.z+fz*1.2);sw.rotation.x=Math.PI/2;sw.material=flat(1,.9,.6,0,[1,.9,.6]);sw.isPickable=false;var k=0;var ob=scene.onBeforeRenderObservable.add(function(){k+=engine.getDeltaTime()/1000;sw.scaling.scaleInPlace(1.04);sw.visibility=Math.max(0,1-k*4);if(k>.25){scene.onBeforeRenderObservable.remove(ob);sw.dispose()}});
+ setTimeout(function(){G.guards.forEach(function(e){if(e.dead)return;var dx=e.x-player.position.x,dz=e.z-player.position.z,d=Math.hypot(dx,dz);if(d<(G.rng||3)&&(dx*fx+dz*fz)/(d||1)>.2){e.hp-=(G.dmg||1);e.kx=dx/d*5;e.kz=dz/d*5;e.st=2;e.lost=0;e.flash=.16;e.hitT=.32;setGuardTint(e,1);spark(e.x,1.5,e.z,[1,.82,.35],8);shakeCam(.2);dmgPop(e.x,e.z,'-'+(G.dmg||1),'#ffd24a');G.flashHit=Math.max(G.flashHit||0,.12);tone(120,.2,"square",.25);G.hitStop=.06;
+   if(e.hp<=0){e.dead=true;G.score+=(e.boss?400:150);G.kills=(G.kills||0)+1;sfx.pick();dmgPop(e.x,e.z,'+'+(e.boss?400:150),'#8ef58a');spark(e.x,1.2,e.z,[.95,.28,.16],14);hud();if(G.level==3)G.chk();
+    (function(g){var t0=performance.now(),y0=g.s.position.y;(function die(){var p2=(performance.now()-t0)/650;if(p2>=1){try{if(g.mshs)g.mshs.forEach(function(m){m.dispose()})}catch(q){}try{g.s.dispose()}catch(q){}try{g.ex.dispose()}catch(q){}if(g.hpb){g.hpb.dispose();g.hpf.dispose()}if(g.ring)g.ring.dispose();return}g.s.rotation.z=p2*1.5;g.s.position.y=y0-p2*.55;try{g.s.visibility=1-p2*.9}catch(q){}if(g.hpb){g.hpb.visibility=1-p2;g.hpf.visibility=1-p2}requestAnimationFrame(die)})()})(e)}}})},150)}
+addEventListener("keydown",function(e){if(e.code=="Space"||e.key=="j"||e.key=="J"){e.preventDefault();attack()}});
+var ab=document.createElement("div");ab.id="atk";ab.textContent="⚔";ab.style.cssText="position:fixed;right:160px;bottom:110px;width:78px;height:84px;border-radius:50%;background:rgba(200,40,20,.55);border:3px solid #ffd24a;color:#fff;font-size:42px;text-align:center;line-height:80px;z-index:6;user-select:none;touch-action:none";document.body.appendChild(ab);
+ab.addEventListener("touchstart",function(e){e.preventDefault();ensureAudio();attack()},{passive:false});ab.addEventListener("mousedown",function(){attack()});
+// ---- update ----
+scene.onBeforeRenderObservable.add(function(){
+ var dt=Math.min(engine.getDeltaTime(),50)/1000,t=performance.now()/1000;
+ if(!G.running||paused){return}
+ music(dt);G.time-=dt;if(G.inv>0)G.inv-=dt;if(G.atkT>0)G.atkT-=dt;if(G.atkCd>0)G.atkCd-=dt;
+ if(G.time<=0){G.finish(false);return}
+ // hiding
+ var hid=false;if(!G.inCave)G.hide.forEach(function(h){if(Math.hypot(player.position.x-h.hx,player.position.z-h.hz)<1.6&&curSpeed<3.2)hid=true});
+ G.hidden=hid;if(spr)spr.visibility=hid?.4:1;
+ // guards
+ var maxA=0;
+ G.guards.forEach(function(g){if(g.dead)return;g.cd-=dt;if(g.kx||g.kz){var kn=g.kx*dt*6,kz=g.kz*dt*6;if(!hit(g.x+kn,g.z))g.x+=kn;if(!hit(g.x,g.z+kz))g.z+=kz;g.kx*=.85;g.kz*=.85;if(Math.abs(g.kx)<.05)g.kx=g.kz=0}var px=player.position.x,pz=player.position.z,dx=px-g.x,dz=pz-g.z,d=Math.hypot(dx,dz);
+  var ang=Math.atan2(dx,dz),da=ang-g.dir;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+  var rng=g.arc?14:(G.level==2?8:7);var see=!hid&&!G.inCave&&(d<2.6||(d<rng&&Math.abs(da)<.95));
+  if(g.st==0){var w=g.r[g.wp],tx=w[0]-g.x,tz=w[1]-g.z,td=Math.hypot(tx,tz);if(td<.6){g.wp=(g.wp+1)%g.r.length}else{var nx=g.x+tx/td*g.sp*dt,nz=g.z+tz/td*g.sp*dt;if(!hit(nx,g.z))g.x=nx;if(!hit(g.x,nz))g.z=nz;g.dir=Math.atan2(tx,tz)}
+   if(see){g.st=1;g.al=0;sfx.alert()}}
+  else if(g.st==1){g.dir=ang;g.al+=dt;if(!see)g.al-=dt*2;if(g.al<0){g.st=0}else if(g.al>.7){g.st=2;g.lost=0}}
+  else{var sp=g.wind>0?0:(g.arc?(d>10?4.2:0):(5.3+G.level*.45)),nx2=g.x+dx/d*sp*dt,nz2=g.z+dz/d*sp*dt;if(!hit(nx2,g.z))g.x=nx2;if(!hit(g.x,nz2))g.z=nz2;g.dir=ang;if(hid||d>15)g.lost+=dt;else g.lost=Math.max(0,g.lost-dt);if(g.lost>2.2){g.st=0;g.al=0}
+   if(g.arc&&d<13&&g.cd<=0){g.cd=2.4;var am=BABYLON.MeshBuilder.CreateCylinder("ar",{height:.7,diameter:.06,tessellation:6},scene);am.rotation.x=Math.PI/2;am.material=flat(1,.9,.3,0,[1,.85,.25]);am.position.set(g.x,1.2,g.z);G.arrows=G.arrows||[];G.arrows.push({s:am,x:g.x,z:g.z,vx:dx/d*13,vz:dz/d*13,t:2.5});try{tone(880,.08,"square",.12)}catch(e){}}
+   if(d<1.9&&g.cd<=0&&G.inv<=0&&!(g.wind>0)){g.wind=.42;g.cd=1.7;sfx.alert()}
+   if(g.wind>0){g.wind-=dt;if(g.wind<=0){var dd2=Math.hypot(player.position.x-g.x,player.position.z-g.z);slashFX(g.x,g.z,g.dir);if(dd2<1.95&&G.inv<=0){if(!(Math.random()<(G.shd||0)))G.lives--;G.inv=1.0;sfx.caught();G.flashHit=.3;shakeCam(.45);vx=-dx/d*7;vz=-dz/d*7;hud();if(G.lives<=0){G.finish(false)}}}}}
+  g.s.position.set(g.x,1.25,g.z);var al=g.st==2?1:g.st==1?.5:0;maxA=Math.max(maxA,al);g.ex.setEnabled(g.st>0);g.ex.position.set(g.x,2.9+Math.sin(t*10)*.06,g.z);
+  g.s.rotation.z=g.st?Math.sin(t*14)*.04:Math.sin(t*5)*.02;g.s.position.y=1.25+(g.st==2?Math.abs(Math.sin(t*12))*.12:Math.abs(Math.sin(t*6))*.05);
+  if(g.ring)g.ring.position.set(g.x,.06,g.z);
+  if(g.mdl){g.s.rotation.y=g.dir;if(g.hitT>0){g.hitT-=dt;var hk=Math.max(0,g.hitT)/.32;g.s.rotation.x=-Math.sin(hk*Math.PI)*.45;g.mdl.position.y=-(g.h0||1.25)-Math.sin(hk*Math.PI)*.08}else{g.s.rotation.x=0}if(g.wind>0){guardAnim(g,'atk')}else{guardAnim(g,(g.st==2)?(d<2.8?'atk':'run'):'idle')}
+}
+  if(g.flash>0){g.flash-=dt;if(g.flash<=0)setGuardTint(g,0)}
+  if(g.hpb){var frac=Math.max(0,g.hp/g.maxhp);g.hpb.setEnabled(frac<1||g.st>0);g.hpf.scaling.x=Math.max(.03,frac);g.hpb.position.set(g.x,2.45,g.z);g.hpf.position.set(g.x-(1-frac)*.45,2.45,g.z);g.hpb.setEnabled(frac<1||g.st>0);g.hpf.setEnabled(g.hpb.isEnabled())}});
+ if(G.arrows&&G.arrows.length){G.arrows.forEach(function(a){a.t-=dt;if(a.t<=0){a.s.dispose();a.dead=true;return}a.x+=a.vx*dt;a.z+=a.vz*dt;a.s.position.set(a.x,1.2,a.z);a.s.rotation.y+=dt*12;var ddx=player.position.x-a.x,ddz=player.position.z-a.z;if(Math.hypot(ddx,ddz)<.9&&G.inv<=0&&!G.inCave){if(!(Math.random()<(G.shd||0)))G.lives--;G.inv=.8;G.flashHit=.3;shakeCam(.38);sfx.caught();hud();a.s.dispose();a.dead=true;if(G.lives<=0)G.finish(false)}});G.arrows=G.arrows.filter(function(a){return !a.dead})}
+ G.alert+=(maxA-G.alert)*Math.min(1,dt*4);$("dng").style.opacity=Math.max(G.alert*.6,G.flashHit||0);if(G.flashHit>0)G.flashHit-=dt;
+ // cave triggers
+ if(!G.inCave&&Math.hypot(player.position.x+12,player.position.z+20.3)<1.8){fade(function(){setCave(true);player.position.set(CAVE.x,0,CAVE.z-12);vx=vz=0});showCard("الكهف المظلم","اكتشفت كهفًا سريًا. ابحث عن الرسائل المخفية والكنز. الخروج من الدائرة الصفراء.",null)}
+ else if(G.inCave&&Math.hypot(player.position.x-CAVE.x,player.position.z-(CAVE.z-14))<1.6&&!G.exitCd){fade(function(){setCave(false);player.position.set(-12,0,-17);vx=vz=0})}
+ G.caveItems.forEach(function(c){if(c.got)return;c.s.rotation&&(c.chest||(c.s.rotation.y+=dt*2));if(Math.hypot(player.position.x-c.x,player.position.z-c.z)<1.9){c.got=true;if(c.chest){G.score+=300;sfx.win();hud();showCard("كنز!","وجدت صندوق الكنز! +300 نقطة.",null)}else{G.score+=150;sfx.pick();hud();showCard(CAVEMSG[c.i][0],CAVEMSG[c.i][1]+" (+150)",null)}c.l.dispose();if(!c.chest)c.s.dispose()}});
+ hud();
+});
+// hook for message text per level
+var _origCards=CARDS;
+// ---- debug / start ----
+(function(){var h=location.hash;
+ function go(){ensureAudio();if(/lv3/.test(h))G.level=3;else if(/lv2/.test(h))G.level=2;G.score=0;G.lives=5;G.startLevel(G.level);if(/cave/.test(h)){fade(function(){setCave(true);player.position.set(CAVE.x,0,CAVE.z-9)})}if(/lose/.test(h)){G.score=640;G.finish(false)}if(/winn/.test(h)){G.score=1860;G.finish(true)}}
+ window.__go=go;
+ if(/g1|lv|cave|lose|winn/.test(h)){setTimeout(go,50)}else{scene.executeWhenReady(function(){setTimeout(function(){showCard("حارس الحصن","جمّع الرسائل الخمس قبل انتهاء الوقت. تجنب الحراس الأحمر، واختبئ في الدوائر الخضراء. هناك كهف سري عند الجدار الشمالي. استخدم العصا للحركة، وادفعها للآخر للركض.",function(){go()})},900)})}
+})();
+
+// ---- context button: hold/open ----
+window.doorOpen=false;var doorCol={x:0,z:3.7,hw:1.7,hd:.5,h:5};colliders.push(doorCol);
+var items=[];
+function addItem(it){var m=BABYLON.MeshBuilder.CreateBox("it",{width:.2,height:.12,depth:1.5},scene);m.position.set(it.x,.3,it.z);m.rotation.y=.8;m.material=flat(it.col[0],it.col[1],it.col[2],.6,[it.col[0]*.5,it.col[1]*.4,0]);
+ var l=BABYLON.MeshBuilder.CreateCylinder("il",{diameter:1.4,height:.04},scene);l.position.set(it.x,.04,it.z);l.material=flat(1,.9,.4,0,[1,.8,.2]);it.m=m;it.l=l;it.got=false;items.push(it)}
+function clearItems(){items.forEach(function(it){if(!it.got){it.m.dispose();it.l.dispose()}});items.length=0}
+var hb=document.createElement("div");hb.id="hnd";hb.innerHTML="✋ امسك";hb.style.cssText="position:fixed;right:40px;bottom:200px;padding:14px 22px;border-radius:40px;background:rgba(30,110,60,.8);border:3px solid #ffd24a;color:#fff;font:bold 22px sans-serif;z-index:7;display:none;user-select:none;touch-action:none";document.body.appendChild(hb);
+var curT=null;
+scene.onBeforeRenderObservable.add(function(){var ab2=document.getElementById("atk"),gh=document.getElementById("gh");if(ab2)ab2.style.display=paused?"none":"block";if(gh)gh.style.visibility=paused?"hidden":"visible";(function(){var c=document.getElementById("card"),e=document.getElementById("end");var o=(c&&c.style.display=="flex")||(e&&e.style.display=="flex");["hud","gm2","msg","mapp","helpb","qb","snd"].forEach(function(i){var x=document.getElementById(i);if(x)x.style.visibility=o?"hidden":"visible"})})();if(paused){hb.style.display="none";return}curT=null;var px=player.position.x,pz=player.position.z;
+ if(!window.doorOpen&&Math.hypot(px-0,pz-2.2)<2.6)curT="door";
+ items.forEach(function(it){if(!it.got&&Math.hypot(px-it.x,pz-it.z)<2.4)curT=it});
+ hb.style.display=curT?"block":"none";hb.innerHTML=curT==="door"?"✋ افتح الباب":curT?"✋ امسك":"";
+ items.forEach(function(it){if(!it.got){it.m.rotation.y+=.02;it.l.scaling.x=it.l.scaling.z=1+Math.sin(performance.now()/300)*.1}})});
+function doHand(){if(!curT)return;if(curT==="door"){window.doorOpen=true;var i=colliders.indexOf(doorCol);if(i>=0)colliders.splice(i,1);try{tone(150,.3,"sawtooth",.2,90)}catch(e){}return}
+ var it=curT;it.got=true;it.m.dispose();it.l.dispose();hb.style.display="none";try{sfx.pick()}catch(e){}
+ if(it.k==="sword"){G.swordGot=true;G.calc();showCard("وجدت سيفًا مميزًا","سيفك الآن أقوى ومداه أطول: ضربة واحدة تكفي لإضعاف الحارس بمقدار الضعف.",null)}
+ else{G.score+=100;G.scrollGot=true;hud();showCard("لفافة قديمة","بدأ بناء قلعة القاهرة سنة 1176م في عهد صلاح الدين الأيوبي. (المصدر: وزارة السياحة والآثار المصرية)",function(){G.chk()})}}
+hb.addEventListener("touchstart",function(e){e.preventDefault();doHand()},{passive:false});hb.addEventListener("mousedown",doHand);
+addEventListener("keydown",function(e){if(e.key==="e"||e.key==="E")doHand()});
+
+// ---- distinct levels ----
+G.chk=function(){if(done)return;var ok=G.level==1?found>=5:G.level==2?(found>=5&&G.scrollGot):((G.kills||0)>=6);if(ok){done=true;G.levelDone()}};
+var INTRO=["قلعة قايتباي – الإسكندرية|بُنيت بين عامي 1477 و1479م في موقع فنار الإسكندرية القديم. المهمة: اجمع الرسائل الخمس وتجنب الحراس. ابحث عن السيف الملقى بالقرب من الجدار الأيسر.","قلعة القاهرة – الليل|بدأ بناؤها عام 1176م في عهد صلاح الدين. المهمة: اجمع الرسائل الخمس، ثم افتح باب البرج بزر «امسك» وخذ اللفافة بالداخل. الحراس أسرع وفي الحراسة قائد قوي.","عين جالوت – المعركة|في 3 سبتمبر 1260م انتصر المماليك في معركة عين جالوت. المهمة: اهزم 6 من جنود العدو بالسيف قبل انتهاء الوقت. لا مخابئ هنا!"];
+var _sl=G.startLevel;
+G.startLevel=function(n,keep){_sl(n,keep);G.kills=0;G.scrollGot=false;done=false;clearItems();
+ var spd=[2.4,3.0,3.6][n-1],hp=[3,4,4][n-1];
+ if(n==1){addItem({x:-8,z:-12,k:"sword",col:[1,.85,.4]})}
+ if(n==2){addItem({x:0,z:12.2,k:"scroll",col:[.9,.8,.55]});G.hide.forEach(function(h,i){if(i>=2)h.dispose()});G.hide=G.hide.slice(0,2);
+  var b=G.guards[G.guards.length-1];b.boss=true;b.hp=8;b.s.scaling.setAll(1.35);b.sp=3.4}
+ if(n==3){G.hide.forEach(function(h){h.dispose()});G.hide=[];clues.forEach(function(c){c.s.dispose();c.l.dispose()});clues.length=0;G.spawned=G.guards.length;G.guards.forEach(function(g){g.st=2;g.lost=0})}
+ G.guards.forEach(function(g){if(!g.boss){g.sp=spd;g.hp=hp}});
+ window.doorOpen=false;if(colliders.indexOf(doorCol)<0)colliders.push(doorCol);hud();
+ var p=INTRO[n-1].split("|");if(!/nocard/.test(location.hash))showCard(p[0],p[1],null);if(n==1){try{document.getElementById("card").classList.add("intro")}catch(e){}}};
+scene.onBeforeRenderObservable.add(function(){if(G.level==3&&G.running&&!paused){var alive=G.guards.filter(function(g){return !g.dead}).length;if(alive<3&&(G.spawned||0)<6){var i=(G.spawned||0)%ROUTES.length;var ty=["raid","archer","brute"][G.spawned%3];var g=mkGuard(ROUTES[i],i,ty);g.st=2;G.guards.push(g);G.spawned++;if(G.spawned==1)toast("⚔️ وصل فارس سريع ومحارب ثقيل")}}});
+var hh=location.hash.match(/at(-?[\d.]+),(-?[\d.]+)/);if(hh&&/g1|lv/.test(location.hash))setTimeout(function(){player.position.set(parseFloat(hh[1]),0,parseFloat(hh[2]));var c=document.getElementById("cardBox");},400);
+
+// ---- base (single player): gold, 3 upgrades, allied troops ----
+var B={bar:0,arm:0,sta:0,tro:0};G.gold=0;G.swordGot=false;
+G.calc=function(){G.dmg=1+B.arm+(G.swordGot?1:0);G.rng=3+B.arm*.35+(G.swordGot?.6:0);G.spdM=1+B.sta*.08};G.calc();
+var allies=[];
+function clearAllies(){allies.forEach(function(a){a.s.dispose()});allies=[]}
+function spawnAllies(){clearAllies();for(var i=0;i<B.tro;i++){var H=2.2,W=H*695/1492;var p=BABYLON.MeshBuilder.CreatePlane("al",{width:W,height:H},scene);p.billboardMode=BABYLON.Mesh.BILLBOARDMODE_Y;var m=new BABYLON.StandardMaterial("am",scene);m.diffuseTexture=gTex;m.opacityTexture=gTex;m.emissiveTexture=gTex;m.emissiveColor=new BABYLON.Color3(.4,.9,.5);m.diffuseColor=new BABYLON.Color3(.2,.7,.3);m.specularColor=new BABYLON.Color3(0,0,0);m.backFaceCulling=false;m.transparencyMode=BABYLON.Material.MATERIAL_ALPHATEST;m.alphaCutOff=.5;p.material=m;p.position.set(player.position.x+(i-1)*1.6,H/2,player.position.z-1.5);allies.push({s:p,i:i,cd:0,H:H})}}
+scene.onBeforeRenderObservable.add(function(){if(!G.running||paused)return;var dt=Math.min(engine.getDeltaTime(),50)/1000;
+ allies.forEach(function(a){a.cd-=dt;var tgt=null,bd=9;G.guards.forEach(function(e){if(e.dead)return;var d=Math.hypot(e.x-a.s.position.x,e.z-a.s.position.z);if(d<bd&&Math.hypot(e.x-player.position.x,e.z-player.position.z)<12){bd=d;tgt=e}});
+  var tx,tz;if(tgt&&bd<9){tx=tgt.x;tz=tgt.z}else{tx=player.position.x+(a.i-(allies.length-1)/2)*1.8;tz=player.position.z-2}
+  var dx=tx-a.s.position.x,dz=tz-a.s.position.z,d=Math.hypot(dx,dz),stop=tgt?1.4:.5;if(d>stop){var sp=Math.min(6.5,d*2.2+1);var nx=a.s.position.x+dx/d*sp*dt,nz=a.s.position.z+dz/d*sp*dt;if(!hit(nx,a.s.position.z))a.s.position.x=nx;if(!hit(a.s.position.x,nz))a.s.position.z=nz}
+  if(tgt&&bd<2.2&&a.cd<=0){a.cd=1.1;tgt.hp-=1;tgt.kx=(tgt.x-a.s.position.x)/(bd||1)*4;tgt.kz=(tgt.z-a.s.position.z)/(bd||1)*4;tgt.st=2;try{tone(160,.12,"square",.15)}catch(e){}
+   if(tgt.hp<=0){tgt.dead=true;tgt.s.dispose();tgt.ex.dispose();G.score+=tgt.boss?400:150;G.kills=(G.kills||0)+1;hud();if(G.level==3)G.chk()}}})});
+var _sl2=G.startLevel;G.startLevel=function(n,keep){G.calc();_sl2(n,keep);spawnAllies()};
+var bs=document.createElement("div");bs.id="base";bs.style.cssText="position:fixed;inset:0;z-index:20;display:none;background:linear-gradient(#1b1030,#3a2410);color:#ffe9a8;font-family:sans-serif;direction:rtl;overflow:auto;padding:10px 16px";document.body.appendChild(bs);
+var nextLv=1;
+var RS={food:60,wood:60,iron:30,hide:0},BL={farm:1,saw:1,mine:0},LT={farm:Date.now(),saw:Date.now(),mine:Date.now()};
+var BN={farm:["🌾","المزرعة","قمح","food"],saw:["🪵","المنشرة","خشب","wood"],mine:["⛏","المنجم","حديد","iron"]};
+function rate(k){return BL[k]*6}
+function ready(k){var cap=rate(k)*120;return Math.min(cap,Math.floor(rate(k)*(Date.now()-LT[k])/60000))}
+function saveB(){try{localStorage.setItem("hs_base2",JSON.stringify({B:B,RS:RS,BL:BL,LT:LT,gold:G.gold,sw:G.swordGot}))}catch(e){}}
+try{var s2=JSON.parse(localStorage.getItem("hs_base2")||"null");if(s2){B=s2.B||B;RS=s2.RS||RS;BL=s2.BL||BL;LT=s2.LT||LT;G.gold=s2.gold||0;G.swordGot=!!s2.sw;G.calc()}}catch(e){}
+var UP=[{k:"bar",n:"الثكنة",d:"+1 قلب",g:function(){return 150+B.bar*120},r:function(){return{food:30+30*B.bar}},mx:4},{k:"arm",n:"دار السلاح",d:"ضرر وسيف أطول",g:function(){return 200+B.arm*150},r:function(){return{iron:20+25*B.arm}},mx:3},{k:"sta",n:"الإسطبل",d:"سرعة أكبر",g:function(){return 150+B.sta*120},r:function(){return{wood:20+25*B.sta}},mx:4},{k:"tro",n:"جنود حلفاء",d:"جندي يقاتل معك",g:function(){return 250+B.tro*200},r:function(){return{food:40,iron:30}},mx:3}];
+function canPay(g,r){if(G.gold<g)return false;for(var k in r)if(RS[k]<r[k])return false;return true}
+function pay(g,r){G.gold-=g;for(var k in r)RS[k]-=r[k]}
+function costTxt(g,r){var t="💰"+g;for(var k in r)t+=" "+(k=="food"?"🌾":k=="wood"?"🪵":"⛏")+r[k];return t}
+function bcost(k){var l=BL[k]+1;return{g:70*l,r:{wood:20*l}}}
+G.addRes=function(n){RS.food+=12*n;RS.wood+=12*n;RS.iron+=8*n;saveB()};
+G.base=function(n){nextLv=n;paused=true;G.running=false;bs.style.display="block";drawBase()};
+var _ld=G.levelDone;G.levelDone=function(){G.gold+=100*G.level+(G.kills||0)*30+Math.ceil(G.time);_ld()};
+var _ldM=G.levelDone;G.levelDone=function(){var _m=MISS[G.level-1];if(_m&&!G.misDone&&_m.t()){G.misDone=true;G.gold+=_m.g;saveB();toast("🎯 مهمة المرحلة تمت: +"+_m.g+" 💰");try{var P=prog();P.mis=(P.mis||0)+1;ACH.forEach(function(a){if(!P.ach[a.id]&&a.t(P)){P.ach[a.id]=1;G.gold+=25;toast("🏆 إنجاز جديد: "+a.n+" (+25 ذهب)")}});sto("hh_p",P)}catch(e){}}_ldM()};
+var _slM=G.startLevel;G.startLevel=function(n,k){G.misDone=false;_slM(n,k)};
+var _nw=G.newGame;G.newGame=function(){G.gold=0;G.swordGot=false;B={bar:0,arm:0,sta:0,tro:0};G.calc();_nw()};
+function drawBase(){var cas='<svg viewBox="0 0 200 110" width="90" height="50"><rect x="30" y="50" width="140" height="55" fill="#b98f55"/><rect x="20" y="35" width="30" height="70" fill="#a77d45"/><rect x="150" y="35" width="30" height="70" fill="#a77d45"/><path d="M20 35 L35 12 L50 35Z" fill="#8c1a14"/><path d="M150 35 L165 12 L180 35Z" fill="#8c1a14"/><path d="M70 50 Q100 5 130 50Z" fill="#2c8a79"/><rect x="92" y="75" width="16" height="30" rx="8" fill="#3b2412"/><circle cx="100" cy="12" r="4" fill="#e8c15a"/></svg>';
+ var card='box-sizing:border-box;width:23.5%;min-width:110px;background:rgba(0,0,0,.4);border:2px solid #b8902f;border-radius:12px;padding:6px;text-align:center;font-size:13px';
+ var btn=function(ok){return'padding:6px 10px;border-radius:16px;border:0;background:'+(ok?"#f2c94c":"#666")+';font-weight:bold;font-size:13px'};
+ var h='<div style="display:flex;align-items:center;gap:12px;justify-content:center">'+cas+'<div style="font-size:19px;font-weight:bold">حصنك</div><div style="font-size:16px">💰 <b>'+G.gold+'</b> &nbsp;🌾 <b>'+RS.food+'</b> &nbsp;🪵 <b>'+RS.wood+'</b> &nbsp;⛏ <b>'+RS.iron+'</b> &nbsp;❤ '+G.lives+'</div></div>';
+ h+='<div style="text-align:center;font-size:13px;margin:4px 0 2px;color:#cfe">الإنتاج يستمر حتى وأنت بعيد (حتى ساعتين)</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
+ ["farm","saw","mine"].forEach(function(k){var b=BN[k],rd=ready(k),c=bcost(k);h+='<div style="'+card+'"><div style="font-weight:bold">'+b[0]+' '+b[1]+' <small>(مستوى '+BL[k]+'/5)</small></div><div>'+(BL[k]?"+"+rate(k)+" "+b[2]+"/دقيقة":"غير مبني")+'</div><button data-c="'+k+'" style="'+btn(rd>0)+'">جمع '+rd+'</button> <button data-b="'+k+'" style="'+btn(BL[k]<5&&canPay(c.g,c.r))+'">'+(BL[k]<5?(BL[k]?"ترقية ":"بناء ")+costTxt(c.g,c.r):"أقصى")+'</button></div>'});
+ h+='<div style="'+card+';font-size:12px;text-align:right">🌾 مصر كانت سلة غذاء الدولة العثمانية، وكانت تُرسل إلى إسطنبول كل عام شحنات من المؤن والحبوب.</div></div>';
+ h+='<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px">';
+ UP.forEach(function(u,i){var lv=B[u.k],max=lv>=u.mx,g=u.g(),r=u.r();h+='<div style="'+card+'"><div style="font-weight:bold">'+u.n+' <small>('+lv+'/'+u.mx+')</small></div><div>'+u.d+'</div><button data-i="'+i+'" style="'+btn(!max&&canPay(g,r))+'">'+(max?"أقصى مستوى":costTxt(g,r))+'</button></div>'});
+ h+='</div><div style="text-align:center;margin-top:8px"><button id="hnb" style="padding:10px 22px;border-radius:26px;border:0;background:#b8651e;color:#fff;font-weight:bold;font-size:17px;margin-left:8px">🏹 صيد</button><button id="lmb" style="padding:10px 22px;border-radius:26px;border:0;background:#1f5f7a;color:#fff;font-weight:bold;font-size:17px;margin-left:8px">🗺️ العصور</button><button id="gob" style="padding:10px 32px;border-radius:26px;border:0;background:#2e8b57;color:#fff;font-weight:bold;font-size:19px">ابدأ المرحلة '+nextLv+'</button></div>';
+ bs.innerHTML=h;
+ bs.querySelectorAll("button[data-c]").forEach(function(b){b.onclick=function(){var k=b.dataset.c,n=ready(k);if(n<=0)return;RS[BN[k][3]]+=n;LT[k]=Date.now();saveB();try{sfx.pick()}catch(e){}drawBase()}});
+ bs.querySelectorAll("button[data-b]").forEach(function(b){b.onclick=function(){var k=b.dataset.b,c=bcost(k);if(BL[k]>=5||!canPay(c.g,c.r))return;if(BL[k]>0){RS[BN[k][3]]+=ready(k)}pay(c.g,c.r);BL[k]++;LT[k]=Date.now();saveB();try{sfx.pick()}catch(e){}drawBase()}});
+ bs.querySelectorAll("button[data-i]").forEach(function(b){b.onclick=function(){var u=UP[+b.dataset.i],g=u.g(),r=u.r();if(B[u.k]>=u.mx||!canPay(g,r))return;pay(g,r);B[u.k]++;if(u.k=="bar")G.lives=Math.min(9,G.lives+1);G.calc();saveB();try{sfx.pick()}catch(e){}drawBase()}});
+ document.getElementById("hnb").onclick=function(){G.hunt()};document.getElementById("lmb").onclick=function(){erasMenu()};
+ document.getElementById("gob").onclick=function(){saveB();bs.style.display="none";paused=false;G.startLevel(nextLv)}}
+var _ld2=G.levelDone;G.levelDone=function(){G.addRes(G.level);_ld2()};
+var _nw2=G.newGame;G.newGame=function(){RS={food:60,wood:60,iron:30,hide:0};BL={farm:1,saw:1,mine:0};LT={farm:Date.now(),saw:Date.now(),mine:Date.now()};_nw2()};
+// ---- gifts via link (no server) ----
+// MONETIZATION HOOK (later, not now): gift contents / premium gift packs could be sold here. Keep free for now.
+var GF={};try{GF=JSON.parse(localStorage.getItem("hs_gifts")||"{}")}catch(e){}
+function mkGift(){var id=Math.random().toString(36).slice(2,8),p={i:id,g:100,w:20};return{id:id,code:btoa(JSON.stringify(p))}}
+function sendGift(){if(G.gold<50){toast("تحتاج 50 💰 لإرسال هدية");return}G.gold-=50;saveB();var g=mkGift(),url=location.href.split("#")[0].split("?")[0]+"?gift="+encodeURIComponent(g.code),txt="أرسلت لك هدية في لعبة حارس الحصن (100 💰 + 20 🪵). افتح الرابط لاستلامها: ";
+ if(navigator.share)navigator.share({title:"هدية من حارس الحصن",text:txt,url:url}).catch(function(){});else{try{navigator.clipboard.writeText(txt+url);toast("تم نسخ رابط الهدية")}catch(e){prompt("انسخ الرابط",txt+url)}}drawBase()}
+(function(){var m=location.search.match(/[?&]gift=([^&]+)/);if(!m)return;try{var p=JSON.parse(atob(decodeURIComponent(m[1])));if(!p||!p.i||GF[p.i])return;var g=Math.min(100,+p.g||0),w=Math.min(20,+p.w||0);setTimeout(function(){showCard("وصلتك هدية!","هدية مجانية من صديق: +"+g+" ذهب و+"+w+" خشب.",function(){GF[p.i]=1;try{localStorage.setItem("hs_gifts",JSON.stringify(GF))}catch(e){}G.gold+=g;RS.wood+=w;saveB()})},1500)}catch(e){}})();
+var _db2=drawBase;drawBase=function(){_db2();var b=document.createElement("button");b.textContent="🎁 أرسل هدية (50 💰)";b.style.cssText="padding:8px 16px;border-radius:20px;border:0;font-weight:bold;font-size:14px;background:#c0607a;color:#fff;display:block;margin:6px auto";b.onclick=sendGift;bs.appendChild(b)};
+
+if(/bsx/.test(location.hash)){LT.farm-=3600000;LT.saw-=1800000}
+
+// ---- stage 3: hunting ----
+var HA={x:-65,z:-65},H={on:false,t:0,beasts:[],made:false,n:0,loot:{food:0,hide:0,gold:0,iron:0},lion:false};RS.hide=RS.hide||0;
+function buildArena(){if(H.made)return;H.made=true;var g=BABYLON.MeshBuilder.CreateDisc("hg",{radius:34,tessellation:40},scene);g.rotation.x=Math.PI/2;g.position.set(HA.x,.04,HA.z);g.material=flat(.78,.62,.38,.05);g.receiveShadows=true;
+ var rm=flat(.5,.45,.4,.1),pm=flat(.35,.22,.1,.1),lm=flat(.15,.5,.2,.1);
+ for(var i=0;i<14;i++){var an=i*2.4,r=8+(i*7)%22;var x=HA.x+Math.cos(an)*r,z=HA.z+Math.sin(an)*r;
+  if(i%3==0){var rk=BABYLON.MeshBuilder.CreateSphere("rk",{diameter:1.5+(i%4)*.5,segments:5},scene);rk.position.set(x,.5,z);rk.scaling.y=.6;rk.material=rm;colliders.push({x:x,z:z,hw:1,hd:1,h:1})}
+  else{var tr=BABYLON.MeshBuilder.CreateCylinder("tr",{diameterTop:.25,diameterBottom:.45,height:4.5},scene);tr.position.set(x,2.25,z);tr.material=pm;for(var k=0;k<5;k++){var lf=BABYLON.MeshBuilder.CreateBox("lf",{width:.4,height:.08,depth:2.6},scene);lf.position.set(x+Math.sin(k*1.26)*1,4.5,z+Math.cos(k*1.26)*1);lf.rotation.y=k*1.26;lf.rotation.x=.4;lf.material=lm}}}
+ var wall=BABYLON.MeshBuilder.CreateTorus("hr",{diameter:68,thickness:.5,tessellation:48},scene);wall.position.set(HA.x,.2,HA.z);wall.material=flat(.6,.45,.25,.1)}
+function mkBeast(type,x,z){var P={gaz:{c:[.85,.65,.35],sz:1,hp:1,sp:6.8},boar:{c:[.35,.25,.2],sz:1.1,hp:3,sp:5},wolf:{c:[.5,.5,.55],sz:1,hp:3,sp:5.2},lion:{c:[.8,.6,.2],sz:1.7,hp:10,sp:5.6}}[type];
+ var root=new BABYLON.TransformNode("bst",scene),m=flat(P.c[0],P.c[1],P.c[2],.05),dk=flat(P.c[0]*.5,P.c[1]*.5,P.c[2]*.5,.05);
+ var body=BABYLON.MeshBuilder.CreateSphere("bb",{diameter:1},scene);body.scaling.set(.8,.75,1.5);body.position.y=.95;body.parent=root;body.material=m;sg&&sg.addShadowCaster(body);
+ var head=BABYLON.MeshBuilder.CreateSphere("bh",{diameter:.6},scene);head.position.set(0,1.15,.95);head.parent=root;head.material=type=="lion"?dk:m;
+ var sn=BABYLON.MeshBuilder.CreateBox("bs",{width:.28,height:.25,depth:.4},scene);sn.position.set(0,1.05,1.3);sn.parent=root;sn.material=dk;
+ if(type=="gaz"){[-1,1].forEach(function(q){var h=BABYLON.MeshBuilder.CreateCylinder("hn",{diameterTop:.03,diameterBottom:.07,height:.55},scene);h.position.set(q*.14,1.6,.9);h.rotation.x=-.3;h.parent=root;h.material=dk})}
+ if(type=="boar"){[-1,1].forEach(function(q){var t=BABYLON.MeshBuilder.CreateCylinder("tk",{diameterTop:0,diameterBottom:.09,height:.3},scene);t.position.set(q*.15,.95,1.35);t.rotation.x=-1;t.parent=root;t.material=flat(.95,.92,.8,0)})}
+ if(type=="lion"){var mane=BABYLON.MeshBuilder.CreateSphere("mn",{diameter:.95},scene);mane.position.set(0,1.1,.7);mane.parent=root;mane.material=flat(.45,.25,.08,.05)}
+ var tl=BABYLON.MeshBuilder.CreateCylinder("tl",{diameter:.09,height:.7},scene);tl.position.set(0,1.0,-.85);tl.rotation.x=-.9;tl.parent=root;tl.material=dk;
+ var legs=[];[[-.25,.5],[.25,.5],[-.25,-.5],[.25,-.5]].forEach(function(p){var l=BABYLON.MeshBuilder.CreateCylinder("lg",{diameter:.14,height:.7},scene);l.setPivotPoint(new BABYLON.Vector3(0,.35,0));l.position.set(p[0],.35,p[1]);l.parent=root;l.material=dk;legs.push(l)});
+ root.scaling.setAll(P.sz);root.position.set(x,0,z);return{r:root,legs:legs,type:type,hp:P.hp,sp:P.sp,x:x,z:z,dir:Math.random()*6,cd:0,kx:0,kz:0,st:0,wt:0,dead:false,t:Math.random()*5,sz:P.sz}}
+function toast(t){var d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;top:38%;transform:translateX(-50%);color:#ffe27a;font:bold 24px sans-serif;text-shadow:0 0 6px #000;z-index:9;pointer-events:none;transition:all 1s";document.body.appendChild(d);setTimeout(function(){d.style.top="28%";d.style.opacity=0},30);setTimeout(function(){d.remove()},1100)}
+var LOOT={gaz:{food:12,gold:20},boar:{food:20,hide:1,gold:35},wolf:{hide:2,gold:45},lion:{hide:6,iron:10,gold:150}};
+window.beastHit=function(fx,fz){if(!H.on)return;setTimeout(function(){H.beasts.forEach(function(b){if(b.dead)return;var dx=b.x-player.position.x,dz=b.z-player.position.z,d=Math.hypot(dx,dz);if(d<(G.rng||3)+.5&&(dx*fx+dz*fz)/(d||1)>.1){b.hp-=(G.dmg||1);b.kx=dx/d*6;b.kz=dz/d*6;b.st=b.type=="gaz"?0:2;try{tone(120,.2,"square",.25)}catch(e){}
+   if(b.hp<=0){b.dead=true;b.r.dispose();var L=LOOT[b.type],tx="";for(var k in L){if(k=="gold")G.gold+=L[k];else RS[k]=(RS[k]||0)+L[k];H.loot[k]=(H.loot[k]||0)+L[k];tx+="+"+L[k]+(k=="food"?"🌾":k=="hide"?"🧴":k=="iron"?"⛏":"💰")+" "}toast(tx);H.n++;try{sfx.pick()}catch(e){}}}})},150)};
+G.hunt=function(){buildArena();document.getElementById("card").style.display="none";bs.style.display="none";paused=false;H.on=true;H.t=120;H.n=0;H.lion=false;H.loot={};H.beasts.forEach(function(b){if(!b.dead)b.r.dispose()});H.beasts=[];
+ var ty=["gaz","gaz","gaz","gaz","boar","boar","wolf","wolf"];ty.forEach(function(t,i){var an=-1.2+i*.55,r=8+(i%4)*5;H.beasts.push(mkBeast(t,HA.x+Math.cos(an)*r,HA.z+Math.sin(an)*r))});
+ player.position.set(HA.x,0,HA.z-22);cam.alpha=-Math.PI/2;vx=vz=0;var gv=document.getElementById("gv");if(gv)gv.textContent="الصيد";G.running=true;G.time=1e6;G.inv=1;G.guards.forEach(function(g){g.dead=true;g.s.setEnabled(false);g.ex.setEnabled(false)});atmo(1,false);
+ var gh=document.getElementById("cnt");gh.textContent="الصيد: 0";toast("ابدأ الصيد! ٢ دقيقة")};
+function huntEnd(){H.on=false;G.running=false;paused=true;H.beasts.forEach(function(b){if(!b.dead)b.r.dispose()});H.beasts=[];if(G.lives<1)G.lives=1;saveB();
+ var t="صيد موفق: "+H.n+" فريسة. 🌾 "+(H.loot.food||0)+"  🧴 "+(H.loot.hide||0)+"  ⛏ "+(H.loot.iron||0)+"  💰 "+(H.loot.gold||0);showCard("انتهى الصيد",t,function(){G.base(nextLv)})}
+scene.onBeforeRenderObservable.add(function(){if(!H.on||paused)return;var dt=Math.min(engine.getDeltaTime(),50)/1000;H.t-=dt;
+ var gt=document.getElementById("gt");if(gt)gt.textContent="⏱ "+Math.max(0,Math.ceil(H.t));document.getElementById("cnt").textContent="الصيد: "+H.n;
+ var rx=player.position.x-HA.x,rz=player.position.z-HA.z,rr=Math.hypot(rx,rz);if(rr>31){player.position.x=HA.x+rx/rr*31;player.position.z=HA.z+rz/rr*31}
+ if(H.t<=75&&!H.lion){H.lion=true;H.beasts.push(mkBeast("lion",HA.x,HA.z+26));toast("ظهر أسد!");try{sfx.alert()}catch(e){}}
+ if(H.t<=0){huntEnd();return}
+ H.beasts.forEach(function(b){if(b.dead)return;b.t+=dt;b.cd-=dt;var dx=player.position.x-b.x,dz=player.position.z-b.z,d=Math.hypot(dx,dz)||1,mvx=0,mvz=0,sp=0;
+  if(b.kx||b.kz){b.x+=b.kx*dt*5;b.z+=b.kz*dt*5;b.kx*=.85;b.kz*=.85;if(Math.abs(b.kx)<.05)b.kx=b.kz=0}
+  if(b.type=="gaz"){if(d<10){mvx=-dx/d;mvz=-dz/d;sp=b.sp;b.dir=Math.atan2(mvx,mvz)}else{if(Math.sin(b.t*.7)>0){sp=1.5;mvx=Math.sin(b.dir);mvz=Math.cos(b.dir)}else if(Math.random()<.01)b.dir+=1}}
+  else{var aggro=b.type=="wolf"?13:b.type=="lion"?20:(b.st==2?30:4);if(d<aggro||b.st==2){b.st=2;mvx=dx/d;mvz=dz/d;sp=d>1.4?b.sp:0;b.dir=Math.atan2(mvx,mvz);
+    if(d<1.5*b.sz&&b.cd<=0&&G.inv<=0){b.cd=1.3;G.lives-=(b.type=="lion"?2:1);G.inv=1;G.flashHit=.25;vx=-dx/d*6;vz=-dz/d*6;try{sfx.caught()}catch(e){}if(G.lives<1){H.t=0}}}
+   else if(Math.sin(b.t*.5)>0){sp=1.4;mvx=Math.sin(b.dir);mvz=Math.cos(b.dir)}}
+  b.x+=mvx*sp*dt;b.z+=mvz*sp*dt;var br=Math.hypot(b.x-HA.x,b.z-HA.z);if(br>31){b.x=HA.x+(b.x-HA.x)/br*31;b.z=HA.z+(b.z-HA.z)/br*31;b.dir+=2}
+  b.r.position.set(b.x,Math.abs(Math.sin(b.t*sp*1.6))*.12*(sp>0),b.z);var da=b.dir-b.r.rotation.y;while(da>Math.PI)da-=6.283;while(da<-Math.PI)da+=6.283;b.r.rotation.y+=da*Math.min(1,dt*8);
+  var sw=sp>0?Math.sin(b.t*(2+sp*1.8))*.8:0;b.legs[0].rotation.x=sw;b.legs[3].rotation.x=sw;b.legs[1].rotation.x=-sw;b.legs[2].rotation.x=-sw})});
+if(/hunt/.test(location.hash)&&!/bsx/.test(location.hash))setTimeout(function(){G.hunt()},1200);
+
+// ---- engagement: daily reward + invite (no server) ----
+var EG={day:"",streak:0,inv:0};try{EG=JSON.parse(localStorage.getItem("hs_eg")||"null")||EG}catch(e){}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function yest(){var d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function egSave(){try{localStorage.setItem("hs_eg",JSON.stringify(EG))}catch(e){}}
+function dailyReady(){return EG.day!==today()}
+function claimDaily(){if(!dailyReady())return;EG.streak=(EG.day===yest())?Math.min(7,EG.streak+1):1;EG.day=today();var n=EG.streak;G.gold+=50*n;RS.food+=10*n;RS.wood+=10*n;if(n==7)RS.iron+=30;egSave();saveB();toast("مكافأة اليوم "+n+": +"+50*n+" 💰")}
+function inviteShare(){var url=location.href.split("#")[0],txt="جرّب لعبة حارس الحصن: مغامرة تاريخية وقتال وبناء حصن. العبها مجانًا: ";
+ var done=function(){if(!EG.inv){EG.inv=1;G.gold+=200;RS.iron+=20;egSave();saveB();toast("شكرًا للمشاركة! +200 💰 +20 ⛏ (مرة واحدة)");drawBase()}};
+ if(navigator.share){navigator.share({title:"حارس الحصن",text:txt,url:url}).then(done).catch(function(){})}
+ else{try{navigator.clipboard.writeText(txt+url);toast("تم نسخ الرابط، الصقه لأصدقائك")}catch(e){prompt("انسخ الرابط",txt+url)}done()}}
+var _db=drawBase;drawBase=function(){_db();var d=document.createElement("div");d.style.cssText="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap";
+ d.innerHTML='<button id="dly" style="padding:8px 16px;border-radius:20px;border:0;font-weight:bold;font-size:14px;background:'+(dailyReady()?"#f2c94c":"#666")+'">'+(dailyReady()?"🎁 مكافأة اليوم (اليوم "+(((EG.day===yest())?Math.min(7,EG.streak+1):1))+" من 7)":"🎁 عد غدًا لمكافأة أكبر")+'</button><button id="inv" style="padding:8px 16px;border-radius:20px;border:0;font-weight:bold;font-size:14px;background:#4a8fe0;color:#fff">📨 ادعُ أصدقاءك'+(EG.inv?"":" (+200 💰)")+'</button>';
+ bs.appendChild(d);document.getElementById("dly").onclick=function(){claimDaily();drawBase()};document.getElementById("inv").onclick=inviteShare};
+var _fn=G.finish;G.finish=function(w){_fn(w);var e=document.getElementById("esh");if(e)e.onclick=function(){var url=location.href.split("#")[0],t="حصلت على "+G.score+" نقطة في لعبة حارس الحصن! هل تتفوق عليّ؟ ";if(navigator.share)navigator.share({title:"حارس الحصن",text:t,url:url}).catch(function(){});else{try{navigator.clipboard.writeText(t+url);toast("تم نسخ النتيجة")}catch(x){}}}};
+
+// ===== Landmarks journey (history facts only, sources in CREDITS; religious text is NOT included) =====
+var LMP={x:-62,z:-62},LM={on:false,id:0,stones:[],got:0,made:{},grp:null,rev:0};
+var LMD=[
+ {era:"ott",n:"آيا صوفيا – إسطنبول",c:[.86,.78,.62],dome:8,semi:true,min:4,court:false,src:"metmuseum.org · structurae.net",
+  f:["أول كنيسة في هذا الموقع كُرّست سنة 360م في عهد الإمبراطور قسطنطينوس الثاني.",
+     "احترقت الكنيسة الثانية (415م) في ثورة نيكا سنة 532م، فأمر الإمبراطور يوستنيانوس الأول بإعادة بناء الموقع.",
+     "صمّم المبنى الحالي المهندسان أنثيميوس التراليّ وإيزيدور الميليتيّ، وافتُتح في 27 ديسمبر 537م.",
+     "قطر القبة الرئيسية نحو 31 متراً وارتفاعها نحو 48.5 متراً. انهارت القبة الأولى سنة 558م وأُعيد بناؤها سنة 562م أعلى من قبل.",
+     "بعد فتح إسطنبول سنة 1453م على يد السلطان محمد الثاني (الفاتح) تحوّل المبنى إلى مسجد، وأُضيفت المآذن حول المبنى في العهد العثماني."],
+  q:[["من المهندسان اللذان صمّما آيا صوفيا؟",["أنثيميوس وإيزيدور","سنان وسليمان","جوهر الصقلي وبيبرس"],0],
+     ["في أي سنة افتُتح المبنى الحالي؟",["537م","1453م","972م"],0],
+     ["كم قطر القبة الرئيسية تقريباً؟",["31 متراً","101 متر","10 أمتار"],0]]},
+ {era:"ott",n:"الجامع الأزهر – القاهرة",c:[.85,.72,.5],dome:3.2,semi:false,min:1,court:true,src:"archnet.org · azhar.eg",
+  f:["أسّس القائد جوهر الصقلي الجامع للفاطميين سنة 970م، مسجداً جامعاً للمدينة الجديدة: القاهرة.",
+     "أُقيمت أول خطبة جمعة فيه سنة 972م، وبدأ التدريس فيه كجامعة سنة 988م.",
+     "بُني على نظام الأروقة، بعقود مستديرة تقوم على أعمدة رخامية قديمة أُعيد استخدامها.",
+     "في سنة 1138م أضاف الخليفة الحافظ رواقاً حول الصحن، وقبة، ونافذة زجاج ملوّن هي أقدم مثال باقٍ في مصر.",
+     "في سنة 1266م رُمّم الجامع في عهد السلطان المملوكي بيبرس، وأُنشئت فيه مدرستان مملوكيتان سنتي 1309م و1340م."],
+  q:[["من الذي أسّس الجامع الأزهر؟",["جوهر الصقلي","الحافظ","محمد الفاتح"],0],
+     ["متى بدأ التدريس في الأزهر كجامعة؟",["988م","1557م","360م"],0],
+     ["لأي مدينة أُنشئ الأزهر مسجداً جامعاً؟",["القاهرة","دمشق","إسطنبول"],0]]},
+ {era:"ott",n:"جامع السليمانية – إسطنبول",c:[.8,.76,.68],dome:7,semi:true,min:4,court:true,src:"mcid.mcah.columbia.edu · archnet.org",
+  f:["بُني مجمع السليمانية في إسطنبول للسلطان سليمان القانوني (سليمان الأول).",
+     "المعماري الكبير سنان (معمار سنان) هو من صمّمه.",
+     "بدأ البناء سنة 1550م وانتهى سنة 1557م.",
+     "ارتفاع القبة نحو 53 متراً وقطرها نحو 26.5 متراً.",
+     "هو مجمّع متعدد الوظائف (كُلّية) وليس مبنى صلاة فقط، ويُعدّ قمة العمارة العثمانية الإمبراطورية في العاصمة."],
+  q:[["من المعماري الذي صمّم السليمانية؟",["سنان","أنثيميوس","جوهر"],0],
+     ["متى انتهى بناء السليمانية؟",["1557م","537م","970م"],0],
+     ["أي القبتين أوسع: آيا صوفيا (31م) أم السليمانية (26.5م)؟",["آيا صوفيا","السليمانية","متساويتان"],0]]},
+ {era:"egy",k:"pyr",n:"أهرامات الجيزة",c:[.9,.78,.5],dome:3,semi:false,min:0,court:false,src:"kids.britannica.com · whc.unesco.org",
+  f:["الهرم الأكبر هو هرم الملك خوفو، وهو أكبر أهرامات الجيزة الثلاثة، على الضفة الغربية للنيل.",
+     "بناه خوفو، ثاني ملوك الأسرة الرابعة، وانتهى بناؤه في أوائل القرن 25 قبل الميلاد تقريباً.",
+     "ارتفاعه الأصلي نحو 147 متراً. وبسبب التآكل وإزالة أحجار الكساء الجيري المصقول صار نحو 137 متراً.",
+     "طول كل ضلع من قاعدته نحو 230 متراً، وقد بُني من نحو 2.3 مليون كتلة حجرية، ووزنه نحو 5.75 مليون طن.",
+     "أضلاعه موجّهة بدقة نحو الجهات الأصلية الأربع. وتُعدّ أهرامات الجيزة من عجائب الدنيا السبع القديمة، وهي الوحيدة التي ما زالت قائمة."],
+  q:[["من الملك الذي بنى الهرم الأكبر؟",["خوفو","رمسيس الثاني","سنان"],0],
+     ["كم كان ارتفاع الهرم الأكبر الأصلي تقريباً؟",["147 متراً","57 متراً","300 متر"],0],
+     ["على أي ضفة من النيل تقع أهرامات الجيزة؟",["الغربية","الشرقية","لا تقع على النيل"],0]]},
+ {era:"egy",k:"abu",n:"معبد أبو سمبل",c:[.82,.66,.42],dome:3,semi:false,min:0,court:false,src:"whc.unesco.org · kids.britannica.com",
+  f:["معبدا أبو سمبل نحتهما الملك رمسيس الثاني (حكم من 1279 إلى 1213 قبل الميلاد) في جرف من الحجر الرملي غرب النيل جنوب مصر.",
+     "أمام المعبد الكبير أربعة تماثيل جالسة للملك، ارتفاع كل منها نحو 20 متراً.",
+     "المعبد الصغير المجاور خُصّص لزوجة الملك، الملكة نفرتاري.",
+     "في يومين من كل عام (نحو 22 فبراير و22 أكتوبر) تصل أشعة شمس الصباح إلى أعمق حجرة في المعبد الكبير.",
+     "هدّد السد العالي المعبدين بالغرق، فقُطّعا إلى كتل ضخمة بين 1963 و1968 وأُعيد بناؤهما على أرض أعلى بنحو 60 متراً بمساعدة أكثر من 50 دولة."],
+  q:[["من الملك الذي نحت معبدي أبو سمبل؟",["رمسيس الثاني","خوفو","سليمان القانوني"],0],
+     ["ما المشروع الذي هدّد المعبدين بالغرق؟",["السد العالي","قناة السويس","نفق الأزهر"],0],
+     ["كم ارتفاع كل تمثال من تماثيل المعبد الكبير تقريباً؟",["20 متراً","2 متر","200 متر"],0]]},
+ {era:"egy",k:"karn",n:"معابد الكرنك – الأقصر",c:[.8,.68,.5],dome:3,semi:false,min:0,court:false,src:"kids.britannica.com · whc.unesco.org",
+  f:["الكرنك قرب الأقصر في صعيد مصر، وهو الجزء الشمالي من آثار طيبة على الضفة الشرقية للنيل.",
+     "كانت طيبة عاصمة مصر في عصري الدولة الوسطى والدولة الحديثة.",
+     "مجمع الكرنك من أكبر مجمّعات المعابد في مصر والعالم. أُضيف إليه وعُدّل على مدى عصور كثيرة، فلا يتبع تخطيطاً واحداً، ووُصف بأنه وثيقة تاريخية من حجر.",
+     "فيه عشرة أبراج (بوابات ضخمة). بُني السابع والثامن منها في القرن 15 قبل الميلاد في عهد تحتمس الثالث والملكة حتشبسوت.",
+     "يربطه بمعبد الأقصر طريق الكباش على بعد نحو 3 كيلومترات. وأُدرجت طيبة القديمة ومقبرتها في قائمة التراث العالمي لليونسكو سنة 1979."],
+  q:[["أين يقع الكرنك؟",["قرب الأقصر","قرب الإسكندرية","قرب سيناء"],0],
+     ["كم برجاً (بوابة ضخمة) في مجمع الكرنك؟",["عشرة","ثلاثة","مئة"],0],
+     ["كم تبعد مسافة طريق الكباش بين الكرنك والأقصر تقريباً؟",["3 كيلومترات","30 كيلومتراً","300 كيلومتر"],0]]}];
+function lmBuild(i){if(LM.made[i])return LM.made[i];var D=LMD[i],ox=LMP.x+i*0,oz=LMP.z,root=new BABYLON.TransformNode("lm"+i,scene),P=[];
+ function add(m){m.parent=root;m.receiveShadows=true;try{sg.addShadowCaster(m)}catch(e){}return m}
+ var sm=flat(D.c[0],D.c[1],D.c[2],.08),dm=flat(.45,.5,.52,.25),gold=flat(.85,.65,.2,.4);
+ var gr=BABYLON.MeshBuilder.CreateDisc("lg",{radius:44,tessellation:48},scene);gr.rotation.x=Math.PI/2;gr.position.y=.04;gr.material=flat(.74,.64,.46,.04);add(gr);
+ var b=BABYLON.MeshBuilder.CreateBox("lb",{width:20,height:9,depth:20},scene);b.position.y=4.5;b.material=sm;add(b);
+ var dr=BABYLON.MeshBuilder.CreateCylinder("ld",{height:3,diameter:D.dome*2.1,tessellation:32},scene);dr.position.y=10.5;dr.material=sm;add(dr);
+ var dome=BABYLON.MeshBuilder.CreateSphere("ldm",{diameter:D.dome*2.1,segments:20,slice:.5},scene);dome.position.y=12;dome.material=dm;add(dome);
+ var fin=BABYLON.MeshBuilder.CreateCylinder("lf",{height:2.4,diameterTop:0,diameterBottom:.35,tessellation:8},scene);fin.position.y=12+D.dome*1.05+1;fin.material=gold;add(fin);
+ if(D.semi)[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var s=BABYLON.MeshBuilder.CreateSphere("ls",{diameter:11,segments:14,slice:.5},scene);s.position.set(d[0]*12,6.6,d[1]*12);s.scaling.set(1,.9,1);s.material=dm;add(s);var w=BABYLON.MeshBuilder.CreateBox("lw",{width:d[0]?5:11,height:6.6,depth:d[1]?5:11},scene);w.position.set(d[0]*10.5,3.3,d[1]*10.5);w.material=sm;add(w)});
+ var mp=[[-17,-17],[17,-17],[-17,17],[17,17]];if(D.min==1)mp=[[17,17]];
+ mp.slice(0,D.min).forEach(function(p){var t=BABYLON.MeshBuilder.CreateCylinder("lmn",{height:22,diameterTop:1.1,diameterBottom:1.8,tessellation:12},scene);t.position.set(p[0],11,p[1]);t.material=sm;add(t);var bal=BABYLON.MeshBuilder.CreateCylinder("lbal",{height:.5,diameter:2.4,tessellation:12},scene);bal.position.set(p[0],17,p[1]);bal.material=sm;add(bal);var cp=BABYLON.MeshBuilder.CreateCylinder("lcp",{height:5,diameterTop:0,diameterBottom:1.4,tessellation:10},scene);cp.position.set(p[0],24.5,p[1]);cp.material=dm;add(cp)});
+ if(D.court){for(var k=-3;k<=3;k++){[[k*5,-26],[k*5,26],[-26,k*5],[26,k*5]].forEach(function(p){var c=BABYLON.MeshBuilder.CreateCylinder("lc",{height:4,diameter:.9,tessellation:10},scene);c.position.set(p[0],2,p[1]);c.material=sm;add(c);var a=BABYLON.MeshBuilder.CreateBox("la",{width:p[1]%26==0&&Math.abs(p[1])==26?5:.9,height:.7,depth:Math.abs(p[0])==26?5:.9},scene);a.position.set(p[0],4.3,p[1]);a.material=sm;add(a)})}}
+ var an=[0,1,2,3,4];for(var s=0;s<5;s++){var t=s*1.256+.4,r=D.court?(s%2?19:30.5):(s%2?22:27);var st=BABYLON.MeshBuilder.CreatePolyhedron("lst",{type:1,size:.5},scene);st.position.set(Math.cos(t)*r,1.2,Math.sin(t)*r);if(D.court&&r<24){st.position.set(Math.cos(t)*21,1.2,Math.sin(t)*21)}st.material=flat(1,.85,.3,0,[1,.75,.2]);add(st);st.scaling.set(1.6,1.6,1.6);P.push({m:st,got:false})}
+ if(D.k){root.getChildMeshes().forEach(function(m){if(["lb","ld","ldm","lf"].indexOf(m.name)>=0)m.setEnabled(false)});var sand=flat(D.c[0],D.c[1],D.c[2],.06),dk=flat(.15,.1,.07,0),gl=flat(.85,.65,.2,.3);
+ if(D.k=="pyr"){[[0,3,28.3,13],[-29,26,17,9.5],[29,27,11.3,6.3]].forEach(function(p){var py=BABYLON.MeshBuilder.CreateCylinder("py",{height:p[3],diameterTop:0,diameterBottom:p[2],tessellation:4},scene);py.rotation.y=Math.PI/4;py.position.set(p[0],p[3]/2,p[1]);py.material=sand;add(py)})}
+ if(D.k=="abu"){var cl=BABYLON.MeshBuilder.CreateBox("cl",{width:40,height:22,depth:8},scene);cl.position.set(0,11,9);cl.material=flat(.6,.46,.3,.04);add(cl);var dr2=BABYLON.MeshBuilder.CreateBox("dr2",{width:3,height:5,depth:1},scene);dr2.position.set(0,2.5,4.6);dr2.material=dk;add(dr2);
+  [-11,-4,4,11].forEach(function(x){var bd=BABYLON.MeshBuilder.CreateBox("cb",{width:4,height:9,depth:3.4},scene);bd.position.set(x,4.5,3);bd.material=sand;add(bd);var hd=BABYLON.MeshBuilder.CreateBox("ch",{width:2.4,height:3,depth:2.4},scene);hd.position.set(x,10.5,3);hd.material=sand;add(hd);var cr=BABYLON.MeshBuilder.CreateBox("cr",{width:2.8,height:.8,depth:2.8},scene);cr.position.set(x,12.4,3);cr.material=gl;add(cr)})}
+ if(D.k=="karn"){for(var cx=-3;cx<=3;cx++)for(var cz=0;cz<4;cz++){var co=BABYLON.MeshBuilder.CreateCylinder("co",{height:10,diameter:1.8,tessellation:12},scene);co.position.set(cx*5,5,-3+cz*5);co.material=sand;add(co);var cp2=BABYLON.MeshBuilder.CreateCylinder("cp2",{height:1.4,diameterTop:2.8,diameterBottom:1.4,tessellation:12},scene);cp2.position.set(cx*5,10.7,-3+cz*5);cp2.material=sand;add(cp2)}
+  [-7,7].forEach(function(x){var pl=BABYLON.MeshBuilder.CreateBox("pl",{width:9,height:16,depth:3},scene);pl.position.set(x,8,-12);pl.material=sand;add(pl)});
+  [-16,16].forEach(function(x){var ob=BABYLON.MeshBuilder.CreateCylinder("ob",{height:20,diameterTop:.9,diameterBottom:2.4,tessellation:4},scene);ob.rotation.y=Math.PI/4;ob.position.set(x,10,-12);ob.material=sand;add(ob);var tp=BABYLON.MeshBuilder.CreateCylinder("obt",{height:1.6,diameterTop:0,diameterBottom:.9,tessellation:4},scene);tp.rotation.y=Math.PI/4;tp.position.set(x,20.8,-12);tp.material=gl;add(tp)})}}
+ root.position.set(ox,0,oz);root.setEnabled(false);LM.made[i]={root:root,P:P};return LM.made[i]}
+function lmMenu(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:9;background:rgba(10,6,2,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;direction:rtl;font-family:sans-serif;color:#fff";o.innerHTML='<div style="color:#ffd76a;font-weight:bold;font-size:21px">اجمع 5 حجارة معرفة ثم أجب عن الأسئلة</div>';LMD.forEach(function(D,i){if((D.era||"ott")!==(window.__era||"ott"))return;var b=document.createElement("button");b.textContent=D.n;b.style.cssText="padding:11px 26px;border-radius:24px;border:0;background:#8a5a1c;color:#fff;font-size:18px;font-weight:bold;min-width:260px";b.onclick=function(){o.remove();G.landmark(i)};o.appendChild(b)});var c=document.createElement("button");c.textContent="رجوع";c.style.cssText="padding:8px 22px;border-radius:20px;border:0;background:#444;color:#fff;font-size:16px";c.onclick=function(){o.remove()};o.appendChild(c);document.body.appendChild(o)}
+function lmQuiz(i,k,right,done){var D=LMD[i];if(k>=D.q.length){return done(right)}var q=D.q[k],o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:9;background:rgba(10,6,2,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;direction:rtl;font-family:sans-serif;color:#fff";
+ var order=[0,1,2].sort(function(){return Math.random()-.5});o.innerHTML='<div style="color:#ffd76a;font-weight:bold;font-size:20px;text-align:center;padding:0 16px">سؤال '+(k+1)+' من '+D.q.length+'</div><div style="font-size:19px;text-align:center;padding:0 16px">'+q[0]+'</div>';
+ order.forEach(function(ix){var b=document.createElement("button");b.textContent=q[1][ix];b.style.cssText="padding:10px 26px;border-radius:24px;border:0;background:#8a5a1c;color:#fff;font-size:18px;font-weight:bold;min-width:220px";b.onclick=function(){var ok=ix==q[2];o.querySelectorAll("button").forEach(function(x){x.disabled=true});b.style.background=ok?"#2e8b57":"#b03030";var msg=document.createElement("div");msg.style.cssText="font-size:18px;color:#ffe27a";msg.textContent=ok?"إجابة صحيحة! ✅":"الإجابة الصحيحة: "+q[1][q[2]];o.appendChild(msg);setTimeout(function(){o.remove();lmQuiz(i,k+1,right+(ok?1:0),done)},1500)};o.appendChild(b)});document.body.appendChild(o)}
+if(/dbg/.test(location.hash))setTimeout(function(){document.title="P"+player.position.asArray().map(function(q){return q.toFixed(1)})+" C"+cam.position.asArray().map(function(q){return q.toFixed(1)})+" T"+cam.target.asArray().map(function(q){return q.toFixed(1)})+" on"+LM.on+" paused"+paused},9000);
+G.landmark=function(i){var m=lmBuild(i),D=LMD[i];LM.on=true;LM.id=i;LM.got=0;bs.style.display="none";document.getElementById("card").style.display="none";paused=false;
+ Object.keys(LM.made).forEach(function(k){LM.made[k].root.setEnabled(k==i)});if(/nob/.test(location.hash))m.root.setEnabled(false);if(/nos/.test(location.hash))m.P.forEach(function(p){p.m.setEnabled(false)});m.P.forEach(function(p){p.got=false;p.m.setEnabled(true)});
+ player.position.set(LMP.x,0,LMP.z-30);cam._t=player.position.clone();cam.alpha=-Math.PI/2;vx=vz=0;G.running=true;G.time=1e6;G.inv=1;G.guards.forEach(function(g){g.dead=true;g.s.setEnabled(false);g.ex.setEnabled(false)});atmo(1,false);
+ if(/ov/.test(location.hash)){var fc=new BABYLON.FreeCamera("fc",new BABYLON.Vector3(LMP.x+30,22,LMP.z-52),scene);fc.fov=.9;fc.minZ=.3;fc.maxZ=600;fc.setTarget(new BABYLON.Vector3(LMP.x,5,LMP.z));scene.activeCamera=fc;camCollide=function(){};cam.upperRadiusLimit=70;cam.radius=46;userR=46;cam._r=46;cam.beta=1.0;cam.alpha=-Math.PI/2+.7}var gv=document.getElementById("gv");if(gv)gv.textContent="رحلة المعالم";document.getElementById("cnt").textContent="الحجارة: 0/5";toast(D.n)};
+function lmEnd(right){var i=LM.id,D=LMD[i];LM.on=false;G.running=false;paused=true;var gold=60+right*40;G.gold+=gold;saveB();try{lmDone(i,right)}catch(e){};
+ showCard("أتممت رحلة "+D.n,"إجاباتك الصحيحة: "+right+" من "+D.q.length+". كسبت 💰 "+gold+" ذهب.\nالمصادر: "+D.src,function(){G.base(nextLv)})}
+scene.onBeforeRenderObservable.add(function(){if(!LM.on||paused)return;var m=LM.made[LM.id],t=performance.now()/1000;
+ var rx=player.position.x-LMP.x,rz=player.position.z-LMP.z,rr=Math.hypot(rx,rz);if(rr>27){player.position.x=LMP.x+rx/rr*27;player.position.z=LMP.z+rz/rr*27}
+ if(Math.abs(rx)<11&&Math.abs(rz)<11){var ax=Math.abs(rx)>Math.abs(rz);if(ax)player.position.x=LMP.x+(rx<0?-11:11);else player.position.z=LMP.z+(rz<0?-11:11)}
+ m.P.forEach(function(p,ix){if(p.got)return;p.m.rotation.y=t*1.5;p.m.position.y=1.2+Math.sin(t*2+ix)*.15;
+  var wx=m.root.position.x+p.m.position.x,wz=m.root.position.z+p.m.position.z;
+  if(Math.hypot(player.position.x-wx,player.position.z-wz)<1.7){p.got=true;p.m.setEnabled(false);LM.got++;try{sfx.pick()}catch(e){}document.getElementById("cnt").textContent="الحجارة: "+LM.got+"/5";
+   var D=LMD[LM.id];showCard("معلومة "+LM.got+" من 5",D.f[LM.got-1],function(){if(LM.got>=5){paused=true;lmQuiz(LM.id,0,0,lmEnd)}})}})});
+
+if(/lm[1-6]/.test(location.hash)&&!/bsx/.test(location.hash))setTimeout(function(){G.landmark(+location.hash.match(/lm([1-6])/)[1]-1)},1200);
+if(/bsx/.test(location.hash)){G.gold=600;LT.farm-=3600000;LT.saw-=1800000;setTimeout(function(){G.base(2)},900)}
 engine.runRenderLoop(function(){scene.render()});
 addEventListener("resize",function(){engine.resize()});
 window.__ready=false;scene.executeWhenReady(function(){window.__ready=true;var l=document.getElementById("load");l.style.opacity=0;setTimeout(function(){l.style.display="none"},700)});
+
+
+/* ===== نظام العصور: كل عصر ملف بيانات واحد. أضف عصراً بإضافة عنصر هنا ===== */
+var ERAS=[
+ {id:"ott",n:"العصر العثماني والمعالم",d:"فرسان الأناضول، آيا صوفيا، الأزهر، السليمانية",ready:true,modes:[["🏰 حملة الحصن",function(){G.base(nextLv)}],["🕌 رحلة المعالم",function(){window.__era="ott";lmMenu()}]]},
+ {id:"egy",n:"مصر القديمة (الفراعنة)",d:"أهرامات الجيزة، أبو سمبل، الكرنك",ready:true,modes:[["🏺 رحلة المعالم المصرية",function(){window.__era="egy";lmMenu()}]]},
+ {id:"stone",n:"العصر الحجري",d:"النار والصيد والرسم في الكهوف",ready:false},
+ {id:"dino",n:"عصر الديناصورات",d:"الحفريات والعلم عن الكائنات القديمة",ready:false},
+ {id:"gold",n:"العصر الذهبي للعلوم",d:"بغداد وقرطبة والعلماء",ready:false},
+ {id:"grk",n:"اليونان والرومان",d:"المدن والمسارح والطرق",ready:false},
+ {id:"mam",n:"العصور الوسطى والمماليك",d:"عين جالوت وقلعة القاهرة",ready:false}];
+function ovl(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:9;background:rgba(10,6,2,.92);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:4px;direction:rtl;font-family:sans-serif;color:#fff;overflow:auto;padding:8px 0";return o}
+function obtn(t,bg,fn,w){var b=document.createElement("button");b.textContent=t;b.style.cssText="padding:5px 22px;border-radius:20px;border:0;background:"+bg+";color:#fff;font-size:15px;font-weight:bold;min-width:"+(w||280)+"px";b.onclick=fn;return b}
+function erasMenu(){var o=ovl();o.innerHTML='<div style="color:#ffd76a;font-weight:bold;font-size:22px">🗺️ العصور</div>';
+ ERAS.forEach(function(E){var b=obtn(E.ready?E.n:"🔒 "+E.n+" (قريباً)",E.ready?"#8a5a1c":"#444",function(){if(!E.ready){toast("هذا العصر قادم في تحديث قريب")}else{o.remove();eraModes(E)}},300);o.appendChild(b);var d=document.createElement("div");d.style.cssText="font-size:12px;color:#cdb98a;margin-top:-2px";d.textContent=E.d;o.appendChild(d)});
+ var r=document.createElement("div");r.style.cssText="display:flex;gap:8px;margin-top:6px";r.appendChild(obtn("⚒️ العتاد","#8a5a1c",function(){o.remove();gearMenu()},110));r.appendChild(obtn("🏆 الإنجازات","#1f5f7a",function(){o.remove();achMenu()},110));r.appendChild(obtn("📅 مهمة اليوم","#1f5f7a",function(){o.remove();dailyMenu()},110));o.appendChild(r);o.appendChild(obtn("رجوع","#444",function(){o.remove()},120));document.body.appendChild(o)}
+function eraModes(E){var o=ovl();o.innerHTML='<div style="color:#ffd76a;font-weight:bold;font-size:21px">'+E.n+'</div>';E.modes.forEach(function(m){o.appendChild(obtn(m[0],"#8a5a1c",function(){o.remove();m[1]()}))});o.appendChild(obtn("رجوع","#444",function(){o.remove();erasMenu()},120));document.body.appendChild(o)}
+
+/* ===== ورشة العتاد: صناعة من الموارد (تخزين محلي) ===== */
+var GR=sto("hh_gear")||{sw:0,sh:0};if(/gx2/.test(location.hash))GR={sw:2,sh:2};if(/gx1/.test(location.hash))GR={sw:1,sh:1};if(/gx3/.test(location.hash))GR={sw:3,sh:3};
+var GEAR=[{k:"sw",n:"السيف",tiers:[["سيف حديد",{iron:25},120,"ضرر +1"],["سيف فولاذ مُرَوَّق",{iron:60},300,"ضرر +2"],["سيف مصري مذهّب",{iron:90},650,"ضرر +3"]]},{k:"sh",n:"الترس",tiers:[["ترس خشب مُقوّى",{wood:25},100,"يصد 15% من الضربات"],["ترس مكسو بالجلد والحديد",{wood:40,iron:30},280,"يصد 30% من الضربات"],["ترس فرعوني مكسو بالبرونز",{wood:60,iron:45},600,"يصد 45% من الضربات"]]}];
+var _gc=G.calc;G.calc=function(){_gc();G.dmg+=GR.sw;G.shd=[0,.15,.3,.45][GR.sh]};G.calc();
+
+function swSvg(t){var b=["#9aa3ab","#6f7a84","#dfe9f5","#d8b64a"][t],g=["#8a5a1c","#555","#e0a030","#b8860b"][t],w=[7,9,11,13][t];return'<svg viewBox="0 0 40 100" width="18" height="44"><polygon points="20,2 '+(20+w/2)+',70 '+(20-w/2)+',70" fill="'+b+'" stroke="#222" stroke-width="1"/><rect x="6" y="70" width="28" height="6" rx="2" fill="'+g+'"/><rect x="17" y="76" width="6" height="16" fill="#4a2a10"/><circle cx="20" cy="95" r="4" fill="'+g+'"/>'+(t>=2?'<line x1="20" y1="8" x2="20" y2="66" stroke="#9fb4cc" stroke-width="1.5"/>':'')+'</svg>'}
+function shSvg(t){var f=["#8f1d1d","#8b6b3a","#3b2a1c","#b8912e"][t],r=["#c9a23a","#777","#b8c0c8","#e8d38a"][t],bo=["#e0a030","#aaa","#e0a030","#3a7d5a"][t];return'<svg viewBox="0 0 100 100" width="44" height="44"><circle cx="50" cy="50" r="44" fill="'+f+'" stroke="'+r+'" stroke-width="'+(4+t*3)+'"/>'+(t>=1?'<path d="M50 6V94M6 50H94" stroke="'+r+'" stroke-width="3"/>':'')+'<circle cx="50" cy="50" r="12" fill="'+bo+'" stroke="#222"/></svg>'}
+function gearLook(){var sc=scene,bl=[];for(var q=0;q<5;q++){var m=sc.getMeshByName("bl"+q);if(m)bl.push(m)}var sh=sc.getMeshByName("shd");if(!bl.length||!sh)return false;
+ var col=[[.72,.74,.78],[.42,.45,.5],[.88,.93,1],[.85,.7,.3]][GR.sw],bm=pbr(new BABYLON.Color3(col[0],col[1],col[2]),.3,.4);bm.emissiveColor=new BABYLON.Color3(col[0]*.45,col[1]*.45,col[2]*.45);bl.forEach(function(m){m.material=bm;m.scaling.z=[1,1.5,2,2.4][GR.sw];m.scaling.x=[1,1.5,2,2.4][GR.sw]});
+ var gd=sc.getMeshByName("gd");if(gd)gd.material=pbr(GR.sw>=2?new BABYLON.Color3(.95,.75,.2):new BABYLON.Color3(.4,.25,.1),.8,.4);
+ sh.receiveShadows=false;var fc=[[.55,.07,.07],[.5,.36,.18],[.2,.13,.08],[.72,.6,.25]][GR.sh];sh.material=pbr(new BABYLON.Color3(fc[0],fc[1],fc[2]),0,.8);
+ var bs=sc.getMeshByName("bs");if(bs)bs.material=pbr(GR.sh==1?new BABYLON.Color3(.6,.62,.65):new BABYLON.Color3(.85,.65,.2),.9,.3);
+ var rim=sc.getMeshByName("shrim");if(GR.sh>=1&&!rim){rim=BABYLON.MeshBuilder.CreateTorus("shrim",{diameter:.55,thickness:.05,tessellation:28},scene);rim.parent=sh;rim.rotation.x=Math.PI/2;rim.scaling.set(1.04,1.6,1.04);rim.receiveShadows=false;rim.material=pbr(new BABYLON.Color3(.7,.72,.76),.9,.3);try{sg.addShadowCaster(rim)}catch(e){}}if(rim){rim.setEnabled(GR.sh>=1);rim.material.albedoColor=GR.sh==2?new BABYLON.Color3(.8,.82,.86):new BABYLON.Color3(.45,.45,.48)}
+ return true}
+var _glT=setInterval(function(){if(gearLook())clearInterval(_glT)},1000);
+function gearMenu(){var o=ovl();o.innerHTML='<div style="color:#ffd76a;font-weight:bold;font-size:22px">⚒️ ورشة العتاد</div><div style="font-size:14px">💰 '+G.gold+' &nbsp;🌾 '+RS.food+' &nbsp;🪵 '+RS.wood+' &nbsp;⛏ '+RS.iron+'</div>';
+ GEAR.forEach(function(g){var lv=GR[g.k],d=document.createElement("div");d.style.cssText="min-width:300px;padding:6px 12px;border-radius:14px;background:#3a2a18;text-align:center;font-size:15px";var t=g.tiers[lv],ic=g.k=="sw"?swSvg:shSvg,row="";for(var z=0;z<=g.tiers.length;z++)row+='<span style="display:inline-block;margin:0 6px;text-align:center;opacity:'+(z==lv?1:.45)+';font-size:11px">'+ic(z)+'<br>'+(z?g.tiers[z-1][0]:"الأساسي")+"</span>";d.innerHTML="<b>"+g.n+"</b> (مستوى "+lv+"/"+g.tiers.length+")<br>"+row+(lv?"<br>الحالي: "+g.tiers[lv-1][0]+" ("+g.tiers[lv-1][3]+")":"");
+  if(t){var b=obtn("صناعة: "+t[0]+" — "+costTxt(t[2],t[1]),canPay(t[2],t[1])?"#2e8b57":"#555",function(){if(!canPay(t[2],t[1])){toast("الموارد غير كافية");return}pay(t[2],t[1]);GR[g.k]++;sto("hh_gear",GR);G.calc();gearLook();saveB();o.remove();gearMenu()},300);b.style.fontSize="13px";d.appendChild(document.createElement("br"));d.appendChild(b)}else d.innerHTML+="<br>✅ أقصى مستوى";o.appendChild(d)});
+ o.appendChild(obtn("رجوع","#444",function(){o.remove();erasMenu()},120));document.body.appendChild(o)}
+/* ===== الإنجازات ومهمة اليوم (تخزين محلي فقط) ===== */
+function sto(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var ACH=[{id:"a1",n:"أول معلم",d:"أتمم رحلة معلم واحدة",t:function(P){return P.lm>=1}},{id:"a2",n:"رحّالة المعالم",d:"أتمم 3 رحلات معالم",t:function(P){return P.lm>=3}},{id:"a3",n:"عالِم صغير",d:"أجب 9 أسئلة صحيحة",t:function(P){return P.right>=9}},{id:"a4",n:"جامع الحجارة",d:"اجمع 25 حجر معرفة",t:function(P){return P.stones>=25}},{id:"a5",n:"ثري الحصن",d:"اجمع 500 ذهب",t:function(P){return G.gold>=500}},{id:"a6",n:"منجز المهام",d:"أكمل 3 مهام مرحلة",t:function(P){return (P.mis||0)>=3}}];
+function prog(){return sto("hh_p")||{lm:0,right:0,stones:0,ach:{},day:"",dm:false}}
+function today(){return new Date().toISOString().slice(0,10)}
+function lmDone(i,right){var P=prog();P.lm++;P.right+=right;P.stones+=5;var D=prog();if(P.day!==today()){P.day=today();P.dm=false}
+ if(!P.dm){P.dm=true;G.gold+=50;saveB();toast("أنجزت مهمة اليوم! +50 ذهب")}
+ ACH.forEach(function(a){if(!P.ach[a.id]&&a.t(P)){P.ach[a.id]=1;G.gold+=25;toast("🏆 إنجاز جديد: "+a.n+" (+25 ذهب)")}});sto("hh_p",P);saveB()}
+function achMenu(){var P=prog(),o=ovl();o.innerHTML='<div style="color:#ffd76a;font-weight:bold;font-size:22px">🏆 الإنجازات</div>';ACH.forEach(function(a){var d=document.createElement("div");d.style.cssText="min-width:300px;padding:8px 14px;border-radius:14px;background:"+(P.ach[a.id]?"#2e6b3f":"#3a3a3a");d.textContent=(P.ach[a.id]?"✅ ":"🔒 ")+a.n+": "+a.d;o.appendChild(d)});o.appendChild(obtn("رجوع","#444",function(){o.remove();erasMenu()},120));document.body.appendChild(o)}
+function dailyMenu(){var P=prog(),done=(P.day===today()&&P.dm),o=ovl();o.innerHTML='<div style="color:#ffd76a;font-weight:bold;font-size:22px">📅 مهمة اليوم</div><div style="font-size:18px;text-align:center;padding:0 16px">أتمم رحلة معلم واحدة اليوم واكسب 50 ذهب.<br>'+(done?"✅ أنجزتها اليوم. عد غداً لمهمة جديدة.":"⏳ لم تنجزها بعد.")+'</div>';o.appendChild(obtn("رجوع","#444",function(){o.remove();erasMenu()},120));document.body.appendChild(o)}
+if(/#.*menu/.test(location.hash))setTimeout(erasMenu,2500);if(/#.*qz/.test(location.hash))setTimeout(function(){LM.id=0;lmQuiz(0,0,0,function(){})},2500);if(/#.*gm/.test(location.hash))setTimeout(function(){RS.iron=80;RS.wood=60;G.gold=400;gearMenu()},2500);if(/#.*ach/.test(location.hash))setTimeout(achMenu,2500);if(/etest/.test(location.hash))setTimeout(function(){var g1=mkGuard([[3,-28],[3,-24]],0,"raid");var g2=mkGuard([[-3,-28],[-3,-24]],0,"brute");G.guards.push(g1,g2)},2500);
+var GAME_VER="2.0.0";
+(function(){
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+ function bar(txt,btn,fn,id){if(document.getElementById(id))return;var d=document.createElement("div");d.id=id;d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:"+(id=="updbar"?"8px":"8px")+";z-index:20;background:#3a2410;border:2px solid #ffd76a;color:#fff;padding:8px 14px;border-radius:22px;font:bold 15px sans-serif;direction:rtl;display:flex;gap:10px;align-items:center";d.innerHTML="<span>"+txt+"</span>";var b=document.createElement("button");b.textContent=btn;b.style.cssText="padding:6px 16px;border:0;border-radius:16px;background:#e0a030;color:#222;font:bold 15px sans-serif";b.onclick=fn;d.appendChild(b);var x=document.createElement("button");x.textContent="لاحقاً";x.style.cssText="padding:6px 10px;border:0;border-radius:16px;background:#555;color:#fff;font:14px sans-serif";x.onclick=function(){d.remove()};d.appendChild(x);document.body.appendChild(d)}
+ function check(){fetch("test/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==GAME_VER)bar("يوجد تحديث جديد للعبة","حدّث الآن",function(){(window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}):Promise.resolve()).then(function(){location.reload()})},"updbar")}).catch(function(){})}
+ setTimeout(check,4000);setInterval(check,600000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+ var dp=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;bar("ثبّت اللعبة على الشاشة الرئيسية","تثبيت",function(){dp.prompt();dp=null;var b=document.getElementById("instbar");if(b)b.remove()},"instbar")});
+})();
+
+/* ===== خريطة صغيرة + شرح أول مرة ===== */
+(function(){
+ var box=document.createElement('div');box.id='mapp';
+ box.style.cssText='position:fixed;left:8px;top:40px;z-index:6;width:96px;height:96px;border-radius:14px;border:2px solid #b8892b;background:rgba(20,10,5,.55);overflow:hidden;touch-action:none';
+ var cv=document.createElement('canvas');cv.width=96;cv.height=96;cv.style.cssText='width:100%;height:100%;display:block';box.appendChild(cv);document.body.appendChild(box);
+ var big=false;box.onclick=function(){big=!big;box.style.width=big?'min(62vw,70vh)':'96px';box.style.height=big?'min(62vw,70vh)':'96px';cv.width=big?320:96;cv.height=big?320:96};
+ var g2=cv.getContext('2d');
+ function drawMap(){
+  try{
+   var W=cv.width,H=cv.height,R=46;g2.clearRect(0,0,W,H);g2.fillStyle='rgba(20,10,5,.35)';g2.fillRect(0,0,W,H);
+   var cf=(function(){try{var a=cam.alpha;return [-Math.cos(a),-Math.sin(a)]}catch(e){return [0,1]}})();
+   function P(x,z){var dx=x-player.position.x,dz=z-player.position.z;var sx=dx*cf[1]-dz*cf[0],su=dx*cf[0]+dz*cf[1];var k=(W/2-6)/R*1.0;var px=W/2+sx*k,py=H/2-su*k;return [Math.max(7,Math.min(W-7,px)),Math.max(7,Math.min(H-7,py))]}
+   g2.strokeStyle='rgba(255,215,106,.45)';g2.lineWidth=Math.max(1,W/70);g2.strokeRect(6,6,W-12,H-12);
+   if(typeof clues!=='undefined')clues.forEach(function(c){if(c.got)return;var p=P(c.x,c.z);g2.fillStyle='#ffd24a';g2.beginPath();g2.arc(p[0],p[1],Math.max(1.8,W/55),0,6.3);g2.fill()});
+   if(window.G&&G.guards)G.guards.forEach(function(g){if(g.dead)return;var p=P(g.x,g.z);g2.fillStyle=g.arc?'#5ce07a':'#ff5540';g2.beginPath();g2.arc(p[0],p[1],Math.max(1.8,W/55),0,6.3);g2.fill()});
+   if(typeof CAVE!=='undefined'){var cp=P(CAVE.x,CAVE.z);g2.fillStyle='#7fd1ff';g2.fillRect(cp[0]-2,cp[1]-2,4,4)}
+   var pp=P(player.position.x,player.position.z);g2.save();g2.translate(pp[0],pp[1]);g2.rotate(Math.atan2(Math.sin(player.rotation.y)*cf[1]-Math.cos(player.rotation.y)*cf[0],Math.sin(player.rotation.y)*cf[0]+Math.cos(player.rotation.y)*cf[1]));
+   g2.fillStyle='#ffffff';g2.beginPath();g2.moveTo(0,-6);g2.lineTo(4,5);g2.lineTo(-4,5);g2.closePath();g2.fill();g2.restore();
+   var near=null,nd=1e9;if(typeof clues!=='undefined')clues.forEach(function(c){if(c.got)return;var d=Math.hypot(c.x-player.position.x,c.z-player.position.z);if(d<nd){nd=d;near=c}});
+   if(near){var np=P(near.x,near.z);g2.strokeStyle='rgba(255,210,74,.7)';g2.lineWidth=Math.max(1,W/90);g2.beginPath();g2.moveTo(pp[0],pp[1]);g2.lineTo(np[0],np[1]);g2.stroke()}
+  }catch(e){}
+ }
+ setInterval(drawMap,300);
+ var help=document.createElement('button');help.id='helpb';help.textContent='؟';
+ help.style.cssText='position:fixed;left:8px;top:142px;z-index:7;width:40px;height:40px;border-radius:50%;border:2px solid #b8892b;background:rgba(20,10,5,.7);color:#ffe9a8;font:bold 20px Tahoma,Arial;line-height:34px;padding:0';
+ help.onclick=function(){startTut(true)};document.body.appendChild(help);
+ var TUTK='hh_tut1',steps=[
+  {s:'#cnt',t:'دي رسايل المرحلة. لازم تجمع ٥ رسايل قبل ما الوقت يخلص عشان تكسب.'},
+  {s:'#gh',t:'الشريط ده فيه: الوقت اللي فاضل، ونقاطك، وقلوبك، واسم المرحلة.'},
+  {s:'#gm2',t:'المهمة اللي تحت الشريط دي مهمة زيادة. لو خلصتها بتاخد دهب أكتر.'},
+  {s:'#mapp',t:'دي الخريطة. الأبيض إنت، والأصفر الرسايل، والأحمر الحراس. دوس عليها تكبّرها.'},
+  {s:'#joy',t:'دي عصاية الحركة. حط صباعك جواها واسحب في أي اتجاه عشان تمشي.'},
+  {s:'#atk',t:'وده زرار السيف. دوس عليه عشان تضرب اللي حواليك.'},
+  {s:'#lmb',t:'من هنا تدخل العصور: تختار عصر، وتبني المعالم حجر حجر، وتشتري عتاد أحسن بالدهب.'},
+  {s:'#helpb',t:'لو نسيت أي حاجة، دوس على علامة السؤال دي في أي وقت وأنا أشرحلك تاني.'}
+ ];
+ var ov=null,hl=null,txtEl=null,numEl=null,cur=0;
+ function build(){
+  ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:30;display:none';
+  hl=document.createElement('div');hl.style.cssText='position:absolute;border:3px solid #ffd76a;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.72);transition:all .2s;pointer-events:none';ov.appendChild(hl);
+  var card=document.createElement('div');card.style.cssText='position:absolute;left:6vw;right:6vw;bottom:14px;background:#1b0d0a;border:2px solid #b8892b;border-radius:16px;padding:12px 14px;direction:rtl;font-family:Tahoma,Arial;color:#ffe9a8;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.5)';
+  numEl=document.createElement('div');numEl.style.cssText='font-size:12px;color:#cdb98a;margin-bottom:4px';
+  txtEl=document.createElement('div');txtEl.style.cssText='font-size:16px;line-height:1.6;margin-bottom:10px';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:center';
+  var nx=document.createElement('button');nx.id='tutn';nx.textContent='التالي';nx.style.cssText='padding:9px 26px;border-radius:20px;border:0;background:#e0a030;color:#221100;font:bold 16px Tahoma,Arial';
+  nx.onclick=function(){cur++;showStep()};
+  var sk=document.createElement('button');sk.textContent='تخطي الشرح';sk.style.cssText='padding:9px 18px;border-radius:20px;border:1px solid #8a6a3a;background:#3a2410;color:#ffe9a8;font:bold 14px Tahoma,Arial';
+  sk.onclick=function(){endTut()};
+  row.appendChild(nx);row.appendChild(sk);
+  card.appendChild(numEl);card.appendChild(txtEl);card.appendChild(row);ov.appendChild(card);
+  document.body.appendChild(ov);
+ }
+ function showStep(){
+  if(cur>=steps.length){endTut();return}
+  var st=steps[cur],el=document.querySelector(st.s);
+  if(!el||el.offsetParent===null||el.getBoundingClientRect().width===0){cur++;showStep();return}
+  var r=el.getBoundingClientRect();
+  hl.style.left=Math.max(2,r.left-6)+'px';hl.style.top=Math.max(2,r.top-6)+'px';hl.style.width=(r.width+12)+'px';hl.style.height=(r.height+12)+'px';
+  numEl.textContent='خطوة '+(cur+1)+' من '+steps.length;txtEl.textContent=st.t;
+  var b=document.getElementById('tutn');if(b)b.textContent=(cur===steps.length-1)?'تم':'التالي';
+ }
+ function startTut(force){
+  try{if(!force&&localStorage.getItem(TUTK)==='1')return}catch(e){}
+  if(!ov)build();ov.style.display='block';cur=0;showStep();
+ }
+ function endTut(){if(ov)ov.style.display='none';try{localStorage.setItem(TUTK,'1')}catch(e){}}
+ window.startTut=startTut;
+ var t0=setInterval(function(){
+  try{
+   if(localStorage.getItem(TUTK)==='1'){clearInterval(t0);return}
+   var e=document.getElementById('end');
+   if(window.G&&G.running&&(!e||e.style.display!=='flex')){clearInterval(t0);setTimeout(function(){startTut()},900)}
+  }catch(e){}
+ },600);
+})();
+
+</script>
+<script>
+(function(){
+var MAP={};
+function abs(u){try{return new URL(u,location.href).href}catch(e){return u}}
+function ct(k){var e=k.split('.').pop().toLowerCase();return e=='glb'?'model/gltf-binary':e=='png'?'image/png':e=='webp'?'image/webp':e=='jpg'?'image/jpeg':'application/octet-stream'}
+var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,get:function(){return d.get.call(this)},set:function(v){d.set.call(this,MAP[v]||MAP[abs(v)]||v)}});
+var _o=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);a[1]=MAP[u]||MAP[abs(u)]||u;return _o.apply(this,a)};
+var _f=window.fetch;
+window.fetch=function(x,o){if(typeof x==='string'){x=MAP[x]||MAP[abs(x)]||x}return _f.call(this,x,o)};
+function build2(){return fetch('test/a2.json').then(function(r){return r.json()}).then(function(m){return fetch('test/a2.txt').then(function(r){return r.text()}).then(function(t){var b=atob(t.replace(/\s+/g,'')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);Object.keys(m).forEach(function(k){var it=m[k],url=URL.createObjectURL(new Blob([u.subarray(it.o,it.o+it.l)],{type:'image/webp'}));MAP[k]=url;MAP['./'+k]=url;MAP[abs(k)]=url;MAP[abs('./'+k)]=url;if(k.indexOf('qaitbay')>=0)document.documentElement.style.setProperty('--qb','url('+url+')')})})}).catch(function(e){console.warn('pack2 missing',e)})}
+function build(){
+ return fetch('test/manifest.json').then(function(r){return r.json()}).then(function(m){
+  var ps=[];for(var i=0;i<m.n;i++)ps.push(fetch('test/chunks/c'+i+'.txt').then(function(r){return r.text()}));
+  return Promise.all(ps).then(function(parts){
+   var b=atob(parts.join('').replace(/\s+/g,'')),u=new Uint8Array(b.length);
+   for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+   Object.keys(m.man).forEach(function(k){
+    var it=m.man[k],url=URL.createObjectURL(new Blob([u.subarray(it.o,it.o+it.l)],{type:ct(k)}));
+    MAP[k]=url;MAP['./'+k]=url;MAP[abs(k)]=url;MAP[abs('./'+k)]=url;
+   });
+  });
+ });
+}
+build().then(build2).then(function(){try{document.querySelectorAll('img').forEach(function(i){var s=i.getAttribute('src');if(s&&(MAP[s]||MAP['./'+s]))i.src=s})}catch(e){};var g=document.getElementById('gcode');var n=document.createElement('script');n.textContent=g.textContent;document.body.appendChild(n)}).catch(function(e){console.error('ASSET LOAD FAIL',e);var l=document.getElementById('load');if(l)l.textContent='تعذر تحميل الأصول';});
+})();
 </script>
 </body>
-  </html>
+ </html>
